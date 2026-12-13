@@ -15,10 +15,10 @@ Every item below is on screen, and each slide's footer names the one it covers.
 | Requirement | Slide |
 | --- | --- |
 | Title treatment (the product name) | Star Water (logo and wordmark); appendix: The mark |
-| Label on the bottle | The bottle glows, How it glows, Neighborhood labels, The label vote; appendix: Label panels, How the bottle works |
+| Label on the bottle | The bottle glows, How it glows; appendix: Label panels, How the bottle works |
 | Print ad | Print ad |
 | Social media ad (one or more) | Social media ad |
-| One unconventional or guerrilla approach | Sidewalk stars, A Walk of Fame for every neighborhood |
+| One unconventional or guerrilla approach | The label contest, The label vote, Winners become local stars |
 | Where and when the ads run | Print ad and Social media ad (where and when), Placement and launch; appendix: Media plan |
 | At least two personas | Persona: Marisol, Persona: Claire; appendix: Personas in detail |
 | Appendix | Appendix and the seven slides after it |
@@ -32,7 +32,7 @@ Every item below is on screen, and each slide's footer names the one it covers.
 - **People:** bottled by Angelenos who need a second chance (people coming home from prison, older workers, people with disabilities). A Homeboy Industries tie-in is possible but not confirmed.
 - **Label:** every neighborhood designs its own label on the theme "star", and neighbors vote on the winner. "Water" sits tiny under "Star", the way Liquid Death sets "mountain water".
 - **Bottle:** a vacuum-formed clear PETG bottle (1 mm sheet, 20 by 18 inches, over a 3D-printed buck) with water-filled dome lenses that focus light onto an eight-point star on the back label, so the bottle glows.
-- **Guerrilla:** sidewalk stars. We pressure-wash star shapes into grimy sidewalks with Star Water (reverse graffiti), one per neighborhood, so every neighborhood gets its own Walk of Fame.
+- **Guerrilla:** the label contest. Every neighborhood designs its own label on the theme "star" and neighbors vote on the winner, so the neighborhood makes the ad instead of a media buy. Winning designers become local stars, and the winning labels go on sale near LA28 venues in July 2028.
 
 ## Personas
 

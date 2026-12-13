@@ -7,10 +7,9 @@ import { LabelArt } from "@/components/brand/LabelArt";
 import { LaMap } from "@/components/brand/LaMap";
 import { Phone } from "@/components/brand/Phone";
 import { Poster } from "@/components/brand/Poster";
-import { Sidewalk } from "@/components/brand/Sidewalk";
 import { Pop, Reveal, Words } from "@/components/deck/primitives";
 import { config, hasAsset } from "@/content/config";
-import { launch, placementLabels, printAd, sidewalk, social, walk } from "@/content/content";
+import { launch, placementLabels, printAd, social, walk } from "@/content/content";
 import { asset } from "@/lib/asset";
 import { sparklePath } from "@/lib/shapes";
 import { KeyValues, TopHeadline } from "./parts";
@@ -20,7 +19,6 @@ export const PHONES = [
   { left: 190, top: 110, rotate: -4 },
   { left: 650, top: 150, rotate: 4 },
 ];
-export const SIDEWALK_BOX = { left: 310, top: 250, width: 1300 };
 export const WALK_MAP = { left: 840, top: 60, width: 1000 };
 export const TIMELINE = { left: 220, right: 1500, y: 560 };
 
@@ -114,25 +112,11 @@ export function SocialSlide() {
   );
 }
 
-export function SidewalkSlide() {
-  return (
-    <>
-      <TopHeadline text={sidewalk.heading} highlight={["stars"]} />
-      <Reveal delay={0.15} className="absolute left-stage-x top-[196px] max-w-[1400px]">
-        <p className="type-lead text-star-muted">{sidewalk.line}</p>
-      </Reveal>
-      <Reveal delay={0.05} rise={30} className="absolute shadow-card" style={{ left: SIDEWALK_BOX.left, top: SIDEWALK_BOX.top + 60, width: SIDEWALK_BOX.width }}>
-        <Sidewalk className="block w-full" delay={0.2} />
-      </Reveal>
-    </>
-  );
-}
-
 export function WalkSlide() {
   return (
     <>
       <div className="absolute top-0 bottom-0 left-stage-x flex max-w-[680px] items-center">
-        <Words text={walk.headline} highlight={["Walk", "of", "Fame"]} className="type-title text-star" delay={0.1} />
+        <Words text={walk.headline} highlight={["local", "star"]} className="type-title text-star" delay={0.1} />
       </div>
       <div className="absolute" style={{ left: WALK_MAP.left, top: WALK_MAP.top, width: WALK_MAP.width }}>
         <LaMap stars={walk.stars} labeled={walk.labeled} delay={0} stagger={0.04} className="w-full" />
@@ -160,7 +144,7 @@ export function LaunchSlide() {
       </svg>
       {launch.milestones.map((milestone, index) => (
         <Reveal key={milestone.when} delay={0.25 + index * 0.14} rise={20} className="absolute w-[360px]" style={{ left: milestoneX(index) - 40, top: TIMELINE.y + 60 }}>
-          <p className={`type-lead ${index === 0 ? "text-gold" : "text-star"}`}>{milestone.when}</p>
+          <p className={`type-heading ${index === 0 ? "text-gold" : "text-star"}`}>{milestone.when}</p>
           <p className="type-body mt-3 text-star-muted">{milestone.what}</p>
         </Reveal>
       ))}
