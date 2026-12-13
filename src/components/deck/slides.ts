@@ -111,4 +111,27 @@ const appendixSlides: SlideDefinition[] = [
   { id: "sources", name: "Sources", part: "appendix", beats: copy.sourcesSlide.beats, glint: [null], sky: 0.2, Content: SourcesSlide },
 ];
 
-export const slides: SlideDefinition[] = [...opening, ...pitch, ...appendixSlides];
+/* ---------------------------------------------------------------- Props from the film */
+
+/**
+ * Where the film's two planets sit on each slide (a planet left out drifts off stage), and which slides
+ * stand on its palm-tree skyline. Kept off the type and pictures; dense appendix slides get neither.
+ */
+const scenery: Record<string, Pick<SlideDefinition, "planets" | "skyline">> = {
+  year: { planets: { violet: { x: 1580, y: 640, size: 78 } } },
+  nickname: { planets: { violet: { x: 1640, y: 760, size: 62 }, rose: { x: 380, y: 760, size: 92 } } },
+  trust: { planets: { rose: { x: 330, y: 930, size: 52 } } },
+  reframe: { planets: { rose: { x: 1380, y: 300, size: 98 }, violet: { x: 1660, y: 820, size: 54 } } },
+  name: { planets: { rose: { x: 1660, y: 860, size: 64 } } },
+  glow: { planets: { violet: { x: 420, y: 250, size: 70 } }, skyline: true },
+  lens: { planets: { violet: { x: 250, y: 790, size: 58 } } },
+  jobs: { planets: { rose: { x: 1530, y: 560, size: 64 } }, skyline: true },
+  print: { planets: { rose: { x: 1680, y: 800, size: 58 } } },
+  social: { planets: { violet: { x: 1620, y: 820, size: 62 } } },
+  launch: { planets: { rose: { x: 1580, y: 250, size: 72 }, violet: { x: 300, y: 880, size: 50 } } },
+  close: { skyline: true },
+  end: { planets: { rose: { x: 1670, y: 190, size: 70 }, violet: { x: 190, y: 150, size: 44 } }, skyline: true },
+  appendix: { planets: { violet: { x: 330, y: 840, size: 62 } } },
+};
+
+export const slides: SlideDefinition[] = [...opening, ...pitch, ...appendixSlides].map((slide) => ({ ...slide, ...scenery[slide.id] }));

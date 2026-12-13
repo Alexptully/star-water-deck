@@ -6,6 +6,7 @@ import { duration, ease } from "@/lib/motion";
 import { glintForStep, holdMs, lastGlint, stepCount, type SlideDefinition } from "./deckTypes";
 import { Glint } from "./Glint";
 import { NotesPanel } from "./NotesPanel";
+import { Planets, Skyline } from "./Scenery";
 import { Sky } from "./Sky";
 import { SlideFooter } from "./SlideFooter";
 import { slides } from "./slides";
@@ -62,22 +63,24 @@ function useAutoPresent(index: number, step: number, goTo: (index: number) => vo
 
 type StageProps = { index: number; step: number; ready: boolean; scale: number | null };
 
-/** The 1080p stage: night sky, the current slide, the traveling star, the footer and the grain. */
+/** The 1080p stage: deep space, the film's planets and skyline, the current slide, the traveling star, the footer and the grain. */
 function Stage({ index, step, ready, scale }: StageProps) {
   const slide = slides[index];
   const visible = ready && scale !== null;
   return (
     <div className="stage relative shrink-0 overflow-hidden bg-night" style={{ scale: scale ?? 1, opacity: visible ? 1 : 0 }}>
-      <Sky level={slide.sky ?? 0.5} />
+      <Sky level={slide.sky ?? 0.5} index={index} />
+      <Planets spots={slide.planets} />
+      <Skyline show={slide.skyline ?? false} />
       <AnimatePresence initial={false}>
         {ready && (
           <motion.section
             key={slide.id}
             aria-label={`Slide ${index + 1} of ${slides.length}: ${slide.name}`}
             className="absolute inset-0"
-            initial={{ scale: 1.03 }}
-            animate={{ scale: 1, transition: { duration: 1.1, ease: ease.drawn } }}
-            exit={{ opacity: 0, scale: 0.985, filter: "blur(8px)", transition: { duration: duration.exit, ease: ease.exit } }}
+            initial={{ scale: 0.94, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1, transition: { duration: 0.9, ease: ease.drawn } }}
+            exit={{ opacity: 0, scale: 1.07, filter: "blur(10px)", transition: { duration: duration.exit + 0.06, ease: ease.exit } }}
           >
             <slide.Content step={step} />
           </motion.section>

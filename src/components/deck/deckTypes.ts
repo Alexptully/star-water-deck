@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { Beat } from "@/content/content";
 import type { SourceId } from "@/content/sources";
 import type { GlintSpot } from "./Glint";
+import type { PlanetSpots } from "./Scenery";
 
 export type SlideProps = { step: number };
 
@@ -23,6 +24,10 @@ export type SlideDefinition = {
   glint: Array<GlintSpot | null>;
   /** How bright the night sky is behind this slide, 0 to 1. */
   sky?: number;
+  /** Where the film's two planets sit on this slide. A planet left out drifts off stage. */
+  planets?: PlanetSpots;
+  /** Whether the film's palm-tree LA skyline stands along the bottom of this slide. */
+  skyline?: boolean;
   /** Extra presenter notes beyond the spoken lines. */
   notes?: string[];
   Content: ComponentType<SlideProps>;

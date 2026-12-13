@@ -20,7 +20,7 @@ export function JobsSlide({ step }: SlideProps) {
   return (
     <>
       <div className="absolute top-[96px] left-stage-x max-w-[1500px]">
-        <Words text={jobs.headline} highlight={["second", "chance"]} className="type-display text-star" delay={0.1} />
+        <Words text={jobs.headline} highlight={["second", "chance"]} accent="pink" className="type-display text-star" delay={0.1} />
       </div>
       <ul className="absolute" style={{ left: JOBS_LIST.left, top: JOBS_LIST.top }}>
         {jobs.groups.map((group, index) => (

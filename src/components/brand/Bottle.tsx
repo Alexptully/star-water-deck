@@ -97,7 +97,7 @@ function Contents({ id, glow, showLabel, lit }: { id: string; glow: number; show
         .map((d, index) => (
           <path key={d} d={d} fill="white" opacity={index % 3 === 0 ? 0.13 : 0.05} />
         ))}
-      <motion.rect x={0} y={0} width={VIEW.width} height={VIEW.height} fill="var(--color-gold)" initial={still ? false : { opacity: 0 }} animate={{ opacity: glow * 0.07 }} transition={lit} />
+      <motion.rect x={0} y={0} width={VIEW.width} height={VIEW.height} fill="var(--color-gold)" initial={still ? false : { opacity: 0 }} animate={{ opacity: glow * 0.2 }} transition={lit} />
       {showLabel ? (
         <g mask={`url(#${id}-window)`}>
           <LabelArt x={LABEL_BOX.x} y={LABEL_BOX.y} width={LABEL_BOX.width} height={LABEL_BOX.height} fit="slice" showWindow={false} framed={false} />

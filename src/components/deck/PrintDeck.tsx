@@ -7,6 +7,7 @@ import { Button } from "./Button";
 import { glintForStep, stepCount, type SlideDefinition } from "./deckTypes";
 import { Glint } from "./Glint";
 import { StillProvider } from "./primitives";
+import { Planets, Skyline } from "./Scenery";
 import { Sky } from "./Sky";
 import { SlideFooter } from "./SlideFooter";
 import { slides } from "./slides";
@@ -23,7 +24,9 @@ function PrintPage({ slide, step }: Page) {
       aria-label={`${slide.name}, part ${step + 1}`}
       className="stage relative overflow-hidden bg-night break-after-page last:break-after-auto"
     >
-      <Sky level={slide.sky ?? 0.5} />
+      <Sky level={slide.sky ?? 0.5} index={slides.indexOf(slide)} />
+      <Planets spots={slide.planets} />
+      <Skyline show={slide.skyline ?? false} />
       <slide.Content step={step} />
       <Glint spot={glintForStep(slide, step)} turn={0} />
       <SlideFooter slide={slide} step={step} />

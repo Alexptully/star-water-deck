@@ -2,6 +2,7 @@
 
 import { BOTTLE, Bottle } from "@/components/brand/Bottle";
 import { LensDiagram } from "@/components/brand/LensDiagram";
+import { Sunburst } from "@/components/brand/Sunburst";
 import { config, hasAsset } from "@/content/config";
 import { glow, lens } from "@/content/content";
 import { asset } from "@/lib/asset";
@@ -26,12 +27,14 @@ function BottlePicture({ glowDelay }: { glowDelay: number }) {
 }
 
 export function GlowSlide() {
+  const lensPoint = bottleLensOnStage(GLOW_BOTTLE);
   return (
     <>
+      <Sunburst x={lensPoint.x} y={lensPoint.y} radius={560} delay={0.3} />
       <div className="absolute" style={{ left: GLOW_BOTTLE.left, top: GLOW_BOTTLE.top, height: GLOW_BOTTLE.height }}>
         <BottlePicture glowDelay={0} />
       </div>
-      <BottomHeadline text={glow.headline} highlight={["glows"]} delay={0.05} />
+      <BottomHeadline text={glow.headline} highlight={["glows"]} delay={0.05} aboveSkyline />
     </>
   );
 }

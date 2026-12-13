@@ -4,6 +4,17 @@ Our IYA Innovators Forum pitch for Prompt 4, built as a website. It runs in any 
 
 **Open the live deck:** https://alexptully.github.io/star-water-deck/
 
+**Film edition (version 2):** https://alexptully.github.io/star-water-deck/v2/
+
+There are two versions of the same pitch, with the same slides, lines and timing:
+
+| Version | Branch | Look |
+| --- | --- | --- |
+| Original | `main` | The Figma branding on a near-black stage, with condensed movie-poster type |
+| Film edition | `film-look` | The look of our star film: indigo space, violet nebulae, its two ringed planets, the palm-tree LA skyline and heavy rounded type, with the Figma logo and labels kept |
+
+One GitHub Pages site serves both. A push to either branch rebuilds both, so each link keeps working.
+
 ## Presenting
 
 1. Open the live link (or `star-water-deck.html`, see below) in Chrome.
@@ -81,5 +92,6 @@ Press **P** (or open `/print/`), then print from Chrome with **Margins: None** a
 ## Working together
 
 - Make a branch, commit, push, and open a pull request. Never push straight to `main`.
-- When a pull request merges into `main`, GitHub rebuilds the live site in about a minute. If `npm run check` fails, the live site keeps the last good version.
+- When a pull request merges into `main`, or anything is pushed to `film-look`, GitHub rebuilds both sites in about two minutes. If `npm run check` fails on either branch, both sites keep their last good version.
+- Changes to the film edition go to the `film-look` branch (or a pull request into it), not to `main`.
 - The team rules (design, writing and the 60 second timing) are in `CLAUDE.md`. Read it before changing slides.

@@ -51,17 +51,23 @@ export function Reveal({ children, className, style, delay = 0, rise = 28, show 
 
 /* ---------------------------------------------------------------- Words */
 
+/** The film colors one keyword per line: gold for stars and stardust, pink for change, aqua for water. */
+export type Accent = "gold" | "pink" | "aqua";
+
+const ACCENT_CLASS: Record<Accent, string> = { gold: "text-gold", pink: "text-pink", aqua: "text-aqua" };
+
 type WordsProps = {
   text: string;
   className?: string;
   delay?: number;
-  /** Words to tint gold, matched exactly. */
+  /** Words to tint in the accent color, matched exactly. */
   highlight?: string[];
+  accent?: Accent;
   as?: "h1" | "h2" | "p";
 };
 
 /** A headline whose words rise one after another from behind a mask. Reads in under a second. */
-export function Words({ text, className, delay = 0, highlight = [], as = "h2" }: WordsProps) {
+export function Words({ text, className, delay = 0, highlight = [], accent = "gold", as = "h2" }: WordsProps) {
   const still = useStill();
   const Tag = motion[as];
   const words = text.split(" ");
@@ -70,7 +76,7 @@ export function Words({ text, className, delay = 0, highlight = [], as = "h2" }:
       {words.map((word, index) => (
         <span key={`${word}-${index}`} aria-hidden className="inline-block overflow-hidden pb-[0.12em] align-top">
           <motion.span
-            className={`inline-block ${highlight.includes(word) ? "text-gold" : ""}`}
+            className={`inline-block ${highlight.includes(word) ? ACCENT_CLASS[accent] : ""}`}
             initial={still ? false : { y: "105%", opacity: 0 }}
             animate={{ y: "0%", opacity: 1 }}
             transition={timing(still, 0.55, delay + index * wordStagger)}

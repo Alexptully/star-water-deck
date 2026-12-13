@@ -1,27 +1,16 @@
 import localFont from "next/font/local";
 
 /**
- * Both fonts are open source (OFL) and self-hosted, so the deck runs offline and on GitHub Pages.
+ * Nunito (The Nunito Project, on Google Fonts, OFL), self-hosted so the deck runs offline and on GitHub Pages.
  *
- * League Gothic (The League of Moveable Type, on Google Fonts): a revival of Alternate Gothic, the
- * condensed face of American movie posters and marquees. It sets the headlines, numbers and the
- * wordmark, so the pitch reads like a premiere in the city of stars. Variable in width, 75 to 100.
- *
- * Atkinson Hyperlegible Next (Braille Institute of America, Los Angeles, on Google Fonts): drawn so
- * every letter stays distinct for low-vision readers. It sets the body text, labels and captions.
- * Variable in weight, 200 to 800.
+ * The team's star film sets its captions in a heavy, soft geometric sans, and Nunito is the closest open
+ * font to it: round bowls, softened terminals and a weight axis from 200 to 1000. One family carries the
+ * whole deck, black for headlines and numbers and semibold for text, the way the film pairs a heavy
+ * "Star" with a lighter "Water".
  */
-export const leagueGothic = localFont({
-  src: "./fonts/LeagueGothic-latin.woff2",
-  variable: "--font-league",
-  weight: "400",
-  display: "block",
-  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
-});
-
-export const atkinson = localFont({
-  src: "./fonts/AtkinsonHyperlegibleNext-latin.woff2",
-  variable: "--font-atkinson",
-  weight: "200 800",
+export const nunito = localFont({
+  src: "./fonts/Nunito-latin.woff2",
+  variable: "--font-nunito",
+  weight: "200 1000",
   display: "block",
 });

@@ -30,7 +30,7 @@ export function creditOnStage() {
 export function PopUpSlide() {
   return (
     <>
-      <TopHeadline text={popUp.headline} highlight={["pop-ups"]} width={1720} />
+      <TopHeadline text={popUp.headline} highlight={["pop-ups"]} accent="pink" width={1720} />
       <div className="absolute" style={{ left: POPUP_BOX.left, top: POPUP_BOX.top, width: POPUP_BOX.width }}>
         <PopUp className="block w-full" delay={0.1} />
       </div>
@@ -56,7 +56,7 @@ function VoteBar({ fill, winner, delay }: { fill: number; winner: boolean; delay
 export function VoteSlide() {
   return (
     <>
-      <TopHeadline text={vote.headline} highlight={["winner"]} />
+      <TopHeadline text={vote.headline} highlight={["winner"]} accent="aqua" />
       <Reveal delay={0.1} className="absolute left-stage-x" style={{ top: VOTE_ROW.top - 80 }}>
         <p className="type-label text-star-muted">{`${places[vote.place].name} ${vote.caption}`}</p>
       </Reveal>

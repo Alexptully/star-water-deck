@@ -128,7 +128,7 @@ export function LaunchSlide() {
         ))}
       </svg>
       {launch.milestones.map((milestone, index) => (
-        <Reveal key={milestone.when} delay={0.25 + index * 0.14} rise={20} className="absolute w-[360px]" style={{ left: milestoneX(index) - 40, top: TIMELINE.y + 60 }}>
+        <Reveal key={milestone.when} delay={0.25 + index * 0.14} rise={20} className="absolute w-[410px]" style={{ left: milestoneX(index) - 40, top: TIMELINE.y + 60 }}>
           <p className={`type-heading ${index === 0 ? "text-gold" : "text-star"}`}>{milestone.when}</p>
           <p className="type-body mt-3 text-star-muted">{milestone.what}</p>
         </Reveal>

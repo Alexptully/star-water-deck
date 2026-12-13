@@ -2,8 +2,10 @@
 
 import { Bottle } from "@/components/brand/Bottle";
 import { Logo } from "@/components/brand/Logo";
+import { Sunburst } from "@/components/brand/Sunburst";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { Reveal, Words } from "@/components/deck/primitives";
+import { bottleLensOnStage } from "@/components/slides/ProductSlides";
 import { config } from "@/content/config";
 import { close, end } from "@/content/content";
 
@@ -11,8 +13,10 @@ export const CLOSE_BOTTLE = { left: 1230, top: 70, height: 900 };
 export const END_LOGO = { left: 300, top: 250, size: 520 };
 
 export function CloseSlide() {
+  const lensPoint = bottleLensOnStage(CLOSE_BOTTLE);
   return (
     <>
+      <Sunburst x={lensPoint.x} y={lensPoint.y} radius={600} delay={0.2} />
       <div className="absolute" style={CLOSE_BOTTLE}>
         <Bottle glow={1} className="h-full w-auto" />
       </div>
@@ -36,10 +40,10 @@ export function EndSlide() {
         <Reveal delay={0.5} rise={20}>
           <p className="type-lead mt-12 text-gold">{end.tagline}</p>
         </Reveal>
+        <Reveal delay={0.7} className="mt-6 max-w-[760px]">
+          <p className="type-caption text-star-muted">{`${config.teamName}: ${config.team.map((member) => member.name).join(", ")}. ${config.event}, ${config.pitchDate}.`}</p>
+        </Reveal>
       </div>
-      <Reveal delay={0.7} className="absolute bottom-[110px] left-stage-x">
-        <p className="type-caption text-star-faint">{`${config.teamName}: ${config.team.map((member) => member.name).join(", ")}. ${config.event}, ${config.pitchDate}.`}</p>
-      </Reveal>
     </>
   );
 }
