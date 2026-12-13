@@ -5,81 +5,72 @@ import { lens } from "@/content/content";
 import { sparklePath } from "@/lib/shapes";
 
 /**
- * A slice through the bottle: light comes in from the left, each water-filled dome in the front wall
- * bends it inward, and the rays meet on the back label, which lights up as a star. 1100 by 680 box.
+ * A slice through the bottle at the star: light comes in from the left, the dome at the star's
+ * center (filled with water, so it works as a lens) bends it inward, and the rays meet in a point on
+ * the back label, which lights up. Matches the prototype: one center lens, ray-traced to focus on the
+ * label behind the back wall. Drawn in a 1250 by 680 box.
  */
-const FRONT = 380;
+const FRONT = 420;
 const BACK = 900;
-const domes = [170, 340, 510];
-const RAY_OFFSETS = [-46, 0, 46];
+const CY = 340;
+const HALF = 160; // half the dome's height
+const BULGE = 130; // control-point offset; the dome bulges half this far toward the light
 
-export const LENS_BOX = { width: 1250, height: 680, focus: { x: BACK, y: 340 } };
+export const LENS_BOX = { width: 1250, height: 680, focus: { x: BACK, y: CY } };
 
-function domeArc(cy: number): string {
-  return `M${FRONT},${cy - 70} Q${FRONT - 70},${cy} ${FRONT},${cy + 70}`;
+const domeCurve = `Q${FRONT - BULGE},${CY} ${FRONT},${CY + HALF}`;
+const frontWall = `M${FRONT},40 L${FRONT},${CY - HALF} ${domeCurve} L${FRONT},640`;
+const water = `M${FRONT},40 L${FRONT},${CY - HALF} ${domeCurve} L${FRONT},640 L${BACK},640 L${BACK},40 Z`;
+const offsets = [-120, -80, -40, 0, 40, 80, 120];
+
+/** Where a level ray meets the dome's surface. */
+function entryX(y: number): number {
+  const t = (y - (CY - HALF)) / (2 * HALF);
+  return FRONT - 2 * BULGE * t * (1 - t);
 }
 
-const wallPath = `M${FRONT},40 L${FRONT},${domes[0] - 70} ${domes
-  .map((cy, index) => `Q${FRONT - 70},${cy} ${FRONT},${cy + 70} L${FRONT},${(domes[index + 1] ?? 710) - 70}`)
-  .join(" ")}`;
-
-/** Where a ray at height y meets the dome surface (the curve bulges toward the light). */
-function entryX(cy: number, y: number): number {
-  const t = (y - (cy - 70)) / 140;
-  return FRONT - 70 * 2 * t * (1 - t);
+function rayPath(offset: number): string {
+  const y = CY + offset;
+  return `M60,${y} L${Math.round(entryX(y))},${y} L${BACK},${CY}`;
 }
-
-/** Each dome sends its rays to a point on the back label, spread so the three spots form a star. */
-function rayPath(cy: number, offset: number, target: number): string {
-  const y = cy + offset;
-  const x = entryX(cy, y);
-  return `M60,${y} L${x},${y} L${BACK},${target}`;
-}
-
-const targets = [300, 340, 380];
 
 export function LensDiagram({ className, delay = 0 }: { className?: string; delay?: number }) {
   return (
-    <svg viewBox={`0 0 ${LENS_BOX.width} ${LENS_BOX.height}`} className={className} role="img" aria-label="Diagram: water-filled domes focus light onto the back label">
-      <rect x={FRONT} y={40} width={BACK - FRONT} height={640} fill="var(--color-orbit)" opacity={0.12} />
-      <DrawPath d={wallPath} delay={delay} seconds={0.8} fill="none" stroke="var(--color-star)" strokeWidth={4} />
-      {domes.map((cy) => (
-        <path key={cy} d={`${domeArc(cy)} Z`} fill="var(--color-sky)" opacity={0.18} />
+    <svg viewBox={`0 0 ${LENS_BOX.width} ${LENS_BOX.height}`} className={className} role="img" aria-label="Diagram: the water-filled dome at the star's center focuses light onto the back label">
+      <path d={water} fill="var(--color-orbit)" opacity={0.14} />
+      <DrawPath d={frontWall} delay={delay} seconds={0.8} fill="none" stroke="var(--color-star)" strokeWidth={4} />
+      <DrawPath d={`M${BACK},40 L${BACK},640`} delay={delay + 0.1} seconds={0.6} stroke="var(--color-star)" strokeWidth={4} />
+      <rect x={BACK + 4} y={40} width={22} height={600} fill="var(--color-paper)" opacity={0.85} />
+
+      {offsets.map((offset, index) => (
+        <DrawPath
+          key={offset}
+          d={rayPath(offset)}
+          delay={delay + 0.35 + index * 0.06}
+          seconds={0.9}
+          fill="none"
+          stroke="var(--color-gold)"
+          strokeOpacity={0.85}
+          strokeWidth={3}
+        />
       ))}
-      <DrawPath d={`M${BACK},40 L${BACK},680`} delay={delay + 0.1} seconds={0.6} stroke="var(--color-star)" strokeWidth={4} />
-      <rect x={BACK + 4} y={40} width={22} height={640} fill="var(--color-paper)" opacity={0.85} />
 
-      {domes.map((cy, domeIndex) =>
-        RAY_OFFSETS.map((offset, rayIndex) => (
-          <DrawPath
-            key={`${cy}-${offset}`}
-            d={rayPath(cy, offset, targets[domeIndex])}
-            delay={delay + 0.35 + domeIndex * 0.12 + rayIndex * 0.05}
-            seconds={0.9}
-            fill="none"
-            stroke="var(--color-gold)"
-            strokeOpacity={0.85}
-            strokeWidth={3}
-          />
-        )),
-      )}
-
-      <Pop delay={delay + 1.3}>
-        <circle cx={BACK + 15} cy={340} r={70} fill="var(--color-gold)" opacity={0.25} />
-        <path d={sparklePath(BACK + 15, 340, 46, 0.16)} fill="var(--color-gold-hot)" />
+      <Pop delay={delay + 1.2}>
+        <circle cx={BACK + 15} cy={CY} r={80} fill="var(--color-gold)" opacity={0.25} />
+        <path d={sparklePath(BACK + 15, CY, 52, 0.16)} fill="var(--color-gold-hot)" />
       </Pop>
 
       <g style={{ fontFamily: "var(--font-sans)" }} fontSize={28} fontWeight={600}>
-        <text x={60} y={110} fill="var(--color-gold)">
+        <text x={60} y={CY - HALF - 30} fill="var(--color-gold)">
           {lens.labels.light}
         </text>
-        <text x={FRONT - 30} y={domes[2] + 130} textAnchor="end" fill="var(--color-star)">
+        <text x={FRONT - 30} y={CY + HALF + 60} textAnchor="end" fill="var(--color-star)">
           {lens.labels.lens}
         </text>
-        <text x={(FRONT + BACK) / 2} y={640} textAnchor="middle" fill="var(--color-sky)">
+        <text x={(FRONT + BACK) / 2 + 40} y={610} textAnchor="middle" fill="var(--color-sky)">
           {lens.labels.water}
         </text>
-        <text x={BACK + 100} y={330} fill="var(--color-star)">
+        <text x={BACK + 100} y={CY - 10} fill="var(--color-star)">
           <tspan x={BACK + 100}>{lens.labels.screen.split(" ").slice(0, 2).join(" ")}</tspan>
           <tspan x={BACK + 100} dy={34}>
             {lens.labels.screen.split(" ").slice(2).join(" ")}

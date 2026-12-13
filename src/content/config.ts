@@ -22,11 +22,11 @@ export const config = {
   ],
 
   /**
-   * Optional 10 second opening film (the star life cycle). When set, it plays as the first slide
-   * and replaces the five drawn opening slides. Example: "/team/star-lifecycle.mp4".
+   * The opening film (the star life cycle, music only, with its own captions). It plays as the first
+   * slide and replaces the five drawn opening slides. Set it to "" to use the drawn opening instead.
    */
-  hookVideo: "",
-  hookVideoSeconds: 10,
+  hookVideo: "/team/star-lifecycle.mp4",
+  hookVideoSeconds: 11.5,
 
   /** The team's finished pieces. Each one replaces the drawn mockup on its slide. */
   art: {

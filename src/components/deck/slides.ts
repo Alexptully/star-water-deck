@@ -71,7 +71,7 @@ const sidewalkTip = (() => {
 
 const oxygenEdge = { x: Math.round(molecule.o.x + molecule.oRadius * 0.72), y: Math.round(molecule.o.y - molecule.oRadius * 0.72) };
 
-/* ---------------------------------------------------------------- The opening: 10 seconds */
+/* ---------------------------------------------------------------- The opening: 11.5 seconds */
 
 const hookSlides: SlideDefinition[] = [
   { id: "ignite", name: "Stars shine", part: "pitch", beats: copy.ignite.beats, sourcesByStep: [["nasaStars"]], glint: [at(STAR_CENTER, 120)], sky: 0.95, Content: IgniteSlide },
@@ -91,7 +91,7 @@ const videoSlide: SlideDefinition = {
   Content: HookVideoSlide,
 };
 
-/** The team's film fills the same 10 second slot as the drawn opening, so the minute never changes. */
+/** The team's film and the drawn opening run the same 11.5 seconds, so the minute never changes. */
 const opening = hasAsset(config.hookVideo) ? [videoSlide] : hookSlides;
 
 /* ---------------------------------------------------------------- The rest of the minute */
@@ -109,7 +109,7 @@ const pitch: SlideDefinition[] = [
   { id: "jobs", name: "Second-chance jobs", part: "pitch", beats: copy.jobs.beats, notes: copy.jobs.notes, printSteps: [1], glint: [{ x: 1680, y: 300, size: 40 }], sky: 0.45, Content: JobsSlide },
   { id: "marisol", name: "Persona: Marisol", section: "Personas", part: "pitch", beats: copy.marisol.beats, glint: [at(personaHeart("long"), 42)], sky: 0.55, Content: MarisolSlide },
   { id: "claire", name: "Persona: Claire", section: "Personas", part: "pitch", beats: copy.claire.beats, glint: [at(personaHeart("bob"), 42)], sky: 0.55, Content: ClaireSlide },
-  { id: "print", name: "Print ad", section: "Print ad", part: "pitch", beats: copy.printAd.beats, glint: [{ x: 550, y: 711, size: 34 }], sky: 0.4, Content: PrintSlide },
+  { id: "print", name: "Print ad", section: "Print ad", part: "pitch", beats: copy.printAd.beats, glint: [{ x: 550, y: 607, size: 34 }], sky: 0.4, Content: PrintSlide },
   { id: "social", name: "Social media ad", section: "Social media ad", part: "pitch", beats: copy.social.beats, glint: [{ x: 400, y: 640, size: 30 }], sky: 0.4, Content: SocialSlide },
   { id: "sidewalk", name: "Sidewalk stars", section: "Guerrilla", part: "pitch", beats: copy.sidewalk.beats, notes: copy.sidewalk.notes, glint: [at(sidewalkTip, 40)], sky: 0.3, Content: SidewalkSlide },
   { id: "walk", name: "A Walk of Fame for every neighborhood", section: "Guerrilla", part: "pitch", beats: copy.walk.beats, glint: [at(mapToStage("downtown", WALK_MAP), 34)], sky: 0.5, Content: WalkSlide },

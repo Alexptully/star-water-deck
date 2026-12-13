@@ -30,11 +30,11 @@ Download `star-water-deck.html` from the latest release (or build it, below) and
 
 ## The minute
 
-- **0 to 10 s:** the star life cycle. This is the slot for our 10 second film; until it is added, a drawn version plays in the same 10 seconds.
-- **10 to 25 s:** the problem (2032, "toilet to tap", trust) and the name.
-- **25 to 34 s:** the glowing bottle and the neighborhood labels.
-- **34 to 46 s:** second-chance jobs and the two personas.
-- **46 to 58 s:** print, social, sidewalk stars and the launch plan, then the close.
+- **0 to 11.5 s:** our star life-cycle film (music only, with its own captions). Let it play and start talking on 2032. If the film is switched off, a drawn version tells the same story in the same time.
+- **11.5 to 23 s:** the problem (2032, "toilet to tap", trust) and the name.
+- **23 to 31 s:** the glowing bottle (hold up the real one) and the neighborhood labels.
+- **31 to 43 s:** second-chance jobs and the two personas.
+- **43 to 59 s:** print, social, sidewalk stars and the launch plan, then the close.
 
 After the last pitch slide comes the appendix (personas, media plan, the bottle, label panels, the mark, team, sources). Auto-present never runs into it; it is there for questions.
 
@@ -51,13 +51,13 @@ Put the file in `public/team/`, then set its path in `config.ts`:
 
 | Setting | What to drop in |
 | --- | --- |
-| `hookVideo` | The 10 second star film, as an `.mp4`. It plays as the first slide and replaces the drawn opening. Keep it 10 seconds, or change `hookVideoSeconds`. |
+| `hookVideo` | The opening film, as an `.mp4` (already set to `/team/star-lifecycle.mp4`). Set `hookVideoSeconds` to its length. Set `hookVideo` to `""` to use the drawn opening. |
 | `art.printAd` | The print ad (portrait, about 2 by 3) |
 | `art.socialAds` | One or two vertical (9 by 16) social ad frames |
 | `art.labelFront` | The flat front label panel |
 | `art.bottlePhoto` | A photo of the glowing prototype, ideally lit from behind on black |
 
-Example: `hookVideo: "/team/star-lifecycle.mp4",`
+Example, inside `art`: `printAd: "/team/print-ad.png",`
 
 ## Running it on your computer
 
