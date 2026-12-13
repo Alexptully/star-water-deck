@@ -3,11 +3,12 @@ name: Deploy both decks to GitHub Pages
 # GitHub Pages serves one site per repository, so every deploy builds both versions of the deck:
 #   main       -> https://<owner>.github.io/<repo>/      (the original deck)
 #   film-look  -> https://<owner>.github.io/<repo>/v2/   (the film edition)
-# A push to either branch rebuilds and redeploys both, so neither site ever goes missing.
+# Only main may deploy to Pages (the github-pages environment rule), so this runs on a push to main.
+# After pushing film-look, run it by hand on main (Actions > Run workflow) to update /v2/.
 
 on:
   push:
-    branches: [main, film-look]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

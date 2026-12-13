@@ -20,7 +20,7 @@ The visual reference is the Standard Physics deck: one full-bleed stage, huge di
 - **Palette:** the film's deep indigo space and violet nebulae, white type, and its stardust gold, hot pink and aqua (`--color-night`, `--color-nebula`, `--color-gold`, `--color-pink`, `--color-aqua`). Keywords take one accent each, as in the film's captions: gold for stars, pink for change, aqua for water (`accent` on `Words` and the headline parts).
 - **Type:** Overpass Black for headlines, numbers and the wordmark, with a soft drop shadow like the film's captions. Overpass is an open take on Highway Gothic, the lettering on LA's freeway signs. Body text is Atkinson Hyperlegible Next, as on `main`. Avoid fonts that read as AI defaults (Nunito, Bricolage Grotesque and the like).
 - **Scenery from the film** (`Scenery.tsx`, set per slide in the `scenery` table in `slides.ts`): its two ringed planets glide between slides or drift off stage, and the palm-tree LA skyline rises under the bottle slides. A camera pans the sky a little on every slide (`Sky.tsx`), and the traveling star trails the film's aqua-to-pink comet tail.
-- **Deploy:** one Pages site serves both versions, `main` at the root and `film-look` at `/v2/`. The workflow builds both on a push to either branch.
+- **Deploy:** one Pages site serves both versions, `main` at the root and `film-look` at `/v2/`. Only `main` may deploy to Pages, so the workflow runs on a push to `main` and builds both. After pushing `film-look`, run the workflow on `main` by hand (Actions, then Run workflow) to update `/v2/`.
 
 Every slide is drawn on a fixed 1920 by 1080 stage that scales to fit the window, so sizes in code are real pixels at 1080p.
 

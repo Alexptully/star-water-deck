@@ -13,7 +13,7 @@ There are two versions of the same pitch, with the same slides, lines and timing
 | Original | `main` | The Figma branding on a near-black stage, with condensed movie-poster type |
 | Film edition | `film-look` | The look of our star film: indigo space, violet nebulae, its two ringed planets and the palm-tree LA skyline, with headlines in Overpass (LA freeway-sign lettering) and the Figma logo and labels kept |
 
-One GitHub Pages site serves both. A push to either branch rebuilds both, so each link keeps working.
+One GitHub Pages site serves both. Only `main` can publish it, so every deploy runs on `main` and builds both.
 
 ## Presenting
 
@@ -92,6 +92,6 @@ Press **P** (or open `/print/`), then print from Chrome with **Margins: None** a
 ## Working together
 
 - Make a branch, commit, push, and open a pull request. Never push straight to `main`.
-- When a pull request merges into `main`, or anything is pushed to `film-look`, GitHub rebuilds both sites in about two minutes. If `npm run check` fails on either branch, both sites keep their last good version.
+- When a pull request merges into `main`, GitHub rebuilds both sites in about two minutes. After pushing to `film-look`, run the deploy workflow on `main` by hand (Actions, then Run workflow) to update `/v2/`. If `npm run check` fails on either branch, both sites keep their last good version.
 - Changes to the film edition go to the `film-look` branch (or a pull request into it), not to `main`.
 - The team rules (design, writing and the 60 second timing) are in `CLAUDE.md`. Read it before changing slides.
