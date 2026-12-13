@@ -31,7 +31,7 @@ import {
 } from "@/components/slides/ProductSlides";
 import { PopUpSlide, SignSlide, VoteSlide, creditOnStage, openSpotOnStage, voteWinnerOnStage } from "@/components/slides/ContestSlides";
 import { NAME_LOGO, NameSlide, NicknameSlide, ReframeSlide, TrustSlide, YearSlide } from "@/components/slides/StorySlides";
-import { config, hasAsset } from "@/content/config";
+import { config, hasAsset, speakerFor } from "@/content/config";
 import * as copy from "@/content/content";
 import type { SlideDefinition } from "./deckTypes";
 import type { GlintSpot } from "./Glint";
@@ -133,4 +133,4 @@ const scenery: Record<string, Pick<SlideDefinition, "planets" | "skyline">> = {
   appendix: { planets: { violet: { x: 330, y: 840, size: 62 } } },
 };
 
-export const slides: SlideDefinition[] = [...opening, ...pitch, ...appendixSlides].map((slide) => ({ ...slide, ...scenery[slide.id] }));
+export const slides: SlideDefinition[] = [...opening, ...pitch, ...appendixSlides].map((slide) => ({ ...slide, ...scenery[slide.id], speaker: speakerFor(slide.id) }));

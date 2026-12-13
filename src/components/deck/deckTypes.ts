@@ -30,6 +30,8 @@ export type SlideDefinition = {
   skyline?: boolean;
   /** Extra presenter notes beyond the spoken lines. */
   notes?: string[];
+  /** Who says this slide's lines (from config.lineup, or the script editor). Unset for the film and the appendix. */
+  speaker?: string;
   Content: ComponentType<SlideProps>;
 };
 

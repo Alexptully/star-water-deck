@@ -6,6 +6,7 @@ import { duration, ease } from "@/lib/motion";
 import { glintForStep, holdMs, lastGlint, stepCount, type SlideDefinition } from "./deckTypes";
 import { Glint } from "./Glint";
 import { NotesPanel } from "./NotesPanel";
+import { ScriptEditor } from "./ScriptEditor";
 import { Planets, Skyline } from "./Scenery";
 import { Sky } from "./Sky";
 import { SlideFooter } from "./SlideFooter";
@@ -13,6 +14,7 @@ import { slides } from "./slides";
 import { Toast } from "./Toast";
 import { useAutoplay } from "./useAutoplay";
 import { useDeckNavigation } from "./useDeckNavigation";
+import { useScript } from "./useScript";
 import { openPrint, useIdleCursor, usePresenterKeys, useStageScale } from "./usePresenterKeys";
 
 const lastPitchIndex = slides.reduce((last, slide, index) => (slide.part === "pitch" ? index : last), 0);
@@ -58,7 +60,7 @@ function useAutoPresent(index: number, step: number, goTo: (index: number) => vo
     say("Auto-present finished");
   }, [say]);
 
-  return { running, toggle, finish, toast };
+  return { running, toggle, finish, toast, say };
 }
 
 type StageProps = { index: number; step: number; ready: boolean; scale: number | null };
@@ -95,17 +97,19 @@ function Stage({ index, step, ready, scale }: StageProps) {
 
 export function Deck() {
   const stepCounts = useMemo(() => slides.map(stepCount), []);
-  const { index, step, ready, goTo, move, handlePointerDown, handlePointerUp, handleContextMenu } = useDeckNavigation(stepCounts);
+  const [scriptOpen, setScriptOpen] = useState(false);
+  const { index, step, ready, goTo, move, handlePointerDown, handlePointerUp, handleContextMenu } = useDeckNavigation(stepCounts, !scriptOpen);
   const autoPresent = useAutoPresent(index, step, goTo);
-  const { notesOpen, toggleNotes } = usePresenterKeys(autoPresent.toggle);
-  const hideCursor = useIdleCursor() && !notesOpen;
+  const { notesOpen, toggleNotes } = usePresenterKeys(autoPresent.toggle, { scriptOpen, setScriptOpen });
+  const script = useScript(slides);
+  const hideCursor = useIdleCursor() && !notesOpen && !scriptOpen;
   const scale = useStageScale();
   const advance = useCallback(() => move(1), [move]);
 
   useAutoplay({
     running: autoPresent.running,
     positionKey: `${index}-${step}`,
-    holdMs: holdMs(slides[index], step),
+    holdMs: holdMs(script.slides[index], step),
     atEnd: isPitchEnd(index, step),
     onAdvance: advance,
     onFinish: autoPresent.finish,
@@ -121,8 +125,8 @@ export function Deck() {
       >
         <Stage index={index} step={step} ready={ready} scale={scale} />
         <NotesPanel
-          open={notesOpen}
-          slides={slides}
+          open={notesOpen && !scriptOpen}
+          slides={script.slides}
           index={index}
           step={step}
           autoplay={autoPresent.running}
@@ -130,6 +134,7 @@ export function Deck() {
           onPrint={openPrint}
           onClose={toggleNotes}
         />
+        <ScriptEditor open={scriptOpen} script={script} onClose={() => setScriptOpen(false)} onNotice={autoPresent.say} />
         <Toast message={autoPresent.toast.message} version={autoPresent.toast.version} />
       </main>
     </MotionConfig>

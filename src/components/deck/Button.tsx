@@ -6,6 +6,7 @@ type ButtonProps = {
   href?: string;
   label?: string;
   variant?: "quiet" | "solid";
+  disabled?: boolean;
 };
 
 const variants = {
@@ -14,8 +15,8 @@ const variants = {
 };
 
 /** The one button in the deck's chrome (notes panel, print bar). It always says what it does. */
-export function Button({ children, onClick, href, label, variant = "quiet" }: ButtonProps) {
-  const className = `inline-flex items-center gap-2 rounded-pill px-3.5 py-1.5 text-sm font-semibold transition-colors ${variants[variant]}`;
+export function Button({ children, onClick, href, label, variant = "quiet", disabled = false }: ButtonProps) {
+  const className = `inline-flex items-center gap-2 rounded-pill px-3.5 py-1.5 text-sm font-semibold transition-colors disabled:cursor-default disabled:opacity-40 ${variants[variant]}`;
   if (href) {
     return (
       <a href={href} className={className} aria-label={label}>
@@ -24,7 +25,7 @@ export function Button({ children, onClick, href, label, variant = "quiet" }: Bu
     );
   }
   return (
-    <button type="button" onClick={onClick} aria-label={label} className={className}>
+    <button type="button" onClick={onClick} aria-label={label} disabled={disabled} className={className}>
       {children}
     </button>
   );

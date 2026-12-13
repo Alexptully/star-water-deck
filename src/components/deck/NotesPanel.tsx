@@ -2,7 +2,6 @@
 
 import { Pause, Play, Printer, X } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
-import { speakerFor } from "@/content/config";
 import { ease } from "@/lib/motion";
 import { Button } from "./Button";
 import { elapsedBefore, formatClock, pitchLength, type SlideDefinition } from "./deckTypes";
@@ -14,6 +13,7 @@ const shortcuts = [
   ["Notes", "N"],
   ["Full screen", "F"],
   ["Print", "P"],
+  ["Script editor", "S"],
 ];
 
 type NotesPanelProps = {
@@ -47,15 +47,15 @@ function nextLine(slides: SlideDefinition[], index: number, step: number) {
 
 /** "Next:" names the speaker only when the line passes to someone else, as a handoff cue. */
 function nextLabel(current: SlideDefinition, upcoming: SlideDefinition): string {
-  const speaker = speakerFor(upcoming.id);
-  return speaker && speaker !== speakerFor(current.id) ? `Next, ${speaker}:` : "Next:";
+  const speaker = upcoming.speaker;
+  return speaker && speaker !== current.speaker ? `Next, ${speaker}:` : "Next:";
 }
 
 function Script({ slides, index, step }: { slides: SlideDefinition[]; index: number; step: number }) {
   const slide = slides[index];
   const beat = slide.beats[Math.min(step, slide.beats.length - 1)];
   const next = nextLine(slides, index, step);
-  const speaker = speakerFor(slide.id);
+  const speaker = slide.speaker;
   return (
     <div className="space-y-3 overflow-y-auto px-6 pt-3 pb-4">
       {speaker ? <p className="text-base font-bold text-navy">{speaker}</p> : null}

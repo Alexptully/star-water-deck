@@ -50,6 +50,15 @@ Download `star-water-deck.html` from the latest release (or build it, below) and
 
 Who says what is set in `lineup` in `src/content/config.ts`. The notes panel (N) shows the speaker above each line and names the next speaker at every handoff.
 
+## Editing the script
+
+Press **S** for the script editor: every spoken line grouped by who says it, with the slide, the speaker and how long auto-present holds the line.
+
+- Edit a line and its hold time updates at about 3 words a second (you can change the seconds by hand). The clock at the top turns red past one minute.
+- **Save script** keeps your edits in this browser, and the notes panel and auto-present use them. Cmd or Ctrl+S saves too.
+- **Revert to previous save** steps back one save. **Reset to original** goes back to the script in the code (and can itself be reverted).
+- Saved edits stay in the browser you made them in. To make them the deck's script for everyone, click **Copy script** and send the text to whoever updates `src/content/content.ts`.
+
 After the last pitch slide comes the appendix (personas, media plan, the bottle, label panels, the mark, team, sources). Auto-present never runs into it; it is there for questions.
 
 ## Changing things
