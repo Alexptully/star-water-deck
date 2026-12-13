@@ -191,7 +191,6 @@ export function BrandSlide() {
           <p className="type-label text-gold">{brand.rejectedLabel}</p>
           <p className="type-caption mt-2 text-star-faint line-through">{brand.rejected.join(", ")}</p>
           <p className="type-caption mt-4 text-star-muted">{brand.why}</p>
-          <p className="type-caption mt-4 text-star-faint">{brand.typeface}</p>
         </Reveal>
       </div>
     </>
@@ -221,13 +220,13 @@ export function SourcesSlide() {
   return (
     <>
       <TopHeadline text={sourcesSlide.heading} />
-      <ol className="absolute inset-x-stage-x top-[240px] space-y-6">
+      <ol className="absolute inset-x-stage-x top-[220px] grid grid-cols-2 gap-x-16 gap-y-6">
         {Object.entries(sources).map(([key, source], index) => (
           <Reveal key={key} delay={0.05 + index * 0.04} rise={12}>
             <li>
               <p className="type-label text-star">{source.cite}</p>
               <p className="type-caption text-star-muted">{source.title}</p>
-              {source.url ? <p className="type-fine text-orbit-bright">{source.url}</p> : null}
+              {source.url ? <p className="type-fine break-all text-orbit-bright">{source.url}</p> : null}
             </li>
           </Reveal>
         ))}

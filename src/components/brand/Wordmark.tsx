@@ -9,7 +9,7 @@ type WordmarkProps = {
 const sizes = {
   hero: { big: "type-hero", small: "type-title" },
   display: { big: "type-display", small: "type-heading" },
-  title: { big: "type-title", small: "type-label" },
+  title: { big: "type-title", small: "type-body" },
 };
 
 /** The film sets "Water" in a regular weight with no caption shadow, so it reads as the quieter half. */

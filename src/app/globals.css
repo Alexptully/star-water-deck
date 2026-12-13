@@ -48,17 +48,17 @@
   --font-display: var(--font-overpass), ui-sans-serif, sans-serif;
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 
-  --text-fine: 18px;
+  --text-fine: 24px;
   --text-fine--line-height: 1.35;
-  --text-caption: 23px;
+  --text-caption: 28px;
   --text-caption--line-height: 1.38;
-  --text-label: 26px;
+  --text-label: 30px;
   --text-label--line-height: 1.25;
-  --text-body: 30px;
+  --text-body: 34px;
   --text-body--line-height: 1.4;
-  --text-lead: 40px;
+  --text-lead: 44px;
   --text-lead--line-height: 1.25;
-  --text-heading: 46px;
+  --text-heading: 50px;
   --text-heading--line-height: 1;
   --text-title: 92px;
   --text-title--line-height: 1.02;

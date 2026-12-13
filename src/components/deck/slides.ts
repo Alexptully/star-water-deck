@@ -1,5 +1,4 @@
 import { logoPointOnStage } from "@/components/brand/Logo";
-import { PANEL } from "@/components/brand/LabelArt";
 import { LENS_BOX } from "@/components/brand/LensDiagram";
 import {
   AppendixSlide,
@@ -22,7 +21,7 @@ import {
 import { CLOSE_BOTTLE, CloseSlide, END_LOGO, EndSlide } from "@/components/slides/CloseSlides";
 import { LANDING_CLUSTER, STAR_CENTER, clusters, molecule } from "@/components/slides/hook-data";
 import { BurstSlide, HookVideoSlide, IgniteSlide, OxygenSlide, RebornSlide, StardustSlide } from "@/components/slides/HookSlides";
-import { ClaireSlide, JobsSlide, MarisolSlide, personaHeart } from "@/components/slides/PeopleSlides";
+import { ClaireSlide, JOBS_STARS, JobsSlide, MarisolSlide, personaHeart } from "@/components/slides/PeopleSlides";
 import {
   GLOW_BOTTLE,
   GlowSlide,
@@ -30,7 +29,7 @@ import {
   LensSlide,
   bottleLensOnStage,
 } from "@/components/slides/ProductSlides";
-import { PopUpSlide, SignSlide, VOTE_ROW, VoteSlide, creditOnStage, openSpotOnStage } from "@/components/slides/ContestSlides";
+import { PopUpSlide, SignSlide, VoteSlide, creditOnStage, openSpotOnStage, voteWinnerOnStage } from "@/components/slides/ContestSlides";
 import { NAME_LOGO, NameSlide, NicknameSlide, ReframeSlide, TrustSlide, YearSlide } from "@/components/slides/StorySlides";
 import { config, hasAsset } from "@/content/config";
 import * as copy from "@/content/content";
@@ -47,7 +46,7 @@ function at(point: { x: number; y: number }, size: number): GlintSpot {
   return { x: point.x, y: point.y, size };
 }
 
-const voteWinner = { x: VOTE_ROW.left + VOTE_ROW.width / 2, y: Math.round(VOTE_ROW.top + (VOTE_ROW.width * PANEL.height) / PANEL.width / 2) };
+const voteWinner = voteWinnerOnStage();
 
 const oxygenEdge = { x: Math.round(molecule.o.x + molecule.oRadius * 0.72), y: Math.round(molecule.o.y - molecule.oRadius * 0.72) };
 
@@ -84,7 +83,7 @@ const pitch: SlideDefinition[] = [
   { id: "name", name: "Star Water", section: "Title treatment", part: "pitch", beats: copy.name.beats, notes: copy.name.notes, glint: [logoTip(NAME_LOGO, 40)], sky: 0.7, Content: NameSlide },
   { id: "glow", name: "The bottle glows", section: "Label", part: "pitch", beats: copy.glow.beats, notes: copy.glow.notes, sourcesByStep: [["teamPrototype"]], glint: [at(bottleLensOnStage(GLOW_BOTTLE), 50)], sky: 0.5, Content: GlowSlide },
   { id: "lens", name: "How it glows", section: "Label", part: "pitch", beats: copy.lens.beats, sourcesByStep: [["teamPrototype"]], glint: [{ x: LENS_DIAGRAM.left + LENS_BOX.focus.x + 15, y: LENS_DIAGRAM.top + LENS_BOX.focus.y, size: 34 }], sky: 0.4, Content: LensSlide },
-  { id: "jobs", name: "Second-chance jobs", part: "pitch", beats: copy.jobs.beats, notes: copy.jobs.notes, printSteps: [1], glint: [{ x: 1680, y: 300, size: 40 }], sky: 0.45, Content: JobsSlide },
+  { id: "jobs", name: "Second-chance jobs", part: "pitch", beats: copy.jobs.beats, notes: copy.jobs.notes, printSteps: [1], glint: [{ x: 1680, y: 300, size: 40 }, at(JOBS_STARS[3], 44)], sky: 0.45, Content: JobsSlide },
   { id: "marisol", name: "Persona: Marisol", section: "Personas", part: "pitch", beats: copy.marisol.beats, glint: [at(personaHeart("long"), 42)], sky: 0.55, Content: MarisolSlide },
   { id: "claire", name: "Persona: Claire", section: "Personas", part: "pitch", beats: copy.claire.beats, glint: [at(personaHeart("bob"), 42)], sky: 0.55, Content: ClaireSlide },
   { id: "print", name: "Print ad", section: "Print ad", part: "pitch", beats: copy.printAd.beats, glint: [{ x: 550, y: 586, size: 34 }], sky: 0.4, Content: PrintSlide },
@@ -106,7 +105,7 @@ const appendixSlides: SlideDefinition[] = [
   { id: "contest", name: "How the label contest works", section: "Guerrilla", part: "appendix", beats: copy.contestDetail.beats, sourcesByStep: [["la28Dates"]], glint: [null], sky: 0.2, Content: ContestDetailSlide },
   { id: "bottle-build", name: "How the bottle works", section: "Label", part: "appendix", beats: copy.bottleBuild.beats, sourcesByStep: [["teamPrototype"]], glint: [null], sky: 0.2, Content: BottleBuildSlide },
   { id: "label-panels", name: "Label panels", section: "Label", part: "appendix", beats: copy.labelPanels.beats, sourcesByStep: [["teamPrototype"]], glint: [null], sky: 0.2, Content: LabelPanelsSlide },
-  { id: "brand", name: "The mark", section: "Title treatment", part: "appendix", beats: copy.brand.beats, glint: [null], sky: 0.2, Content: BrandSlide },
+  { id: "brand", name: "The mark", section: "Title treatment", part: "appendix", beats: copy.brand.beats, notes: [copy.brand.typeface], glint: [null], sky: 0.2, Content: BrandSlide },
   { id: "team", name: "Team", part: "appendix", beats: copy.teamSlide.beats, glint: [null], sky: 0.3, Content: TeamSlide },
   { id: "sources", name: "Sources", part: "appendix", beats: copy.sourcesSlide.beats, glint: [null], sky: 0.2, Content: SourcesSlide },
 ];
@@ -125,7 +124,7 @@ const scenery: Record<string, Pick<SlideDefinition, "planets" | "skyline">> = {
   name: { planets: { rose: { x: 1660, y: 860, size: 64 } } },
   glow: { planets: { violet: { x: 420, y: 250, size: 70 } }, skyline: true },
   lens: { planets: { violet: { x: 250, y: 790, size: 58 } } },
-  jobs: { planets: { rose: { x: 1530, y: 560, size: 64 } }, skyline: true },
+  jobs: { skyline: true },
   print: { planets: { rose: { x: 1680, y: 800, size: 58 } } },
   social: { planets: { violet: { x: 1620, y: 820, size: 62 } } },
   launch: { planets: { rose: { x: 1580, y: 250, size: 72 }, violet: { x: 300, y: 880, size: 50 } } },
