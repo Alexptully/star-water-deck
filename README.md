@@ -42,10 +42,13 @@ Download `star-water-deck.html` from the latest release (or build it, below) and
 ## The minute
 
 - **0 to 11.5 s:** our star life-cycle film (music only, with its own captions). Let it play and start talking on 2032. If the film is switched off, a drawn version tells the same story in the same time.
-- **11.5 to 23 s:** the problem (2032, "sewer water", trust) and the name.
-- **23 to 27 s:** the glowing bottle (hold up the real one).
-- **27 to 38.5 s:** second-chance jobs and the two personas.
-- **38.5 to 58.5 s:** print, social, the label pop-ups where anyone can submit and sign a design (our guerrilla approach), the launch plan, then the close.
+- **11.5 to 23.5 s, Sophie:** the problem (2032, "sewer water", trust) and the name.
+- **23.5 to 34 s, Alex:** the glowing bottle (hold up the real one) and the second-chance jobs.
+- **34 to 43.5 s, Riya:** the two personas, then the print and social ads.
+- **43.5 to 50.5 s, Jake:** the label pop-ups where anyone can submit and sign a design (our guerrilla approach).
+- **50.5 to 58 s, Matt:** the launch plan, then the close.
+
+Who says what is set in `lineup` in `src/content/config.ts`. The notes panel (N) shows the speaker above each line and names the next speaker at every handoff.
 
 After the last pitch slide comes the appendix (personas, media plan, the bottle, label panels, the mark, team, sources). Auto-present never runs into it; it is there for questions.
 

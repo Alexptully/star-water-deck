@@ -2,6 +2,7 @@
 
 import { Pause, Play, Printer, X } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
+import { speakerFor } from "@/content/config";
 import { ease } from "@/lib/motion";
 import { Button } from "./Button";
 import { elapsedBefore, formatClock, pitchLength, type SlideDefinition } from "./deckTypes";
@@ -36,12 +37,28 @@ function Clock({ slides, index, step }: { slides: SlideDefinition[]; index: numb
   );
 }
 
+/** The next line to say, and the slide it belongs to, which may be the next slide. */
+function nextLine(slides: SlideDefinition[], index: number, step: number) {
+  const slide = slides[index];
+  if (step + 1 < slide.beats.length) return { beat: slide.beats[step + 1], slide };
+  const following = slides[index + 1];
+  return following ? { beat: following.beats[0], slide: following } : undefined;
+}
+
+/** "Next:" names the speaker only when the line passes to someone else, as a handoff cue. */
+function nextLabel(current: SlideDefinition, upcoming: SlideDefinition): string {
+  const speaker = speakerFor(upcoming.id);
+  return speaker && speaker !== speakerFor(current.id) ? `Next, ${speaker}:` : "Next:";
+}
+
 function Script({ slides, index, step }: { slides: SlideDefinition[]; index: number; step: number }) {
   const slide = slides[index];
   const beat = slide.beats[Math.min(step, slide.beats.length - 1)];
-  const nextBeat = slide.beats[step + 1] ?? slides[index + 1]?.beats[0];
+  const next = nextLine(slides, index, step);
+  const speaker = speakerFor(slide.id);
   return (
     <div className="space-y-3 overflow-y-auto px-6 pt-3 pb-4">
+      {speaker ? <p className="text-base font-bold text-navy">{speaker}</p> : null}
       <p className="text-2xl leading-snug font-semibold">{beat.say}</p>
       <p className="text-sm text-ink-muted">{`Held for ${(beat.ms / 1000).toFixed(1)} s in auto-present`}</p>
       {(slide.notes ?? []).map((paragraph) => (
@@ -49,7 +66,7 @@ function Script({ slides, index, step }: { slides: SlideDefinition[]; index: num
           {paragraph}
         </p>
       ))}
-      {nextBeat ? <p className="text-base text-ink-muted">{`Next: ${nextBeat.say}`}</p> : null}
+      {next ? <p className="text-base text-ink-muted">{`${nextLabel(slide, next.slide)} ${next.beat.say}`}</p> : null}
     </div>
   );
 }

@@ -22,6 +22,18 @@ export const config = {
   ],
 
   /**
+   * Who says which part of the pitch, in order: one turn each, listed by the slides that person speaks
+   * over. The notes panel (N) shows the speaker beside every line. Nobody talks over the film.
+   */
+  lineup: [
+    { name: "Sophie", slides: ["year", "nickname", "trust", "reframe", "name"] },
+    { name: "Alex", slides: ["glow", "lens", "jobs"] },
+    { name: "Riya", slides: ["marisol", "claire", "print", "social"] },
+    { name: "Jake", slides: ["popup", "vote", "star"] },
+    { name: "Matt", slides: ["launch", "close", "end"] },
+  ] as Array<{ name: string; slides: string[] }>,
+
+  /**
    * The opening film (the star life cycle, music only, with its own captions). It plays as the first
    * slide and replaces the five drawn opening slides. Set it to "" to use the drawn opening instead.
    */
@@ -40,6 +52,11 @@ export const config = {
     bottlePhoto: "",
   },
 } as const;
+
+/** The team member who speaks over a slide, or undefined for the film and the appendix. */
+export function speakerFor(slideId: string): string | undefined {
+  return config.lineup.find((turn) => turn.slides.includes(slideId))?.name;
+}
 
 export function hasAsset(path: string): boolean {
   return path.trim().length > 0;
