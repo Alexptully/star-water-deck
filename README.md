@@ -4,6 +4,8 @@ Our IYA Innovators Forum pitch for Prompt 4, built as a website. It runs in any 
 
 **Open the live deck:** https://alexptully.github.io/star-water-deck/
 
+**Film edition (version 2):** https://alexptully.github.io/star-water-deck/v2/ (same pitch in the look of our star film, on the `film-look` branch)
+
 ## Presenting
 
 1. Open the live link (or `star-water-deck.html`, see below) in Chrome.
@@ -81,5 +83,5 @@ Press **P** (or open `/print/`), then print from Chrome with **Margins: None** a
 ## Working together
 
 - Make a branch, commit, push, and open a pull request. Never push straight to `main`.
-- When a pull request merges into `main`, GitHub rebuilds the live site in about a minute. If `npm run check` fails, the live site keeps the last good version.
+- When a pull request merges into `main`, or anything is pushed to `film-look`, GitHub rebuilds both sites in about two minutes. If `npm run check` fails on either branch, both sites keep their last good version.
 - The team rules (design, writing and the 60 second timing) are in `CLAUDE.md`. Read it before changing slides.
