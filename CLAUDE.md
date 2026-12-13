@@ -24,7 +24,7 @@ The visual reference is the Standard Physics deck: one full-bleed stage, huge di
 
 Every slide is drawn on a fixed 1920 by 1080 stage that scales to fit the window, so sizes in code are real pixels at 1080p.
 
-Keep the slides clean: no progress bar, dots or slide numbers. Each slide's footer carries only its sources and, if the assignment has a rubric, its rubric tag.
+Keep the slides clean: no progress bar, dots, slide numbers or footer. A slide's sources (`sourcesByStep`) and the brief requirement it covers (`section`) show in the notes panel (N) instead, and every source is listed on the appendix Sources slide.
 
 ## Commands
 
@@ -48,7 +48,7 @@ The pitch is a one-minute, Pecha Kucha-style talk: a new slide every one to thre
 ## General
 
 - Don't write summary markdown files or make copies of files (`.backup`, `.old`). We use Git.
-- Use tools to understand a problem before changing code. Never make up data or statistics. Every number on a slide needs a source in `sources.ts` and in that slide's footer.
+- Use tools to understand a problem before changing code. Never make up data or statistics. Every number on a slide needs a source in `sources.ts` and in that slide's `sourcesByStep` (shown in the notes panel).
 - Label estimates and dated figures honestly, for example "2019 estimate" or "team estimates".
 - Code should explain itself through clear names. Comment only tricky logic.
 - Passing the lint and cyclomatic complexity checks is a hard requirement, the same as a type error or a failing test. Pull branchy logic into named functions, replace nested conditionals with early returns or a lookup, and split a function that does more than one job.
@@ -138,8 +138,8 @@ If your Claude Code setup has the `better-*` skills (`better-ui`, `better-typogr
 
 ## Before you finish, verify
 
-1. Every required section from the brief is clearly visible, and each slide's footer tag says which one it covers.
+1. Every required section from the brief is clearly visible, and each slide's `section` (shown in the notes panel) says which one it covers.
 2. There are no em dashes anywhere in the project.
-3. Every stat has a source in its slide's footer and an entry on the sources page.
+3. Every stat has a source in its slide's `sourcesByStep` and an entry on the Sources slide.
 4. Keyboard navigation, auto-present (A), speaker notes (N), full screen (F) and print-to-PDF (P) all work, and auto-present still finishes inside 60 seconds.
 5. `npm run check` passes with no errors.

@@ -9,7 +9,6 @@ import { NotesPanel } from "./NotesPanel";
 import { ScriptEditor } from "./ScriptEditor";
 import { Planets, Skyline } from "./Scenery";
 import { Sky } from "./Sky";
-import { SlideFooter } from "./SlideFooter";
 import { slides } from "./slides";
 import { Toast } from "./Toast";
 import { useAutoplay } from "./useAutoplay";
@@ -65,7 +64,7 @@ function useAutoPresent(index: number, step: number, goTo: (index: number) => vo
 
 type StageProps = { index: number; step: number; ready: boolean; scale: number | null };
 
-/** The 1080p stage: deep space, the film's planets and skyline, the current slide, the traveling star, the footer and the grain. */
+/** The 1080p stage: deep space, the film's planets and skyline, the current slide, the traveling star and the grain. */
 function Stage({ index, step, ready, scale }: StageProps) {
   const slide = slides[index];
   const visible = ready && scale !== null;
@@ -89,7 +88,6 @@ function Stage({ index, step, ready, scale }: StageProps) {
         )}
       </AnimatePresence>
       <Glint spot={ready ? glintForStep(slide, step) : null} turn={stepsBefore(slides, index, step)} rest={lastGlint(slides, index, step)} />
-      <SlideFooter slide={slide} step={step} />
       <div aria-hidden className="grain pointer-events-none absolute inset-0 z-40" />
     </div>
   );

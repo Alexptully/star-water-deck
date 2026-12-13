@@ -1,5 +1,5 @@
 /**
- * Every source in the deck. A slide's footer cites by key, and the Sources slide lists them all.
+ * Every source in the deck. A slide cites by key (shown in the notes panel), and the Sources slide lists them all.
  * Add a number to a slide only after its source is here.
  */
 export const sources = {

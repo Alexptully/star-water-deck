@@ -4,7 +4,8 @@ import { Pause, Play, Printer, X } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import { ease } from "@/lib/motion";
 import { Button } from "./Button";
-import { elapsedBefore, formatClock, pitchLength, type SlideDefinition } from "./deckTypes";
+import { sources } from "@/content/sources";
+import { elapsedBefore, formatClock, pitchLength, sourcesForStep, type SlideDefinition } from "./deckTypes";
 
 const shortcuts = [
   ["Auto-present", "A"],
@@ -51,6 +52,18 @@ function nextLabel(current: SlideDefinition, upcoming: SlideDefinition): string 
   return speaker && speaker !== current.speaker ? `Next, ${speaker}:` : "Next:";
 }
 
+/** The step's sources and the brief requirement it covers: off the slide, but here if a judge asks. */
+function Citations({ slide, step }: { slide: SlideDefinition; step: number }) {
+  const cited = sourcesForStep(slide, step).map((id) => sources[id].cite);
+  if (cited.length === 0 && !slide.section) return null;
+  return (
+    <p className="text-sm text-ink-muted">
+      {slide.section ? <span className="font-semibold text-ink">{`Covers: ${slide.section}. `}</span> : null}
+      {cited.length > 0 ? `Source${cited.length > 1 ? "s" : ""}: ${cited.join("; ")}` : null}
+    </p>
+  );
+}
+
 function Script({ slides, index, step }: { slides: SlideDefinition[]; index: number; step: number }) {
   const slide = slides[index];
   const beat = slide.beats[Math.min(step, slide.beats.length - 1)];
@@ -67,6 +80,7 @@ function Script({ slides, index, step }: { slides: SlideDefinition[]; index: num
         </p>
       ))}
       {next ? <p className="text-base text-ink-muted">{`${nextLabel(slide, next.slide)} ${next.beat.say}`}</p> : null}
+      <Citations slide={slide} step={step} />
     </div>
   );
 }

@@ -9,7 +9,6 @@ import { Glint } from "./Glint";
 import { StillProvider } from "./primitives";
 import { Planets, Skyline } from "./Scenery";
 import { Sky } from "./Sky";
-import { SlideFooter } from "./SlideFooter";
 import { slides } from "./slides";
 
 type Page = { slide: SlideDefinition; step: number };
@@ -29,7 +28,6 @@ function PrintPage({ slide, step }: Page) {
       <Skyline show={slide.skyline ?? false} />
       <slide.Content step={step} />
       <Glint spot={glintForStep(slide, step)} turn={0} />
-      <SlideFooter slide={slide} step={step} />
       <div aria-hidden className="grain pointer-events-none absolute inset-0" />
     </section>
   );

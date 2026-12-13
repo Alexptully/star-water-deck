@@ -10,7 +10,7 @@ The Metropolitan Water District (MWD) plans to distribute purified water for dri
 
 ## Required, and where each one is
 
-Every item below is on screen, and each slide's footer names the one it covers.
+Every item below is on screen, and each slide's notes (N) name the one it covers.
 
 | Requirement | Slide |
 | --- | --- |

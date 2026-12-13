@@ -10,7 +10,7 @@ export type SlideDefinition = {
   id: string;
   /** Read by the notes panel and screen readers. */
   name: string;
-  /** The requirement from the brief this slide covers, shown in the footer. */
+  /** The requirement from the brief this slide covers, shown in the notes panel. */
   section?: string;
   /** The timed one-minute pitch, or the appendix that auto-present never reaches. */
   part: "pitch" | "appendix";
