@@ -42,7 +42,7 @@ Download `star-water-deck.html` from the latest release (or build it, below) and
 ## The minute
 
 - **0 to 11.5 s:** our star life-cycle film (music only, with its own captions). Let it play and start talking on 2032. If the film is switched off, a drawn version tells the same story in the same time.
-- **11.5 to 23 s:** the problem (2032, "toilet to tap", trust) and the name.
+- **11.5 to 23 s:** the problem (2032, "sewer water", trust) and the name.
 - **23 to 27 s:** the glowing bottle (hold up the real one).
 - **27 to 38.5 s:** second-chance jobs and the two personas.
 - **38.5 to 58.5 s:** print, social, the label pop-ups where anyone can submit and sign a design (our guerrilla approach), the launch plan, then the close.
