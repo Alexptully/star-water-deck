@@ -1,0 +1,374 @@
+import type { PlaceId } from "@/lib/la";
+
+/**
+ * Every slide's words, numbers and speaker lines live here, in deck order.
+ *
+ * Each slide has `beats`: one per build step. `say` is the line to speak while that step is on screen,
+ * and `ms` is how long auto-present (the A key) holds the step. The pitch beats add up to one minute;
+ * the notes panel (N) shows the running total. Change a line, then re-time its beat at about
+ * 3 words a second.
+ */
+export type Beat = { say: string; ms: number };
+
+/* ---------------------------------------------------------------- The hook: how stars make water
+ * These five slides fill the 10 second slot saved for the team's star life-cycle video. Their beats add
+ * up to exactly 10 seconds, so dropping the video in (config.hookVideo) leaves the minute unchanged. */
+
+export const hookVideo = {
+  title: "The life of a star",
+  say: "Let the film run. If it has no sound, read the five hook lines over it.",
+};
+
+export const ignite = {
+  headline: "Stars shine for billions of years",
+  beats: [{ say: "Stars shine for billions of years.", ms: 1800 }],
+};
+
+export const burst = {
+  headline: "When a star dies, it scatters what it made",
+  beats: [{ say: "When one dies, it scatters what it made,", ms: 2400 }],
+};
+
+export const reborn = {
+  headline: "That dust becomes new stars",
+  beats: [{ say: "and that dust builds new stars.", ms: 1800 }],
+};
+
+export const oxygen = {
+  headline: "The oxygen in water was made inside a star",
+  atoms: { oxygen: "O", hydrogen: "H" },
+  beats: [{ say: "The oxygen in water was made inside a star.", ms: 2700 }],
+};
+
+export const stardust = {
+  headline: "Water is already stardust",
+  beats: [{ say: "Water is already stardust.", ms: 1300 }],
+};
+
+/* ---------------------------------------------------------------- The problem */
+
+export const year = {
+  /** Start-up year for Pure Water Southern California (MWD fact sheet) and the brief's 2032 date. */
+  year: 2032,
+  countFrom: 2026,
+  caption: "Southern California starts drinking purified wastewater",
+  beats: [{ say: "In 2032, Southern California starts drinking purified wastewater.", ms: 2650 }],
+};
+
+export const nickname = {
+  phrase: "Toilet to tap",
+  caption: "The nickname most people hear first",
+  beats: [{ say: "People hear “toilet to tap” and stop listening,", ms: 2650 }],
+};
+
+export const trust = {
+  headline: "Trust is lowest where agencies failed people before",
+  /** Neighborhoods drawn dim on the map. Illustrative only; the brief names no specific places. */
+  dimmed: ["boyleHeights", "eastLA", "huntingtonPark", "watts", "compton", "pacoima"] as PlaceId[],
+  labeled: ["boyleHeights", "watts", "pacoima"] as PlaceId[],
+  beats: [{ say: "especially where agencies have broken their trust before.", ms: 2650 }],
+};
+
+/* ---------------------------------------------------------------- The reframe and the name */
+
+export const reframe = {
+  oldWord: "Recycled",
+  newWord: "Reborn",
+  beats: [{ say: "So we don't say recycled. We say reborn.", ms: 2650 }],
+};
+
+export const name = {
+  wordmark: "Star",
+  wordmarkSmall: "water",
+  beats: [{ say: "This is Star Water.", ms: 1400 }],
+  notes: [
+    "The mark is the team's SW monogram from Figma: the W points like a star, the S orbits it, and a four-point star rises behind both.",
+    "“Water” stays tiny, the way Liquid Death sets “mountain water” under its name.",
+  ],
+};
+
+/* ---------------------------------------------------------------- The product */
+
+export const glow = {
+  headline: "The bottle glows",
+  beats: [{ say: "The bottle glows.", ms: 1400 }],
+  notes: ["If the real bottle is in the room, hold it up now with a phone light behind it."],
+};
+
+export const lens = {
+  headline: "Water-filled lenses focus light onto a star",
+  labels: {
+    light: "Light",
+    lens: "Dome lens",
+    water: "Water",
+    screen: "Back label glows",
+  },
+  beats: [{ say: "Water-filled lenses focus light onto a star.", ms: 2350 }],
+};
+
+export const labels = {
+  headline: "Every neighborhood designs its own label",
+  editions: [
+    { place: "boyleHeights", motif: "papel", palette: "lemon" },
+    { place: "santaMonica", motif: "wheel", palette: "sky" },
+    { place: "leimertPark", motif: "drum", palette: "gold" },
+    { place: "vanNuys", motif: "plane", palette: "sky" },
+    { place: "watts", motif: "towers", palette: "lemon" },
+    { place: "highlandPark", motif: "palm", palette: "gold" },
+  ] as Array<{ place: PlaceId; motif: LabelMotif; palette: LabelPalette }>,
+  beats: [{ say: "Every neighborhood designs its own label", ms: 2000 }],
+};
+
+export type LabelMotif = "papel" | "wheel" | "drum" | "plane" | "towers" | "palm" | "none";
+export type LabelPalette = "lemon" | "sky" | "gold";
+
+export const vote = {
+  headline: "Neighbors vote for the winner",
+  caption: "label vote",
+  place: "boyleHeights" as PlaceId,
+  /** Share of the bar each design fills. A mockup of the voting page, not results. */
+  entries: [
+    { motif: "papel", palette: "lemon", fill: 0.92, winner: true },
+    { motif: "palm", palette: "sky", fill: 0.58, winner: false },
+    { motif: "none", palette: "gold", fill: 0.4, winner: false },
+  ] as Array<{ motif: LabelMotif; palette: LabelPalette; fill: number; winner: boolean }>,
+  beats: [{ say: "and votes on the winner.", ms: 1650 }],
+};
+
+/* ---------------------------------------------------------------- The people */
+
+export const jobs = {
+  headline: "Bottled by Angelenos who need a second chance",
+  groups: ["People home from prison", "Older workers", "People with disabilities"],
+  beats: [
+    { say: "Angelenos who need a second chance bottle it:", ms: 2650 },
+    { say: "people home from prison, older workers, people with disabilities.", ms: 3000 },
+  ],
+  notes: [
+    "The brief mentions a possible Homeboy Industries tie-in. If it happens, this is the slide it belongs on.",
+  ],
+};
+
+export type Persona = {
+  name: string;
+  age: number;
+  place: PlaceId;
+  work: string;
+  belief: string;
+  details: Array<{ label: string; value: string }>;
+};
+
+export const marisol: Persona & { beats: Beat[] } = {
+  name: "Marisol",
+  age: 29,
+  place: "boyleHeights",
+  work: "Line cook saving for her own food truck",
+  belief: "Won't drink the tap",
+  details: [
+    { label: "Water today", value: "She buys gallon jugs because her family never trusted the tap" },
+    { label: "What she needs", value: "Proof from people she knows, not from an agency" },
+    { label: "Where she meets us", value: "Her neighborhood's label vote, Metro bus shelters, TikTok" },
+    { label: "What wins her", value: "Neighbors on the bottling line and a label her block designed" },
+  ],
+  beats: [{ say: "It's for Marisol in Boyle Heights, who won't drink the tap,", ms: 3400 }],
+};
+
+export const claire: Persona & { beats: Beat[] } = {
+  name: "Claire",
+  age: 44,
+  place: "santaMonica",
+  work: "Creative director at a design studio",
+  belief: "Pays for a story",
+  details: [
+    { label: "Water today", value: "Premium still and sparkling brands, chosen partly for the bottle" },
+    { label: "What she needs", value: "Something worth putting on the table, with a story she can retell" },
+    { label: "Where she meets us", value: "LA Magazine, Instagram Reels, the LA28 Olympics" },
+    { label: "What wins her", value: "A bottle that glows and limited neighborhood editions" },
+  ],
+  beats: [{ say: "and Claire in Santa Monica, who buys the story.", ms: 3000 }],
+};
+
+/* ---------------------------------------------------------------- The campaign */
+
+/** Labels for the where-and-when block on the campaign slides. */
+export const placementLabels = { where: "Where", when: "When" };
+
+export const printAd = {
+  heading: "Print ad",
+  where: "LA Magazine and Metro bus shelters",
+  when: "From Earth Day, April 22, 2027",
+  poster: {
+    headline: "Made with stardust",
+    body: "Every drop of water is already stardust. Ours came back for a second life.",
+  },
+  beats: [{ say: "Find us in LA Magazine and bus shelters,", ms: 2650 }],
+};
+
+export const social = {
+  heading: "Social media ad",
+  where: "TikTok and Instagram Reels",
+  when: "Weekly from April 2027",
+  story: {
+    series: "Take two",
+    caption: "Meet Dee. She bottles Star Water in Boyle Heights.",
+    handle: "starwater.la",
+    sound: "Original sound: Take two",
+  },
+  drop: {
+    title: "Leimert Park, pick your label",
+    action: "Vote for your neighborhood's label",
+  },
+  beats: [{ say: "on TikTok and Reels,", ms: 1400 }],
+};
+
+export const sidewalk = {
+  heading: "Sidewalk stars",
+  line: "We pressure-wash stars into grimy sidewalks with Star Water",
+  starText: { name: "Boyle Heights", small: "Washed with Star Water" },
+  beats: [{ say: "and on sidewalks, where we pressure-wash stars into the grime.", ms: 3200 }],
+  notes: [
+    "Reverse graffiti: we clean the shape instead of painting it, so there is no paint to remove and the water itself makes the ad.",
+    "Each star carries the name of a neighborhood, and later the name of a Star Water bottler from that neighborhood.",
+  ],
+};
+
+export const walk = {
+  headline: "Every neighborhood gets a Walk of Fame",
+  stars: [
+    "pacoima",
+    "vanNuys",
+    "northHollywood",
+    "burbank",
+    "glendale",
+    "pasadena",
+    "highlandPark",
+    "silverLake",
+    "hollywood",
+    "koreatown",
+    "downtown",
+    "boyleHeights",
+    "eastLA",
+    "westwood",
+    "santaMonica",
+    "venice",
+    "culverCity",
+    "leimertPark",
+    "inglewood",
+    "huntingtonPark",
+    "watts",
+    "compton",
+    "elMonte",
+    "whittier",
+    "longBeach",
+    "sanPedro",
+  ] as PlaceId[],
+  labeled: ["pacoima", "pasadena", "boyleHeights", "santaMonica", "watts", "longBeach"] as PlaceId[],
+  beats: [{ say: "Every neighborhood gets a Walk of Fame.", ms: 2350 }],
+};
+
+export const launch = {
+  heading: "Placement and launch",
+  milestones: [
+    { when: "April 22, 2027", what: "Earth Day launch: print, social and the label vote open" },
+    { when: "Late 2027", what: "LADWP aims to open its local purification plant" },
+    { when: "July 14, 2028", what: "LA28 Olympics: sidewalk stars near every venue" },
+    { when: "2032", what: "Purified water reaches Southern California taps" },
+  ],
+  beats: [{ say: "We launch Earth Day 2027 and build to the Olympics.", ms: 3000 }],
+};
+
+/* ---------------------------------------------------------------- The close */
+
+export const close = {
+  line: "A second chance at water, and at life",
+  beats: [{ say: "A second chance at water, and at life.", ms: 2650 }],
+};
+
+export const end = {
+  tagline: "Made with stardust",
+  beats: [{ say: "Star Water. Made with stardust.", ms: 1650 }],
+};
+
+/* ---------------------------------------------------------------- Appendix */
+
+export const appendix = {
+  heading: "Appendix",
+  line: "The detail behind the minute",
+  contents: ["Personas", "Media plan", "How the bottle glows", "Label panels", "Brand", "Team", "Sources"],
+  beats: [{ say: "The appendix holds the detail for questions.", ms: 3000 }],
+};
+
+export const personaDetail = {
+  heading: "The two personas",
+  beats: [
+    {
+      say: "Marisol and Claire sit at the two ends of the brief: a neighborhood with reasons to distrust the tap, and a buyer who pays for premium water.",
+      ms: 4000,
+    },
+  ],
+  notes: ["Both are personas, built from the brief's description of LA's communities. Swap in details from real conversations if the team has them."],
+};
+
+export const mediaPlan = {
+  heading: "Where and when every piece runs",
+  columns: ["Piece", "Where", "When", "Who it reaches"],
+  rows: [
+    ["Title treatment and label", "Every bottle, with a neighborhood edition in local markets", "From launch", "Everyone who picks one up"],
+    ["Label vote", "Neighborhood councils, libraries and the Star Water site", "Opens April 22, 2027", "Marisol and her neighbors"],
+    ["Print ad", "LA Magazine and Metro bus shelters", "From April 2027", "Claire in print, Marisol at the bus stop"],
+    ["Social media ad", "TikTok and Instagram Reels: Take two stories and label drops", "Weekly from April 2027", "Both, and their friends"],
+    ["Guerrilla", "Sidewalk stars in every neighborhood, then near LA28 venues", "Ongoing, peaking July 2028", "Anyone who walks by"],
+  ],
+  beats: [{ say: "Every piece has a place and a date.", ms: 3000 }],
+};
+
+export const bottleBuild = {
+  heading: "How the glowing bottle works",
+  parts: [
+    { label: "Shell", value: "1 mm clear PETG, vacuum-formed from a 20 by 18 inch sheet over a 3D-printed buck" },
+    { label: "Halves", value: "Two formed halves, trimmed and joined with clear epoxy at the flange" },
+    { label: "Lenses", value: "Domes in the front wall fill with water and bend light inward" },
+    { label: "Glow screen", value: "The back label stays opaque white or silver, so the focused light shows up as a star" },
+    { label: "Demo light", value: "An LED in the base lights it on stage" },
+  ],
+  beats: [{ say: "The shell is formed plastic; the water inside does the focusing.", ms: 3000 }],
+};
+
+export const labelPanels = {
+  heading: "The label panels",
+  front: { title: "Front panel, 95.8 by 77.0 mm", note: "The red outline is cut out, a star window over the lenses" },
+  back: { title: "Back panel, 95.8 by 77.0 mm", note: "Keep it opaque white or silver: it is the glow screen" },
+  print: "Print at 100% scale. Panels sit between the seams, bottom edge 1 mm above the lower facet base.",
+  beats: [{ say: "Sophie and Riya's panels wrap the bottle between its seams.", ms: 3000 }],
+};
+
+export const brand = {
+  heading: "The mark",
+  pieces: [
+    { label: "Star", value: "The four-point star that rises behind the letters" },
+    { label: "W", value: "Pointed at every tip, like the star behind it" },
+    { label: "S", value: "An orbit that circles the W" },
+  ],
+  swatches: [
+    { token: "--color-navy", name: "Navy" },
+    { token: "--color-orbit", name: "Orbit blue" },
+    { token: "--color-gold", name: "Star gold" },
+    { token: "--color-sky", name: "Sky" },
+    { token: "--color-lemon", name: "Lemon" },
+  ],
+  typeface: "Set in Bricolage Grotesque, from Google Fonts",
+  rejectedLabel: "Names we tried first",
+  rejected: ["Dino", "Palms Water", "H2 Whoa", "Wishwater", "Lumi", "Second Water", "Gleam", "Glimmer", "Reverie"],
+  why: "Star ties the pieces together: LA as the city of stars, stars that die and come back, and people who are ready to shine.",
+  beats: [{ say: "We tried nine names before Star.", ms: 3000 }],
+};
+
+export const teamSlide = {
+  heading: "Who made what",
+  beats: [{ say: "Five of us built it.", ms: 3000 }],
+};
+
+export const sourcesSlide = {
+  heading: "Sources",
+  beats: [{ say: "Every number in the deck comes from these.", ms: 3000 }],
+};

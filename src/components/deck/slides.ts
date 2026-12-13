@@ -1,0 +1,134 @@
+import { logoPointOnStage } from "@/components/brand/Logo";
+import { mapToStage } from "@/components/brand/LaMap";
+import { LENS_BOX } from "@/components/brand/LensDiagram";
+import { PANEL } from "@/components/brand/LabelArt";
+import { SIDEWALK } from "@/components/brand/Sidewalk";
+import {
+  AppendixSlide,
+  BottleBuildSlide,
+  BrandSlide,
+  LabelPanelsSlide,
+  MediaPlanSlide,
+  PersonaDetailSlide,
+  SourcesSlide,
+  TeamSlide,
+} from "@/components/slides/AppendixSlides";
+import {
+  LaunchSlide,
+  PrintSlide,
+  SIDEWALK_BOX,
+  SidewalkSlide,
+  SocialSlide,
+  TIMELINE,
+  WALK_MAP,
+  WalkSlide,
+  milestoneX,
+} from "@/components/slides/CampaignSlides";
+import { CLOSE_BOTTLE, CloseSlide, END_LOGO, EndSlide } from "@/components/slides/CloseSlides";
+import { LANDING_CLUSTER, STAR_CENTER, clusters, molecule } from "@/components/slides/hook-data";
+import { BurstSlide, HookVideoSlide, IgniteSlide, OxygenSlide, RebornSlide, StardustSlide } from "@/components/slides/HookSlides";
+import { ClaireSlide, JobsSlide, MarisolSlide, personaHeart } from "@/components/slides/PeopleSlides";
+import {
+  GLOW_BOTTLE,
+  GlowSlide,
+  LABEL_GRID,
+  LENS_DIAGRAM,
+  LabelsSlide,
+  LensSlide,
+  VOTE_ROW,
+  VoteSlide,
+  bottleLensOnStage,
+  labelCell,
+} from "@/components/slides/ProductSlides";
+import { NAME_LOGO, NameSlide, NicknameSlide, ReframeSlide, TrustSlide, YearSlide } from "@/components/slides/StorySlides";
+import { config, hasAsset } from "@/content/config";
+import * as copy from "@/content/content";
+import type { SlideDefinition } from "./deckTypes";
+import type { GlintSpot } from "./Glint";
+
+/* ---------------------------------------------------------------- Where the traveling star lands */
+
+function logoTip(box: { left: number; top: number; size: number }, size: number): GlintSpot {
+  return { ...logoPointOnStage(box), size };
+}
+
+function at(point: { x: number; y: number }, size: number): GlintSpot {
+  return { x: point.x, y: point.y, size };
+}
+
+const labelCenter = (() => {
+  const cell = labelCell(0);
+  const scale = LABEL_GRID.width / PANEL.width;
+  return { x: Math.round(cell.left + (PANEL.width / 2) * scale), y: Math.round(cell.top + (PANEL.height / 2) * scale) };
+})();
+
+const voteWinner = { x: VOTE_ROW.left + VOTE_ROW.width / 2, y: Math.round(VOTE_ROW.top + (VOTE_ROW.width * PANEL.height) / PANEL.width / 2) };
+
+const sidewalkTip = (() => {
+  const scale = SIDEWALK_BOX.width / SIDEWALK.width;
+  return { x: Math.round(SIDEWALK_BOX.left + SIDEWALK.star.x * scale), y: Math.round(SIDEWALK_BOX.top + 60 + 65 * scale) };
+})();
+
+const oxygenEdge = { x: Math.round(molecule.o.x + molecule.oRadius * 0.72), y: Math.round(molecule.o.y - molecule.oRadius * 0.72) };
+
+/* ---------------------------------------------------------------- The opening: 10 seconds */
+
+const hookSlides: SlideDefinition[] = [
+  { id: "ignite", name: "Stars shine", part: "pitch", beats: copy.ignite.beats, sourcesByStep: [["nasaStars"]], glint: [at(STAR_CENTER, 120)], sky: 0.95, Content: IgniteSlide },
+  { id: "burst", name: "A star dies", part: "pitch", beats: copy.burst.beats, sourcesByStep: [["esaHerschel"]], glint: [null], sky: 0.8, Content: BurstSlide },
+  { id: "reborn", name: "New stars", part: "pitch", beats: copy.reborn.beats, sourcesByStep: [["esaHerschel"]], glint: [at(clusters[LANDING_CLUSTER], 50)], sky: 0.9, Content: RebornSlide },
+  { id: "oxygen", name: "Oxygen from stars", part: "pitch", beats: copy.oxygen.beats, sourcesByStep: [["esaHerschel"]], glint: [at(oxygenEdge, 36)], sky: 0.7, Content: OxygenSlide },
+  { id: "stardust", name: "Water is stardust", part: "pitch", beats: copy.stardust.beats, sourcesByStep: [["esaHerschel"]], glint: [at({ x: STAR_CENTER.x, y: 600 }, 64)], sky: 0.7, Content: StardustSlide },
+];
+
+const videoSlide: SlideDefinition = {
+  id: "film",
+  name: copy.hookVideo.title,
+  part: "pitch",
+  beats: [{ say: copy.hookVideo.say, ms: config.hookVideoSeconds * 1000 }],
+  glint: [null],
+  sky: 0,
+  Content: HookVideoSlide,
+};
+
+/** The team's film fills the same 10 second slot as the drawn opening, so the minute never changes. */
+const opening = hasAsset(config.hookVideo) ? [videoSlide] : hookSlides;
+
+/* ---------------------------------------------------------------- The rest of the minute */
+
+const pitch: SlideDefinition[] = [
+  { id: "year", name: "2032", part: "pitch", beats: copy.year.beats, sourcesByStep: [["mwdPureWater", "pandoBrief"]], glint: [{ x: 1090, y: 300, size: 44 }], sky: 0.35, Content: YearSlide },
+  { id: "nickname", name: "Toilet to tap", part: "pitch", beats: copy.nickname.beats, sourcesByStep: [["pandoBrief"]], glint: [null], sky: 0.25, Content: NicknameSlide },
+  { id: "trust", name: "Where trust is lowest", part: "pitch", beats: copy.trust.beats, sourcesByStep: [["pandoBrief"]], glint: [null], sky: 0.25, Content: TrustSlide },
+  { id: "reframe", name: "Reborn, not recycled", part: "pitch", beats: copy.reframe.beats, glint: [{ x: 1010, y: 560, size: 56 }], sky: 0.6, Content: ReframeSlide },
+  { id: "name", name: "Star Water", section: "Title treatment", part: "pitch", beats: copy.name.beats, notes: copy.name.notes, glint: [logoTip(NAME_LOGO, 40)], sky: 0.7, Content: NameSlide },
+  { id: "glow", name: "The bottle glows", section: "Label", part: "pitch", beats: copy.glow.beats, notes: copy.glow.notes, sourcesByStep: [["teamPrototype"]], glint: [at(bottleLensOnStage(GLOW_BOTTLE), 50)], sky: 0.5, Content: GlowSlide },
+  { id: "lens", name: "How it glows", section: "Label", part: "pitch", beats: copy.lens.beats, sourcesByStep: [["teamPrototype"]], glint: [{ x: LENS_DIAGRAM.left + LENS_BOX.focus.x + 15, y: LENS_DIAGRAM.top + LENS_BOX.focus.y, size: 34 }], sky: 0.4, Content: LensSlide },
+  { id: "labels", name: "Neighborhood labels", section: "Label", part: "pitch", beats: copy.labels.beats, glint: [at(labelCenter, 30)], sky: 0.4, Content: LabelsSlide },
+  { id: "vote", name: "The label vote", section: "Label", part: "pitch", beats: copy.vote.beats, glint: [at(voteWinner, 46)], sky: 0.4, Content: VoteSlide },
+  { id: "jobs", name: "Second-chance jobs", part: "pitch", beats: copy.jobs.beats, notes: copy.jobs.notes, printSteps: [1], glint: [{ x: 1680, y: 300, size: 40 }], sky: 0.45, Content: JobsSlide },
+  { id: "marisol", name: "Persona: Marisol", section: "Personas", part: "pitch", beats: copy.marisol.beats, glint: [at(personaHeart("long"), 42)], sky: 0.55, Content: MarisolSlide },
+  { id: "claire", name: "Persona: Claire", section: "Personas", part: "pitch", beats: copy.claire.beats, glint: [at(personaHeart("bob"), 42)], sky: 0.55, Content: ClaireSlide },
+  { id: "print", name: "Print ad", section: "Print ad", part: "pitch", beats: copy.printAd.beats, glint: [{ x: 550, y: 711, size: 34 }], sky: 0.4, Content: PrintSlide },
+  { id: "social", name: "Social media ad", section: "Social media ad", part: "pitch", beats: copy.social.beats, glint: [{ x: 400, y: 640, size: 30 }], sky: 0.4, Content: SocialSlide },
+  { id: "sidewalk", name: "Sidewalk stars", section: "Guerrilla", part: "pitch", beats: copy.sidewalk.beats, notes: copy.sidewalk.notes, glint: [at(sidewalkTip, 40)], sky: 0.3, Content: SidewalkSlide },
+  { id: "walk", name: "A Walk of Fame for every neighborhood", section: "Guerrilla", part: "pitch", beats: copy.walk.beats, glint: [at(mapToStage("downtown", WALK_MAP), 34)], sky: 0.5, Content: WalkSlide },
+  { id: "launch", name: "Placement and launch", section: "Placement and launch", part: "pitch", beats: copy.launch.beats, sourcesByStep: [["pandoBrief", "la28Dates", "mwdPureWater"]], glint: [{ x: milestoneX(0), y: TIMELINE.y, size: 40 }], sky: 0.4, Content: LaunchSlide },
+  { id: "close", name: "A second chance", part: "pitch", beats: copy.close.beats, glint: [at(bottleLensOnStage(CLOSE_BOTTLE), 52)], sky: 0.7, Content: CloseSlide },
+  { id: "end", name: "Made with stardust", part: "pitch", beats: copy.end.beats, glint: [logoTip(END_LOGO, 40)], sky: 0.9, Content: EndSlide },
+];
+
+/* ---------------------------------------------------------------- Appendix (auto-present stops before it) */
+
+const appendixSlides: SlideDefinition[] = [
+  { id: "appendix", name: "Appendix", part: "appendix", beats: copy.appendix.beats, glint: [null], sky: 0.3, Content: AppendixSlide },
+  { id: "personas", name: "Personas in detail", section: "Personas", part: "appendix", beats: copy.personaDetail.beats, notes: copy.personaDetail.notes, glint: [null], sky: 0.2, Content: PersonaDetailSlide },
+  { id: "media-plan", name: "Media plan", section: "Placement and launch", part: "appendix", beats: copy.mediaPlan.beats, sourcesByStep: [["la28Dates"]], glint: [null], sky: 0.2, Content: MediaPlanSlide },
+  { id: "bottle-build", name: "How the bottle works", section: "Label", part: "appendix", beats: copy.bottleBuild.beats, sourcesByStep: [["teamPrototype"]], glint: [null], sky: 0.2, Content: BottleBuildSlide },
+  { id: "label-panels", name: "Label panels", section: "Label", part: "appendix", beats: copy.labelPanels.beats, sourcesByStep: [["teamPrototype"]], glint: [null], sky: 0.2, Content: LabelPanelsSlide },
+  { id: "brand", name: "The mark", section: "Title treatment", part: "appendix", beats: copy.brand.beats, glint: [null], sky: 0.2, Content: BrandSlide },
+  { id: "team", name: "Team", part: "appendix", beats: copy.teamSlide.beats, glint: [null], sky: 0.3, Content: TeamSlide },
+  { id: "sources", name: "Sources", part: "appendix", beats: copy.sourcesSlide.beats, glint: [null], sky: 0.2, Content: SourcesSlide },
+];
+
+export const slides: SlideDefinition[] = [...opening, ...pitch, ...appendixSlides];

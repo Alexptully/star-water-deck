@@ -1,0 +1,85 @@
+# Star Water: the one-minute pitch
+
+Our IYA Innovators Forum pitch for Prompt 4, built as a website. It runs in any browser, presents itself in 60 seconds when you press **A**, and prints to PDF.
+
+**Open the live deck:** https://alexptully.github.io/star-water-deck/
+
+## Presenting
+
+1. Open the live link (or `star-water-deck.html`, see below) in Chrome.
+2. Press **F** for full screen.
+3. Press **A** to start auto-present. The deck moves on by itself, one beat at a time, and stops at the end of the minute. Press **A** again to pause.
+
+You can also click through by hand. Auto-present picks up from wherever you are.
+
+| Key | What it does |
+| --- | --- |
+| A | Start or pause auto-present (the timed minute) |
+| Right arrow, Space, click | Next build step or slide |
+| Left arrow, right-click | Back |
+| N | Speaker notes: the line to say now, the next line, and the clock |
+| F | Full screen |
+| P | Print version, for saving a PDF |
+| Home, End | First or last slide |
+
+The address bar shows the slide number (`#12`), so you can rehearse one part by opening that link.
+
+### No internet in the room?
+
+Download `star-water-deck.html` from the latest release (or build it, below) and double-click it. The whole deck is in that one file, fonts included.
+
+## The minute
+
+- **0 to 10 s:** the star life cycle. This is the slot for our 10 second film; until it is added, a drawn version plays in the same 10 seconds.
+- **10 to 25 s:** the problem (2032, "toilet to tap", trust) and the name.
+- **25 to 34 s:** the glowing bottle and the neighborhood labels.
+- **34 to 46 s:** second-chance jobs and the two personas.
+- **46 to 58 s:** print, social, sidewalk stars and the launch plan, then the close.
+
+After the last pitch slide comes the appendix (personas, media plan, the bottle, label panels, the mark, team, sources). Auto-present never runs into it; it is there for questions.
+
+## Changing things
+
+You only need two files, and neither needs coding knowledge beyond keeping the quote marks and commas in place.
+
+- **`src/content/content.ts`**: every word on every slide, plus the speaker lines. Each slide has `beats`: `say` is the line and `ms` is how long auto-present holds it (1000 = 1 second). If you make a line longer, add about 330 ms per word.
+- **`src/content/config.ts`**: team names and our finished pieces.
+
+### Adding our real work
+
+Put the file in `public/team/`, then set its path in `config.ts`:
+
+| Setting | What to drop in |
+| --- | --- |
+| `hookVideo` | The 10 second star film, as an `.mp4`. It plays as the first slide and replaces the drawn opening. Keep it 10 seconds, or change `hookVideoSeconds`. |
+| `art.printAd` | The print ad (portrait, about 2 by 3) |
+| `art.socialAds` | One or two vertical (9 by 16) social ad frames |
+| `art.labelFront` | The flat front label panel |
+| `art.bottlePhoto` | A photo of the glowing prototype, ideally lit from behind on black |
+
+Example: `hookVideo: "/team/star-lifecycle.mp4",`
+
+## Running it on your computer
+
+1. Install Node.js (version 20 or newer) from https://nodejs.org.
+2. Get the code: on GitHub, click **Code**, then **Download ZIP**, and unzip it. Or clone it with Git.
+3. Open a terminal in the folder and run `npm install` (once).
+4. Run `npm run dev` and open http://localhost:3000.
+
+Edits to `content.ts` or `config.ts` show up as soon as you save.
+
+Other commands:
+
+- `npm run build:single`: writes `dist/star-water-deck.html`, the offline one-file deck.
+- `npm run check`: type check, lint (with a complexity limit) and the em dash scan. It must pass before you merge.
+- `npm run present`: builds the deck and serves it like the live site.
+
+## Saving a PDF
+
+Press **P** (or open `/print/`), then print from Chrome with **Margins: None** and **Background graphics** turned on, and choose **Save as PDF**. Every slide prints as its own 1920 by 1080 page with its animations finished.
+
+## Working together
+
+- Make a branch, commit, push, and open a pull request. Never push straight to `main`.
+- When a pull request merges into `main`, GitHub rebuilds the live site in about a minute. If `npm run check` fails, the live site keeps the last good version.
+- The team rules (design, writing and the 60 second timing) are in `CLAUDE.md`. Read it before changing slides.

@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/*
+  Every slide draws on a fixed 1920 by 1080 stage, so each size below is a real pixel at 1080p.
+  Components use these tokens (as classes, or as var(--color-*) inside SVG) and never raw colors.
+  The palette comes from the team's Figma file: navy W, orbit blue S, star gold, sky and lemon from the label.
+*/
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+
+  /* The night sky over LA: the stage. */
+  --color-night: #070a14;
+  --color-night-raised: #10152a;
+  --color-night-sunken: #03050b;
+  --color-line: #262c40;
+
+  /* Starlight text on the night stage. */
+  --color-star: #f3eee3;
+  --color-star-muted: #aaacb8;
+  --color-star-faint: #6d7182;
+
+  /* Brand colors, sampled from the Figma logo and label panels. */
+  --color-gold: #f6dca2;
+  --color-gold-hot: #fff4d6;
+  --color-orbit: #4e8bcb;
+  --color-orbit-bright: #7fb2e6;
+  --color-navy: #172a92;
+  --color-sky: #bcddf8;
+  --color-lemon: #fae59e;
+  --color-cut: #e0453a;
+
+  /* Paper and ink for printed things: labels, posters, sidewalk concrete. */
+  --color-paper: #fbf8f1;
+  --color-paper-shade: #e9e3d6;
+  --color-ink: #15161c;
+  --color-ink-muted: #5e606c;
+  --color-concrete: #d8d2c6;
+  --color-grime: #34312c;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  --text-fine: 18px;
+  --text-fine--line-height: 1.35;
+  --text-caption: 24px;
+  --text-caption--line-height: 1.35;
+  --text-label: 28px;
+  --text-label--line-height: 1.25;
+  --text-body: 32px;
+  --text-body--line-height: 1.4;
+  --text-lead: 46px;
+  --text-lead--line-height: 1.2;
+  --text-title: 96px;
+  --text-title--line-height: 1;
+  --text-display: 176px;
+  --text-display--line-height: 0.92;
+  --text-hero: 300px;
+  --text-hero--line-height: 0.85;
+  --text-mega: 460px;
+  --text-mega--line-height: 0.8;
+
+  --spacing-stage-x: 120px;
+  --spacing-stage-y: 96px;
+  --spacing-footer: 64px;
+
+  --radius-card: 28px;
+  --radius-phone: 76px;
+  --radius-screen: 60px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.05) inset, 0 40px 80px -40px rgb(0 0 0 / 0.9);
+  --shadow-float: 0 30px 80px -20px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-phone: 0 60px 120px -40px rgb(0 0 0 / 0.95), 0 0 0 12px #1b1f2e, 0 0 0 13px rgb(255 255 255 / 0.08);
+  --shadow-paper: 0 50px 100px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(0 0 0 / 0.05);
+  --shadow-glow: 0 0 80px 10px rgb(246 220 162 / 0.35);
+
+  --ease-drawn: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sweep: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background: var(--color-night-sunken);
+    color: var(--color-star);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+}
+
+/* The stage: a fixed 1080p canvas scaled to fit the window. */
+.stage {
+  width: 1920px;
+  height: 1080px;
+}
+
+/* Text styles. Every element picks one of these instead of setting its own font. */
+@utility type-mega {
+  font-family: var(--font-display);
+  font-size: var(--text-mega);
+  line-height: var(--text-mega--line-height);
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings:
+    "opsz" 96,
+    "wdth" 78;
+}
+
+@utility type-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: var(--text-hero--line-height);
+  font-weight: 740;
+  font-variation-settings:
+    "opsz" 96,
+    "wdth" 82;
+}
+
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  font-weight: 680;
+  font-variation-settings:
+    "opsz" 96,
+    "wdth" 86;
+  text-wrap: balance;
+}
+
+@utility type-title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  font-weight: 620;
+  font-variation-settings:
+    "opsz" 80,
+    "wdth" 90;
+  text-wrap: balance;
+}
+
+@utility type-lead {
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: 500;
+  font-variation-settings:
+    "opsz" 40,
+    "wdth" 96;
+  text-wrap: pretty;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 400;
+  font-variation-settings:
+    "opsz" 24,
+    "wdth" 100;
+  text-wrap: pretty;
+}
+
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 600;
+  font-variation-settings:
+    "opsz" 24,
+    "wdth" 96;
+}
+
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  font-weight: 450;
+  font-variation-settings:
+    "opsz" 18,
+    "wdth" 100;
+}
+
+@utility type-fine {
+  font-family: var(--font-sans);
+  font-size: var(--text-fine);
+  line-height: var(--text-fine--line-height);
+  font-weight: 420;
+  font-variation-settings:
+    "opsz" 14,
+    "wdth" 100;
+}
+
+@utility figures-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Paper grain over the whole stage. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.09;
+}
+
+/* Starfield twinkle: a few stars breathe at their own pace. */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--twinkle-low, 0.2);
+  }
+  50% {
+    opacity: var(--twinkle-high, 0.9);
+  }
+}
+
+.twinkle {
+  animation: twinkle var(--twinkle-period, 4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+/* The idle glint breathes so a still slide never looks frozen. */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(8deg);
+  }
+}
+
+.breathe {
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+/* Print: one landscape page per slide or build step, animations at their end state. */
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    overflow: visible;
+    height: auto;
+    background: var(--color-night);
+  }
+
+  .twinkle,
+  .breathe {
+    animation: none;
+  }
+}

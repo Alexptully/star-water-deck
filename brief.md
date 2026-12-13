@@ -1,0 +1,65 @@
+# Brief: Star Water, IYA Innovators Forum, Prompt 4
+
+Pitch date: December 14, 2026. Length: 60 seconds, one slide every one to three seconds, with an appendix for questions.
+
+## The prompt
+
+Source: the Pando Prompt 4 brief (PDF handed out in class).
+
+The Metropolitan Water District (MWD) plans to distribute purified water for drinking by 2032 through its Pure Water program, and the Los Angeles Department of Water and Power (LADWP) aims to have its own local water recycling plant running by the end of next year (2027). Pando, as the client, wants a cohesive advertising campaign that normalizes drinking reclaimed water and makes it attractive. It must work for LA's whole range of communities, from disadvantaged to elite, including communities with fresh memories of mistreatment by public agencies. The product needs a short, counterintuitive name.
+
+## Required, and where each one is
+
+Every item below is on screen, and each slide's footer names the one it covers.
+
+| Requirement | Slide |
+| --- | --- |
+| Title treatment (the product name) | Star Water (logo and wordmark); appendix: The mark |
+| Label on the bottle | The bottle glows, How it glows, Neighborhood labels, The label vote; appendix: Label panels, How the bottle works |
+| Print ad | Print ad |
+| Social media ad (one or more) | Social media ad |
+| One unconventional or guerrilla approach | Sidewalk stars, A Walk of Fame for every neighborhood |
+| Where and when the ads run | Print ad and Social media ad (where and when), Placement and launch; appendix: Media plan |
+| At least two personas | Persona: Marisol, Persona: Claire; appendix: Personas in detail |
+| Appendix | Appendix and the seven slides after it |
+
+## The idea
+
+- **Name:** Star Water. Chosen after about an hour of brainstorming over Dino, Palms Water, H2 Whoa, Wishwater, Lumi, Second Water, Gleam, Glimmer and Reverie.
+- **Hook:** stars die and scatter the elements that make new stars; the oxygen in every water molecule was made inside a star, so every drop of water is already stardust. Tagline: "Made with stardust."
+- **Reframe:** never say "recycled". The water is reborn, the way stars are.
+- **LA:** the city of stars and dreams. Star Water is for people with dreams within reach who need one extra push, across every income level.
+- **People:** bottled by Angelenos who need a second chance (people coming home from prison, older workers, people with disabilities). A Homeboy Industries tie-in is possible but not confirmed.
+- **Label:** every neighborhood designs its own label on the theme "star", and neighbors vote on the winner. "Water" sits tiny under "Star", the way Liquid Death sets "mountain water".
+- **Bottle:** a vacuum-formed clear PETG bottle (1 mm sheet, 20 by 18 inches, over a 3D-printed buck) with water-filled dome lenses that focus light onto an eight-point star on the back label, so the bottle glows.
+- **Guerrilla:** sidewalk stars. We pressure-wash star shapes into grimy sidewalks with Star Water (reverse graffiti), one per neighborhood, so every neighborhood gets its own Walk of Fame.
+
+## Personas
+
+Both are personas built from the brief's description of LA's communities. Swap in details from real conversations if the team has them.
+
+- **Marisol, 29, Boyle Heights.** Line cook saving for her own food truck. Her family never trusted the tap. She trusts neighbors, not agencies.
+- **Claire, 44, Santa Monica.** Creative director. Buys premium water partly for the bottle and pays for a story she can retell.
+
+## Statistics and sources
+
+Every number on a slide is listed here and in `src/content/sources.ts`.
+
+| Fact | Source |
+| --- | --- |
+| Stars live from a few million to trillions of years ("billions of years" on the slide) | NASA, Stars: https://science.nasa.gov/universe/stars/ |
+| Dying stars return oxygen made by fusion to the gas that forms new stars | ESA, New molecules around old stars (2014): https://www.esa.int/Science_Exploration/Space_Science/Herschel/New_molecules_around_old_stars |
+| Pure Water Southern California starts up in 2032; up to 150 million gallons a day | MWD fact sheet: https://www.mwdh2o.com/media/lhzmivii/purewater_factsheet_digital_v3-11082022.pdf, and the Pando brief |
+| LADWP aims to open its local plant by the end of 2027 | The Pando brief |
+| LA28 Olympics run July 14 to 30, 2028 | IOC: https://olympics.com/ioc/news/la28-countdown-begins-as-olympic-games-dates-confirmed-for-14-to-30-july |
+| Label panels are 95.8 by 77.0 mm | The team's Figma file |
+
+## Placeholders (all in `src/content/config.ts`)
+
+- `hookVideo`: the 10 second star life-cycle film (Alex). Until it is set, the drawn opening plays in the same 10 seconds.
+- `art.printAd`, `art.socialAds`, `art.labelFront`, `art.bottlePhoto`: the team's finished pieces (Sophie and Riya: label and print ad; Jake and Matt: social ads; Alex: the prototype photo). Each one replaces the drawn mockup on its slide.
+- `team`, `teamName`: names and who made what.
+
+## Team
+
+Alex (glowing bottle, guerrilla, deck), Sophie and Riya (label and print ad), Jake and Matt (social ads).

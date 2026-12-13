@@ -1,0 +1,45 @@
+"use client";
+
+import { Bottle } from "@/components/brand/Bottle";
+import { Logo } from "@/components/brand/Logo";
+import { Wordmark } from "@/components/brand/Wordmark";
+import { Reveal, Words } from "@/components/deck/primitives";
+import { config } from "@/content/config";
+import { close, end } from "@/content/content";
+
+export const CLOSE_BOTTLE = { left: 1230, top: 70, height: 900 };
+export const END_LOGO = { left: 300, top: 250, size: 520 };
+
+export function CloseSlide() {
+  return (
+    <>
+      <div className="absolute" style={CLOSE_BOTTLE}>
+        <Bottle glow={1} className="h-full w-auto" />
+      </div>
+      <div className="absolute top-0 bottom-0 left-stage-x flex max-w-[1000px] items-center pb-10">
+        <Words text={close.line} highlight={["water,", "life"]} className="type-display text-star" delay={0.1} />
+      </div>
+    </>
+  );
+}
+
+export function EndSlide() {
+  return (
+    <>
+      <div className="absolute" style={{ left: END_LOGO.left, top: END_LOGO.top, width: END_LOGO.size, height: END_LOGO.size }}>
+        <Logo className="h-full w-full" delay={0} />
+      </div>
+      <div className="absolute top-[300px] left-[960px]">
+        <Reveal delay={0.25} rise={30}>
+          <Wordmark size="hero" />
+        </Reveal>
+        <Reveal delay={0.5} rise={20}>
+          <p className="type-lead mt-12 text-gold">{end.tagline}</p>
+        </Reveal>
+      </div>
+      <Reveal delay={0.7} className="absolute bottom-[110px] left-stage-x">
+        <p className="type-caption text-star-faint">{`${config.teamName}: ${config.team.map((member) => member.name).join(", ")}. ${config.event}, ${config.pitchDate}.`}</p>
+      </Reveal>
+    </>
+  );
+}

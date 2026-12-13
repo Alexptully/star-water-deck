@@ -1,0 +1,19 @@
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  {
+    rules: {
+      // Cyclomatic complexity is a hard limit, the same as a type error.
+      complexity: ["error", { max: 8 }],
+      "max-depth": ["error", 3],
+      "max-params": ["error", 4],
+    },
+  },
+  globalIgnores([".next/**", "out/**", "dist/**", "build/**", "next-env.d.ts"]),
+]);
+
+export default eslintConfig;
