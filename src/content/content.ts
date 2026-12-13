@@ -134,18 +134,16 @@ export type LabelPalette = "lemon" | "sky" | "gold";
 export const vote = {
   headline: "All of LA votes for the winner",
   /**
-   * Designs pinned where they were drawn, spread so no two cards overlap on the map. A mockup of the
-   * vote, not results; the map names no places, because the contest is about one community.
+   * Three designs pinned where they were drawn, each with a card about its designer, spread so no two
+   * cards overlap on the map. A mockup of the vote, not results.
    */
   pins: [
-    { place: "vanNuys", motif: "plane", palette: "sky" },
-    { place: "santaMonica", motif: "wheel", palette: "lemon", winner: true },
-    { place: "elMonte", motif: "palm", palette: "gold" },
-    { place: "boyleHeights", motif: "papel", palette: "sky" },
-    { place: "compton", motif: "drum", palette: "gold" },
-    { place: "longBeach", motif: "towers", palette: "sky" },
-  ] as Array<{ place: PlaceId; motif: LabelMotif; palette: LabelPalette; winner?: boolean }>,
+    { place: "vanNuys", motif: "plane", palette: "sky", designer: { name: "Darnell Brooks", age: 41, about: "Drawing again after incarceration" } },
+    { place: "santaMonica", motif: "wheel", palette: "lemon", winner: true, designer: { name: "Ana Reyes", age: 34, about: "Night nurse who sketches the pier" } },
+    { place: "longBeach", motif: "palm", palette: "gold", designer: { name: "Mei Tanaka", age: 19, about: "Art student who aged out of foster care" } },
+  ] as Array<{ place: PlaceId; motif: LabelMotif; palette: LabelPalette; winner?: boolean; designer: { name: string; age: number; about: string } }>,
   beats: [{ say: "and the one everyone votes for", ms: 1800 }],
+  notes: ["All three designers are made up for this mockup. Ana Reyes, the winner, signs her label on the next slide."],
 };
 
 /* ---------------------------------------------------------------- The people */
@@ -153,10 +151,10 @@ export const vote = {
 export const jobs = {
   headline: "Bottled by Angelenos who need a second chance",
   /** Who gets the bottling jobs, in the order the stars rise on the slide. */
-  groups: ["People home from prison", "People in recovery", "Veterans starting over", "Young adults leaving foster care"],
+  groups: ["People in recovery", "Rebuilding after incarceration", "Overcoming homelessness", "Young adults leaving foster care"],
   beats: [
     { say: "Angelenos who need a second chance bottle it,", ms: 2400 },
-    { say: "like people home from prison or in recovery, veterans and young adults leaving foster care.", ms: 4100 },
+    { say: "like people in recovery, rebuilding after incarceration or overcoming homelessness, and young adults leaving foster care.", ms: 4500 },
   ],
   notes: [
     "The brief mentions a possible Homeboy Industries tie-in. If it happens, this is the slide it belongs on.",
@@ -215,7 +213,7 @@ export const printAd = {
     headline: "Made with stardust",
     body: "Every drop of water is already stardust. Ours came back for a second life.",
   },
-  beats: [{ say: "Our ads run in LA Magazine and bus shelters,", ms: 2400 }],
+  beats: [{ say: "Our ads run in LA Magazine and bus shelters,", ms: 2300 }],
 };
 
 export const social = {
@@ -232,7 +230,7 @@ export const social = {
     title: "LA, pick the next label",
     action: "Vote for the next label",
   },
-  beats: [{ say: "and on TikTok and Reels.", ms: 1500 }],
+  beats: [{ say: "and on TikTok and Reels.", ms: 1400 }],
 };
 
 export const makeAStar = {
@@ -267,7 +265,7 @@ export const close = {
 
 export const end = {
   tagline: "Made with stardust",
-  beats: [{ say: "That's Star Water. Thank you!", ms: 1500 }],
+  beats: [{ say: "That's Star Water. Thank you!", ms: 1400 }],
 };
 
 /* ---------------------------------------------------------------- Appendix */

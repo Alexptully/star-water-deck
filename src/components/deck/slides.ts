@@ -89,7 +89,7 @@ const pitch: SlideDefinition[] = [
   { id: "print", name: "Print ad", section: "Print ad", part: "pitch", beats: copy.printAd.beats, glint: [{ x: 550, y: 586, size: 34 }], sky: 0.4, Content: PrintSlide },
   { id: "social", name: "Social media ad", section: "Social media ad", part: "pitch", beats: copy.social.beats, glint: [{ x: 400, y: 640, size: 30 }], sky: 0.4, Content: SocialSlide },
   { id: "popup", name: "The label pop-up", section: "Guerrilla", part: "pitch", beats: copy.popUp.beats, notes: copy.popUp.notes, glint: [at(openSpotOnStage(), 34)], sky: 0.4, Content: PopUpSlide },
-  { id: "vote", name: "The label vote", section: "Guerrilla", part: "pitch", beats: copy.vote.beats, glint: [at(voteWinner, 46)], sky: 0.4, Content: VoteSlide },
+  { id: "vote", name: "The label vote", section: "Guerrilla", part: "pitch", beats: copy.vote.beats, notes: copy.vote.notes, glint: [at(voteWinner, 46)], sky: 0.4, Content: VoteSlide },
   { id: "star", name: "Make them a star", section: "Guerrilla", part: "pitch", beats: copy.makeAStar.beats, notes: copy.makeAStar.notes, glint: [at(creditOnStage(), 38)], sky: 0.5, Content: SignSlide },
   { id: "launch", name: "Placement and launch", section: "Placement and launch", part: "pitch", beats: copy.launch.beats, sourcesByStep: [["pandoBrief", "la28Dates", "mwdPureWater"]], glint: [{ x: milestoneX(0), y: TIMELINE.y, size: 40 }], sky: 0.4, Content: LaunchSlide },
   { id: "close", name: "A second chance", part: "pitch", beats: copy.close.beats, glint: [at(bottleLensOnStage(CLOSE_BOTTLE), 52)], sky: 0.7, Content: CloseSlide },
