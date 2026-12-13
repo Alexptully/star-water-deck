@@ -111,8 +111,8 @@ export function BottleBuildSlide() {
           <Bottle glow={0.85} className="h-full w-auto" />
         )}
       </div>
-      <div className="absolute top-[270px] left-stage-x max-w-[1120px]">
-        <KeyValues rows={bottleBuild.parts} delay={0.15} />
+      <div className="absolute top-[250px] left-stage-x max-w-[1120px]">
+        <KeyValues rows={bottleBuild.parts} delay={0.15} tone="compact" />
       </div>
     </>
   );

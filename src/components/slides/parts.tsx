@@ -23,11 +23,12 @@ export function TopHeadline({ text, highlight, delay = 0.1, width = 1400 }: { te
 
 const keyValueStyles = {
   night: { gap: "gap-y-7", label: "type-label text-gold", value: "type-lead text-star" },
+  compact: { gap: "gap-y-5", label: "type-caption font-semibold text-gold", value: "type-body text-star" },
   card: { gap: "gap-y-4", label: "type-caption font-semibold text-gold", value: "type-caption text-star" },
 };
 
 /** Label and value pairs: important facts as a block, never as a dotted metadata strip. */
-export function KeyValues({ rows, delay = 0, tone = "night" }: { rows: Array<{ label: string; value: string }>; delay?: number; tone?: "night" | "card" }) {
+export function KeyValues({ rows, delay = 0, tone = "night" }: { rows: Array<{ label: string; value: string }>; delay?: number; tone?: keyof typeof keyValueStyles }) {
   const style = keyValueStyles[tone];
   return (
     <dl className={`grid grid-cols-1 ${style.gap}`}>

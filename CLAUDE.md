@@ -31,7 +31,7 @@ The pitch is a one-minute, Pecha Kucha-style talk: a new slide every one to thre
 
 - Every slide has `beats` in `content.ts`, one per build step: `say` is the line to speak and `ms` is how long auto-present holds it. Re-time a beat at about 3 words a second when you change its line.
 - The A key starts auto-present. It stops by itself at the end of the pitch and never runs into the appendix. The notes panel (N) shows the line to say now, the next line and the running total. Keep the pitch beats under 60 seconds in total.
-- The first 10 seconds are the slot for the team's star life-cycle film. The five drawn opening slides fill it until `config.hookVideo` points at the file; their beats must keep adding up to exactly 10 seconds so the film can drop in without changing the minute.
+- The first 11.5 seconds are the team's star life-cycle film (`config.hookVideo`, `public/team/star-lifecycle.mp4`, music only with its own captions). Five drawn opening slides tell the same story and play instead when `hookVideo` is empty. Their beats must add up to `hookVideoSeconds`, so switching between them never changes the minute.
 - Slides after the appendix divider are for questions and are not timed.
 
 ## General

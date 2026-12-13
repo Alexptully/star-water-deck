@@ -234,7 +234,7 @@ function play(element: HTMLVideoElement) {
 }
 
 /**
- * The team's 10 second star life-cycle film, when it is set in config. It holds on its first frame
+ * The team's star life-cycle film, when it is set in config. It holds on its first frame
  * until the presenter starts (A or a click), then plays from the top; arriving on it later plays at once.
  */
 export function HookVideoSlide() {
@@ -266,7 +266,7 @@ export function HookVideoSlide() {
       className="absolute inset-0 h-full w-full bg-night object-cover"
       playsInline
       preload="auto"
-      aria-label="The life of a star, a 10 second film"
+      aria-label="The life of a star, a short film"
     />
   );
 }

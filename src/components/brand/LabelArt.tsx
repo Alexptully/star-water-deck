@@ -101,6 +101,9 @@ type LabelArtProps = {
   x?: number;
   y?: number;
   width?: number;
+  height?: number;
+  /** "slice" fills the box and crops the sides, as the front of a wrapped label looks on the bottle. */
+  fit?: "meet" | "slice";
   className?: string;
 };
 
@@ -118,19 +121,21 @@ function EditionTag({ edition }: { edition?: string }) {
   );
 }
 
-function sizeOf(width?: number) {
-  return width ? { width, height: (width * PANEL.height) / PANEL.width } : {};
+function sizeOf(width?: number, height?: number) {
+  if (!width) return {};
+  return { width, height: height ?? (width * PANEL.height) / PANEL.width };
 }
 
 export function LabelArt(props: LabelArtProps) {
   const { palette, motif, showWindow, framed } = { ...labelDefaults, ...props };
-  const { edition, x, y, width, className } = props;
+  const { edition, x, y, width, height, fit, className } = props;
   return (
     <svg
       viewBox={`0 0 ${PANEL.width} ${PANEL.height}`}
       x={x}
       y={y}
-      {...sizeOf(width)}
+      {...sizeOf(width, height)}
+      preserveAspectRatio={fit === "slice" ? "xMidYMid slice" : "xMidYMid meet"}
       className={className}
       role="img"
       aria-label={`${edition ?? "Star Water"} label panel`}

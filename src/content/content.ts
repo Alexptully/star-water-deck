@@ -11,38 +11,39 @@ import type { PlaceId } from "@/lib/la";
 export type Beat = { say: string; ms: number };
 
 /* ---------------------------------------------------------------- The hook: how stars make water
- * These five slides fill the 10 second slot saved for the team's star life-cycle video. Their beats add
- * up to exactly 10 seconds, so dropping the video in (config.hookVideo) leaves the minute unchanged. */
+ * The team's star life-cycle film (config.hookVideo, 11.5 seconds) opens the pitch. These five drawn
+ * slides tell the same story and stand in for it when no film is set; their beats add up to the same
+ * 11.5 seconds, so switching between the two leaves the minute unchanged. */
 
 export const hookVideo = {
   title: "The life of a star",
-  say: "Let the film run. If it has no sound, read the five hook lines over it.",
+  say: "Let the film play. Its captions and music tell the star story, so start talking on 2032.",
 };
 
 export const ignite = {
   headline: "Stars shine for billions of years",
-  beats: [{ say: "Stars shine for billions of years.", ms: 1800 }],
+  beats: [{ say: "Stars shine for billions of years.", ms: 2000 }],
 };
 
 export const burst = {
   headline: "When a star dies, it scatters what it made",
-  beats: [{ say: "When one dies, it scatters what it made,", ms: 2400 }],
+  beats: [{ say: "When one dies, it scatters what it made,", ms: 2700 }],
 };
 
 export const reborn = {
   headline: "That dust becomes new stars",
-  beats: [{ say: "and that dust builds new stars.", ms: 1800 }],
+  beats: [{ say: "and that dust builds new stars.", ms: 2000 }],
 };
 
 export const oxygen = {
   headline: "The oxygen in water was made inside a star",
   atoms: { oxygen: "O", hydrogen: "H" },
-  beats: [{ say: "The oxygen in water was made inside a star.", ms: 2700 }],
+  beats: [{ say: "The oxygen in water was made inside a star.", ms: 3200 }],
 };
 
 export const stardust = {
   headline: "Water is already stardust",
-  beats: [{ say: "Water is already stardust.", ms: 1300 }],
+  beats: [{ say: "Water is already stardust.", ms: 1600 }],
 };
 
 /* ---------------------------------------------------------------- The problem */
@@ -58,7 +59,7 @@ export const year = {
 export const nickname = {
   phrase: "Toilet to tap",
   caption: "The nickname most people hear first",
-  beats: [{ say: "People hear “toilet to tap” and stop listening,", ms: 2650 }],
+  beats: [{ say: "People hear “toilet to tap” and stop listening,", ms: 2400 }],
 };
 
 export const trust = {
@@ -66,7 +67,7 @@ export const trust = {
   /** Neighborhoods drawn dim on the map. Illustrative only; the brief names no specific places. */
   dimmed: ["boyleHeights", "eastLA", "huntingtonPark", "watts", "compton", "pacoima"] as PlaceId[],
   labeled: ["boyleHeights", "watts", "pacoima"] as PlaceId[],
-  beats: [{ say: "especially where agencies have broken their trust before.", ms: 2650 }],
+  beats: [{ say: "especially where agencies have broken their trust before.", ms: 2450 }],
 };
 
 /* ---------------------------------------------------------------- The reframe and the name */
@@ -74,7 +75,7 @@ export const trust = {
 export const reframe = {
   oldWord: "Recycled",
   newWord: "Reborn",
-  beats: [{ say: "So we don't say recycled. We say reborn.", ms: 2650 }],
+  beats: [{ say: "So we don't say recycled. We say reborn.", ms: 2450 }],
 };
 
 export const name = {
@@ -92,18 +93,21 @@ export const name = {
 export const glow = {
   headline: "The bottle glows",
   beats: [{ say: "The bottle glows.", ms: 1400 }],
-  notes: ["If the real bottle is in the room, hold it up now with a phone light behind it."],
+  notes: [
+    "Hold up the real bottle now, lit from behind with a phone flashlight or the LED in its base.",
+    "The drawing is the prototype: a 64 mm round PETG shell, crystal facets above and below the label band, and the raised eight-point north star in the label's window.",
+  ],
 };
 
 export const lens = {
-  headline: "Water-filled lenses focus light onto a star",
+  headline: "A water-filled lens focuses light into the star",
   labels: {
     light: "Light",
     lens: "Dome lens",
     water: "Water",
     screen: "Back label glows",
   },
-  beats: [{ say: "Water-filled lenses focus light onto a star.", ms: 2350 }],
+  beats: [{ say: "A water-filled lens focuses light into the star.", ms: 2650 }],
 };
 
 export const labels = {
@@ -142,7 +146,7 @@ export const jobs = {
   groups: ["People home from prison", "Older workers", "People with disabilities"],
   beats: [
     { say: "Angelenos who need a second chance bottle it:", ms: 2650 },
-    { say: "people home from prison, older workers, people with disabilities.", ms: 3000 },
+    { say: "people home from prison, older workers, people with disabilities.", ms: 2800 },
   ],
   notes: [
     "The brief mentions a possible Homeboy Industries tie-in. If it happens, this is the slide it belongs on.",
@@ -170,7 +174,7 @@ export const marisol: Persona & { beats: Beat[] } = {
     { label: "Where she meets us", value: "Her neighborhood's label vote, Metro bus shelters, TikTok" },
     { label: "What wins her", value: "Neighbors on the bottling line and a label her block designed" },
   ],
-  beats: [{ say: "It's for Marisol in Boyle Heights, who won't drink the tap,", ms: 3400 }],
+  beats: [{ say: "It's for Marisol in Boyle Heights, who won't drink the tap,", ms: 3200 }],
 };
 
 export const claire: Persona & { beats: Beat[] } = {
@@ -225,7 +229,7 @@ export const sidewalk = {
   heading: "Sidewalk stars",
   line: "We pressure-wash stars into grimy sidewalks with Star Water",
   starText: { name: "Boyle Heights", small: "Washed with Star Water" },
-  beats: [{ say: "and on sidewalks, where we pressure-wash stars into the grime.", ms: 3200 }],
+  beats: [{ say: "and on sidewalks, where we pressure-wash stars into the grime.", ms: 3000 }],
   notes: [
     "Reverse graffiti: we clean the shape instead of painting it, so there is no paint to remove and the water itself makes the ad.",
     "Each star carries the name of a neighborhood, and later the name of a Star Water bottler from that neighborhood.",
@@ -325,11 +329,11 @@ export const mediaPlan = {
 export const bottleBuild = {
   heading: "How the glowing bottle works",
   parts: [
-    { label: "Shell", value: "1 mm clear PETG, vacuum-formed from a 20 by 18 inch sheet over a 3D-printed buck" },
-    { label: "Halves", value: "Two formed halves, trimmed and joined with clear epoxy at the flange" },
-    { label: "Lenses", value: "Domes in the front wall fill with water and bend light inward" },
-    { label: "Glow screen", value: "The back label stays opaque white or silver, so the focused light shows up as a star" },
-    { label: "Demo light", value: "An LED in the base lights it on stage" },
+    { label: "Shell", value: "A 64\u00a0mm round bottle, about 206\u00a0mm tall with its cap, vacuum-formed in 1\u00a0mm clear PETG over a 3D-printed buck" },
+    { label: "Halves", value: "Front and back are formed separately, trimmed, and joined with two-part epoxy at the flange" },
+    { label: "Lens", value: "The dome at the center of the north star fills with water and focuses light to a point on the back label" },
+    { label: "Shimmer", value: "The eight rays are sharp ridges with angled faces, so they flash as the bottle or the light moves" },
+    { label: "Glow screen and light", value: "The back label stays opaque white or silver; an LED in the base lights the star on stage" },
   ],
   beats: [{ say: "The shell is formed plastic; the water inside does the focusing.", ms: 3000 }],
 };
