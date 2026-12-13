@@ -76,6 +76,11 @@ for (const href of inlinedCss) html = html.split(href).join("data:text/css,");
 html = html.replace(/\/icon\.svg\?[a-z0-9]+/g, () => toDataUri(join(OUT, "icon.svg")));
 html = inlineTeamAssets(html);
 
+// A plain description for search inside claude.ai, where the one-file deck can be hosted as an artifact.
+const SEARCH =
+  "A one-minute animated pitch deck for Star Water, a Los Angeles water brand made from purified water. Press A to auto-present, arrow keys to step, N for speaker notes. Night-sky slides with a traveling gold star, a glowing bottle, neighborhood labels and a launch plan.";
+html = html.replace("</title>", `</title><meta name="claude:search" content="${SEARCH}"/>`);
+
 mkdirSync(DIST, { recursive: true });
 writeFileSync(join(DIST, FILE_NAME), html);
 console.log(`Wrote dist/${FILE_NAME} (${(html.length / 1024).toFixed(0)} KB, ${chunkScripts.length} scripts inlined).`);
