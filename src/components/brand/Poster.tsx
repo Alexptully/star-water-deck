@@ -10,9 +10,9 @@ function DrawnPoster() {
   return (
     <div className="relative flex h-full w-full flex-col items-center overflow-hidden bg-night px-10 pt-12 pb-8">
       <p className="type-title text-center text-star">{printAd.poster.headline}</p>
-      <Bottle glow={1} className="mt-4 h-[470px]" />
+      <Bottle glow={1} className="mt-4 h-[380px] shrink-0" />
       <div className="mt-auto flex w-full items-end justify-between">
-        <p className="max-w-[300px] type-caption text-star-muted">{printAd.poster.body}</p>
+        <p className="max-w-[320px] type-caption text-pretty text-star-muted">{printAd.poster.body}</p>
         <div className="flex items-end gap-3">
           <Logo className="h-[90px] w-[90px]" />
           <Wordmark size="title" className="scale-75 origin-bottom-right" />

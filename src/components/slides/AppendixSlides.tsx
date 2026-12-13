@@ -21,7 +21,7 @@ export function AppendixSlide() {
           <p className="type-hero text-star">{appendix.heading}</p>
         </Reveal>
         <Reveal delay={0.15}>
-          <p className="type-lead mt-8 text-star-muted">{appendix.line}</p>
+          <p className="type-lead mt-16 text-star-muted">{appendix.line}</p>
         </Reveal>
       </div>
       <Reveal delay={0.3} className="ml-auto">

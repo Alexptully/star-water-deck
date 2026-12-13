@@ -120,7 +120,11 @@ export const labels = {
     { place: "watts", motif: "towers", palette: "lemon" },
     { place: "highlandPark", motif: "palm", palette: "gold" },
   ] as Array<{ place: PlaceId; motif: LabelMotif; palette: LabelPalette }>,
-  beats: [{ say: "Every neighborhood designs its own label", ms: 2000 }],
+  beats: [{ say: "Then every neighborhood designs its own label,", ms: 2300 }],
+  notes: [
+    "The label contest is our guerrilla approach: it buys no ad space, because the neighborhood makes the ad itself.",
+    "Anyone can enter a design on the theme \"star\" for their own neighborhood.",
+  ],
 };
 
 export type LabelMotif = "papel" | "wheel" | "drum" | "plane" | "towers" | "palm" | "none";
@@ -136,7 +140,7 @@ export const vote = {
     { motif: "palm", palette: "sky", fill: 0.58, winner: false },
     { motif: "none", palette: "gold", fill: 0.4, winner: false },
   ] as Array<{ motif: LabelMotif; palette: LabelPalette; fill: number; winner: boolean }>,
-  beats: [{ say: "and votes on the winner.", ms: 1650 }],
+  beats: [{ say: "and neighbors vote on the winner.", ms: 1800 }],
 };
 
 /* ---------------------------------------------------------------- The people */
@@ -222,22 +226,11 @@ export const social = {
     title: "Leimert Park, pick your label",
     action: "Vote for your neighborhood's label",
   },
-  beats: [{ say: "on TikTok and Reels,", ms: 1400 }],
-};
-
-export const sidewalk = {
-  heading: "Sidewalk stars",
-  line: "We pressure-wash stars into grimy sidewalks with Star Water",
-  starText: { name: "Boyle Heights", small: "Washed with Star Water" },
-  beats: [{ say: "and on sidewalks, where we pressure-wash stars into the grime.", ms: 3000 }],
-  notes: [
-    "Reverse graffiti: we clean the shape instead of painting it, so there is no paint to remove and the water itself makes the ad.",
-    "Each star carries the name of a neighborhood, and later the name of a Star Water bottler from that neighborhood.",
-  ],
+  beats: [{ say: "on TikTok and Reels.", ms: 1400 }],
 };
 
 export const walk = {
-  headline: "Every neighborhood gets a Walk of Fame",
+  headline: "Every winning designer becomes a local star",
   stars: [
     "pacoima",
     "vanNuys",
@@ -251,7 +244,6 @@ export const walk = {
     "koreatown",
     "downtown",
     "boyleHeights",
-    "eastLA",
     "westwood",
     "santaMonica",
     "venice",
@@ -267,7 +259,8 @@ export const walk = {
     "sanPedro",
   ] as PlaceId[],
   labeled: ["pacoima", "pasadena", "boyleHeights", "santaMonica", "watts", "longBeach"] as PlaceId[],
-  beats: [{ say: "Every neighborhood gets a Walk of Fame.", ms: 2350 }],
+  beats: [{ say: "Each winner becomes a local star.", ms: 2100 }],
+  notes: ["From the team doc: the contest helps LA's unknown artists become stars in their own neighborhoods."],
 };
 
 export const launch = {
@@ -275,7 +268,7 @@ export const launch = {
   milestones: [
     { when: "April 22, 2027", what: "Earth Day launch: print, social and the label vote open" },
     { when: "Late 2027", what: "LADWP aims to open its local purification plant" },
-    { when: "July 14, 2028", what: "LA28 Olympics: sidewalk stars near every venue" },
+    { when: "July 14, 2028", what: "LA28 Olympics: winning labels on sale near every venue" },
     { when: "2032", what: "Purified water reaches Southern California taps" },
   ],
   beats: [{ say: "We launch Earth Day 2027 and build to the Olympics.", ms: 3000 }],
@@ -318,10 +311,9 @@ export const mediaPlan = {
   columns: ["Piece", "Where", "When", "Who it reaches"],
   rows: [
     ["Title treatment and label", "Every bottle, with a neighborhood edition in local markets", "From launch", "Everyone who picks one up"],
-    ["Label vote", "Neighborhood councils, libraries and the Star Water site", "Opens April 22, 2027", "Marisol and her neighbors"],
     ["Print ad", "LA Magazine and Metro bus shelters", "From April 2027", "Claire in print, Marisol at the bus stop"],
     ["Social media ad", "TikTok and Instagram Reels: Take two stories and label drops", "Weekly from April 2027", "Both, and their friends"],
-    ["Guerrilla", "Sidewalk stars in every neighborhood, then near LA28 venues", "Ongoing, peaking July 2028", "Anyone who walks by"],
+    ["Guerrilla: the label contest", "Neighborhood councils, libraries and the Star Water site; winning labels near LA28 venues", "Opens April 22, 2027, peaking July 2028", "Marisol and her neighbors, then Claire"],
   ],
   beats: [{ say: "Every piece has a place and a date.", ms: 3000 }],
 };
@@ -360,7 +352,7 @@ export const brand = {
     { token: "--color-sky", name: "Sky" },
     { token: "--color-lemon", name: "Lemon" },
   ],
-  typeface: "Set in Bricolage Grotesque, from Google Fonts",
+  typeface: "Set in League Gothic, the condensed face of American movie posters, and Atkinson Hyperlegible Next, drawn for low-vision readers by the Braille Institute in Los Angeles",
   rejectedLabel: "Names we tried first",
   rejected: ["Dino", "Palms Water", "H2 Whoa", "Wishwater", "Lumi", "Second Water", "Gleam", "Glimmer", "Reverie"],
   why: "Star ties the pieces together: LA as the city of stars, stars that die and come back, and people who are ready to shine.",
