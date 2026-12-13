@@ -110,8 +110,8 @@ export const lens = {
   beats: [{ say: "A water-filled lens focuses light into the star.", ms: 2650 }],
 };
 
-export const labels = {
-  headline: "Every neighborhood designs its own label",
+export const popUp = {
+  headline: "Anyone can design a label at our pop-ups",
   editions: [
     { place: "boyleHeights", motif: "papel", palette: "lemon" },
     { place: "santaMonica", motif: "wheel", palette: "sky" },
@@ -120,10 +120,10 @@ export const labels = {
     { place: "watts", motif: "towers", palette: "lemon" },
     { place: "highlandPark", motif: "palm", palette: "gold" },
   ] as Array<{ place: PlaceId; motif: LabelMotif; palette: LabelPalette }>,
-  beats: [{ say: "Then every neighborhood designs its own label,", ms: 2300 }],
+  beats: [{ say: "Then pop-ups in every neighborhood let anyone design a label,", ms: 3300 }],
   notes: [
     "The label contest is our guerrilla approach: it buys no ad space, because the neighborhood makes the ad itself.",
-    "Anyone can enter a design on the theme \"star\" for their own neighborhood.",
+    "A Star Water booth sets up in each neighborhood with blank labels and markers. Anyone can drop a design on the theme \"star\" into the box.",
   ],
 };
 
@@ -175,7 +175,7 @@ export const marisol: Persona & { beats: Beat[] } = {
   details: [
     { label: "Water today", value: "She buys gallon jugs because her family never trusted the tap" },
     { label: "What she needs", value: "Proof from people she knows, not from an agency" },
-    { label: "Where she meets us", value: "Her neighborhood's label vote, Metro bus shelters, TikTok" },
+    { label: "Where she meets us", value: "The label pop-up on her block, Metro bus shelters, TikTok" },
     { label: "What wins her", value: "Neighbors on the bottling line and a label her block designed" },
   ],
   beats: [{ say: "It's for Marisol in Boyle Heights, who won't drink the tap,", ms: 3200 }],
@@ -229,8 +229,81 @@ export const social = {
   beats: [{ say: "on TikTok and Reels.", ms: 1400 }],
 };
 
-export const walk = {
-  headline: "Every winning designer becomes a local star",
+export const makeAStar = {
+  headline: "Sign your label and we make you a star",
+  /** A made-up entrant for the mockup. */
+  credit: "Designed by Ana Reyes",
+  beats: [{ say: "Winners can sign it, and we make them a star.", ms: 3000 }],
+  notes: [
+    "Signing is optional. Anyone who wants credit adds their name when they submit, and if their design wins, the name prints with it on every bottle in that neighborhood.",
+    "Ana Reyes is a made-up name for this mockup.",
+  ],
+};
+
+export const launch = {
+  heading: "Placement and launch",
+  milestones: [
+    { when: "April 22, 2027", what: "Earth Day launch: print, social and the first label pop-ups" },
+    { when: "Late 2027", what: "LADWP aims to open its local purification plant" },
+    { when: "July 14, 2028", what: "LA28 Olympics: winning labels on sale near every venue" },
+    { when: "2032", what: "Purified water reaches Southern California taps" },
+  ],
+  beats: [{ say: "We launch Earth Day 2027 and build to the Olympics.", ms: 3000 }],
+};
+
+/* ---------------------------------------------------------------- The close */
+
+export const close = {
+  line: "A second chance at water, and at life",
+  beats: [{ say: "A second chance at water, and at life.", ms: 2650 }],
+};
+
+export const end = {
+  tagline: "Made with stardust",
+  beats: [{ say: "Star Water. Made with stardust.", ms: 1650 }],
+};
+
+/* ---------------------------------------------------------------- Appendix */
+
+export const appendix = {
+  heading: "Appendix",
+  line: "The detail behind the minute",
+  contents: ["Personas", "Media plan", "Label contest", "How the bottle glows", "Label panels", "Brand", "Team", "Sources"],
+  beats: [{ say: "The appendix holds the detail for questions.", ms: 3000 }],
+};
+
+export const personaDetail = {
+  heading: "The two personas",
+  beats: [
+    {
+      say: "Marisol and Claire sit at the two ends of the brief: a neighborhood with reasons to distrust the tap, and a buyer who pays for premium water.",
+      ms: 4000,
+    },
+  ],
+  notes: ["Both are personas, built from the brief's description of LA's communities. Swap in details from real conversations if the team has them."],
+};
+
+export const mediaPlan = {
+  heading: "Where and when every piece runs",
+  columns: ["Piece", "Where", "When", "Who it reaches"],
+  rows: [
+    ["Title treatment and label", "Every bottle, with a neighborhood edition in local markets", "From launch", "Everyone who picks one up"],
+    ["Print ad", "LA Magazine and Metro bus shelters", "From April 2027", "Claire in print, Marisol at the bus stop"],
+    ["Social media ad", "TikTok and Instagram Reels: Take two stories and label drops", "Weekly from April 2027", "Both, and their friends"],
+    ["Guerrilla: the label contest", "Pop-ups in every neighborhood where anyone can submit a design; winning labels near LA28 venues", "Opens April 22, 2027, peaking July 2028", "Anyone who stops by, then Marisol and her neighbors"],
+  ],
+  beats: [{ say: "Every piece has a place and a date.", ms: 3000 }],
+};
+
+export const contestDetail = {
+  heading: "How the label contest works",
+  steps: [
+    { label: "Pop-up", value: "A Star Water booth comes to each neighborhood with blank labels, markers and a submission box" },
+    { label: "Submit", value: "Anyone can drop in a design on the theme \"star\"" },
+    { label: "Vote", value: "Neighbors vote on the designs from their own neighborhood" },
+    { label: "Sign", value: "Entrants can add their name, and a winning design prints with its designer's name" },
+    { label: "Shelves", value: "The winner goes on that neighborhood's bottles, then on sale near LA28 venues in July 2028" },
+  ],
   stars: [
     "pacoima",
     "vanNuys",
@@ -259,63 +332,7 @@ export const walk = {
     "sanPedro",
   ] as PlaceId[],
   labeled: ["pacoima", "pasadena", "boyleHeights", "santaMonica", "watts", "longBeach"] as PlaceId[],
-  beats: [{ say: "Each winner becomes a local star.", ms: 2100 }],
-  notes: ["From the team doc: the contest helps LA's unknown artists become stars in their own neighborhoods."],
-};
-
-export const launch = {
-  heading: "Placement and launch",
-  milestones: [
-    { when: "April 22, 2027", what: "Earth Day launch: print, social and the label vote open" },
-    { when: "Late 2027", what: "LADWP aims to open its local purification plant" },
-    { when: "July 14, 2028", what: "LA28 Olympics: winning labels on sale near every venue" },
-    { when: "2032", what: "Purified water reaches Southern California taps" },
-  ],
-  beats: [{ say: "We launch Earth Day 2027 and build to the Olympics.", ms: 3000 }],
-};
-
-/* ---------------------------------------------------------------- The close */
-
-export const close = {
-  line: "A second chance at water, and at life",
-  beats: [{ say: "A second chance at water, and at life.", ms: 2650 }],
-};
-
-export const end = {
-  tagline: "Made with stardust",
-  beats: [{ say: "Star Water. Made with stardust.", ms: 1650 }],
-};
-
-/* ---------------------------------------------------------------- Appendix */
-
-export const appendix = {
-  heading: "Appendix",
-  line: "The detail behind the minute",
-  contents: ["Personas", "Media plan", "How the bottle glows", "Label panels", "Brand", "Team", "Sources"],
-  beats: [{ say: "The appendix holds the detail for questions.", ms: 3000 }],
-};
-
-export const personaDetail = {
-  heading: "The two personas",
-  beats: [
-    {
-      say: "Marisol and Claire sit at the two ends of the brief: a neighborhood with reasons to distrust the tap, and a buyer who pays for premium water.",
-      ms: 4000,
-    },
-  ],
-  notes: ["Both are personas, built from the brief's description of LA's communities. Swap in details from real conversations if the team has them."],
-};
-
-export const mediaPlan = {
-  heading: "Where and when every piece runs",
-  columns: ["Piece", "Where", "When", "Who it reaches"],
-  rows: [
-    ["Title treatment and label", "Every bottle, with a neighborhood edition in local markets", "From launch", "Everyone who picks one up"],
-    ["Print ad", "LA Magazine and Metro bus shelters", "From April 2027", "Claire in print, Marisol at the bus stop"],
-    ["Social media ad", "TikTok and Instagram Reels: Take two stories and label drops", "Weekly from April 2027", "Both, and their friends"],
-    ["Guerrilla: the label contest", "Neighborhood councils, libraries and the Star Water site; winning labels near LA28 venues", "Opens April 22, 2027, peaking July 2028", "Marisol and her neighbors, then Claire"],
-  ],
-  beats: [{ say: "Every piece has a place and a date.", ms: 3000 }],
+  beats: [{ say: "Every neighborhood gets a pop-up, a vote and a signed winner.", ms: 3000 }],
 };
 
 export const bottleBuild = {

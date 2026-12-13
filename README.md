@@ -34,7 +34,7 @@ Download `star-water-deck.html` from the latest release (or build it, below) and
 - **11.5 to 23 s:** the problem (2032, "toilet to tap", trust) and the name.
 - **23 to 27 s:** the glowing bottle (hold up the real one).
 - **27 to 38.5 s:** second-chance jobs and the two personas.
-- **38.5 to 56 s:** print, social, the label contest (our guerrilla approach) and the launch plan, then the close.
+- **38.5 to 58.5 s:** print, social, the label pop-ups where anyone can submit and sign a design (our guerrilla approach), the launch plan, then the close.
 
 After the last pitch slide comes the appendix (personas, media plan, the bottle, label panels, the mark, team, sources). Auto-present never runs into it; it is there for questions.
 

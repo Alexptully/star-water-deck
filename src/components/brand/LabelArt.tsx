@@ -1,4 +1,9 @@
+"use client";
+
+import { motion } from "motion/react";
+import { useStill } from "@/components/deck/primitives";
 import type { LabelMotif, LabelPalette } from "@/content/content";
+import { ease } from "@/lib/motion";
 import { northStarPath, sparklePath, starPath } from "@/lib/shapes";
 
 /**
@@ -94,6 +99,10 @@ type LabelArtProps = {
   motif?: LabelMotif;
   /** Neighborhood name, set in a pill at the bottom of the panel. */
   edition?: string;
+  /** The designer's credit line, printed above the neighborhood name when the winner signs. */
+  credit?: string;
+  /** Seconds before the credit appears, so a slide can show the name being added. */
+  creditDelay?: number;
   /** Show the red cut line of the star window (the front panel as printed). */
   showWindow?: boolean;
   framed?: boolean;
@@ -121,6 +130,34 @@ function EditionTag({ edition }: { edition?: string }) {
   );
 }
 
+/** The credit pill, with room at its right end for the deck's glint to land beside the name. */
+export const CREDIT = { left: 240, top: 606, width: 620, height: 146, star: { x: 790, y: 679 } };
+
+/** The signed version of the tag: the designer's name, with the neighborhood under it. */
+function CreditTag({ credit, edition, delay }: { credit: string; edition?: string; delay: number }) {
+  const still = useStill();
+  return (
+    <motion.g
+      initial={still ? false : { opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={still ? { duration: 0 } : { duration: 0.6, delay, ease: ease.drawn }}
+    >
+      <rect x={CREDIT.left} y={CREDIT.top} width={CREDIT.width} height={CREDIT.height} rx={36} fill={PAPER} />
+      <text x={CREDIT.left + 40} y={CREDIT.top + 58} fontSize={38} fontWeight={700} fill={INK} style={{ fontFamily: "var(--font-sans)" }}>
+        {credit}
+      </text>
+      <text x={CREDIT.left + 40} y={CREDIT.top + 114} fontSize={30} fontWeight={500} fill={INK} opacity={0.7} style={{ fontFamily: "var(--font-sans)" }}>
+        {edition}
+      </text>
+    </motion.g>
+  );
+}
+
+function NameTag({ credit, edition, delay }: { credit?: string; edition?: string; delay: number }) {
+  if (credit) return <CreditTag credit={credit} edition={edition} delay={delay} />;
+  return <EditionTag edition={edition} />;
+}
+
 function sizeOf(width?: number, height?: number) {
   if (!width) return {};
   return { width, height: height ?? (width * PANEL.height) / PANEL.width };
@@ -128,7 +165,7 @@ function sizeOf(width?: number, height?: number) {
 
 export function LabelArt(props: LabelArtProps) {
   const { palette, motif, showWindow, framed } = { ...labelDefaults, ...props };
-  const { edition, x, y, width, height, fit, className } = props;
+  const { edition, credit, creditDelay = 0, x, y, width, height, fit, className } = props;
   return (
     <svg
       viewBox={`0 0 ${PANEL.width} ${PANEL.height}`}
@@ -152,7 +189,7 @@ export function LabelArt(props: LabelArtProps) {
       ))}
       <Motif motif={motif} palette={palette} />
       {showWindow && <path d={northStarPath(479, 385, 300, { short: 0.55, inner: 0.2 })} fill="none" stroke="var(--color-cut)" strokeWidth={6} />}
-      <EditionTag edition={edition} />
+      <NameTag credit={credit} edition={edition} delay={creditDelay} />
       {framed && <rect x={4} y={4} width={PANEL.width - 8} height={PANEL.height - 8} fill="none" stroke={INK} strokeWidth={8} />}
     </svg>
   );
