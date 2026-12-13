@@ -24,6 +24,7 @@ Keep the slides clean: no progress bar, dots or slide numbers. Each slide's foot
 - `npm run build:single` writes `dist/star-water-deck.html`, the whole deck in one file that opens offline with a double-click
 - `npm run check` runs the type checker, the linter with its complexity limit, and the em dash scan. Run it before saying a task is done.
 - Work on a branch and open a pull request. Never push straight to `main`.
+- One Pages site serves two versions: `main` at the root and the film edition (`film-look`) at `/v2/`. The deploy workflow builds both on a push to either branch, so don't delete `film-look` without removing it from the workflow.
 
 ## This deck: a timed minute
 
