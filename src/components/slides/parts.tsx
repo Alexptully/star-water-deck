@@ -1,22 +1,24 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Reveal, Words } from "@/components/deck/primitives";
+import { Reveal, Words, type Accent } from "@/components/deck/primitives";
 
 /** The headline most slides carry, set bottom-left like a film title, under the picture. */
-export function BottomHeadline({ text, highlight, delay = 0.15 }: { text: string; highlight?: string[]; delay?: number }) {
+type BottomHeadlineProps = { text: string; highlight?: string[]; accent?: Accent; delay?: number; aboveSkyline?: boolean };
+
+export function BottomHeadline({ text, highlight, accent, delay = 0.15, aboveSkyline = false }: BottomHeadlineProps) {
   return (
-    <div className="absolute bottom-[120px] left-stage-x max-w-[1000px]">
-      <Words text={text} highlight={highlight} delay={delay} className="type-title text-star" />
+    <div className={`absolute left-stage-x max-w-[1000px] ${aboveSkyline ? "bottom-[400px]" : "bottom-[120px]"}`}>
+      <Words text={text} highlight={highlight} accent={accent} delay={delay} className="type-title text-star" />
     </div>
   );
 }
 
 /** A headline set at the top-left of the stage, for slides where the picture sits below. */
-export function TopHeadline({ text, highlight, delay = 0.1, width = 1400 }: { text: string; highlight?: string[]; delay?: number; width?: number }) {
+export function TopHeadline({ text, highlight, accent, delay = 0.1, width = 1400 }: { text: string; highlight?: string[]; accent?: Accent; delay?: number; width?: number }) {
   return (
     <div className="absolute top-stage-y left-stage-x" style={{ maxWidth: width }}>
-      <Words text={text} highlight={highlight} delay={delay} className="type-title text-star" />
+      <Words text={text} highlight={highlight} accent={accent} delay={delay} className="type-title text-star" />
     </div>
   );
 }

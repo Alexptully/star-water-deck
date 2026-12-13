@@ -10,7 +10,7 @@ The Metropolitan Water District (MWD) plans to distribute purified water for dri
 
 ## Required, and where each one is
 
-Every item below is on screen, and each slide's footer names the one it covers.
+Every item below is on screen, and each slide's notes (N) name the one it covers.
 
 | Requirement | Slide |
 | --- | --- |
@@ -29,10 +29,10 @@ Every item below is on screen, and each slide's footer names the one it covers.
 - **Hook:** stars die and scatter the elements that make new stars; the oxygen in every water molecule was made inside a star, so every drop of water is already stardust. Tagline: "Made with stardust."
 - **Reframe:** never say "recycled". The water is reborn, the way stars are.
 - **LA:** the city of stars and dreams. Star Water is for people with dreams within reach who need one extra push, across every income level.
-- **People:** bottled by Angelenos who need a second chance (people coming home from prison, older workers, people with disabilities). A Homeboy Industries tie-in is possible but not confirmed.
-- **Label:** every neighborhood designs its own label on the theme "star", and neighbors vote on the winner. "Water" sits tiny under "Star", the way Liquid Death sets "mountain water".
+- **People:** bottled by Angelenos who need a second chance: people in recovery, people rebuilding after incarceration or overcoming homelessness, and young adults leaving foster care. A Homeboy Industries tie-in is possible but not confirmed.
+- **Label:** anyone in LA can design a label on the theme "star", and the whole community votes on the winner. "Water" sits tiny under "Star", the way Liquid Death sets "mountain water".
 - **Bottle:** a vacuum-formed clear PETG bottle (1 mm sheet, 20 by 18 inches, over a 3D-printed buck) with water-filled dome lenses that focus light onto an eight-point star on the back label, so the bottle glows.
-- **Guerrilla:** the label contest. A Star Water pop-up comes to each neighborhood, and anyone can submit a label design on the theme "star". Neighbors vote on the winner, so the neighborhood makes the ad instead of a media buy. Entrants can add their name, and a winning design prints with it, so we make the designer a star. Winning labels go on sale near LA28 venues in July 2028.
+- **Guerrilla:** the label contest. Star Water pop-ups travel across LA, and anyone can submit a label design on the theme "star". Everyone votes on the winner, so the community makes the ad instead of a media buy. Entrants can add their name, and a winning design prints with it, so we make the designer a star. Winning labels go on sale near LA28 venues in July 2028. We frame the contest around one community and second chances, not separate neighborhoods.
 
 ## Personas
 

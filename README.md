@@ -4,7 +4,7 @@ Our IYA Innovators Forum pitch for Prompt 4, built as a website. It runs in any 
 
 **Open the live deck:** https://alexptully.github.io/star-water-deck/
 
-**Film edition (version 2):** https://alexptully.github.io/star-water-deck/v2/ (same pitch in the look of our star film, on the `film-look` branch)
+The look comes from our star film: indigo space, violet nebulae, its two ringed planets and the palm-tree LA skyline, with headlines in Overpass (lettering based on LA's freeway signs) and the logo and label panels from our Figma. The old `/v2/` link still works and opens the same deck.
 
 ## Presenting
 
@@ -33,10 +33,22 @@ Download `star-water-deck.html` from the latest release (or build it, below) and
 ## The minute
 
 - **0 to 11.5 s:** our star life-cycle film (music only, with its own captions). Let it play and start talking on 2032. If the film is switched off, a drawn version tells the same story in the same time.
-- **11.5 to 23 s:** the problem (2032, "toilet to tap", trust) and the name.
-- **23 to 27 s:** the glowing bottle (hold up the real one).
-- **27 to 38.5 s:** second-chance jobs and the two personas.
-- **38.5 to 58.5 s:** print, social, the label pop-ups where anyone can submit and sign a design (our guerrilla approach), the launch plan, then the close.
+- **11.5 to 23.5 s, Sophie:** the problem (2032, "sewer water", trust) and the name.
+- **23.5 to 34 s, Alex:** the glowing bottle (hold up the real one) and the second-chance jobs.
+- **34 to 43.5 s, Riya:** the two personas, then the print and social ads.
+- **43.5 to 50.5 s, Jake:** the label pop-ups where anyone can submit and sign a design (our guerrilla approach).
+- **50.5 to 58 s, Matt:** the launch plan, then the close.
+
+Who says what is set in `lineup` in `src/content/config.ts`. The notes panel (N) shows the speaker above each line and names the next speaker at every handoff.
+
+## Editing the script
+
+Press **S** for the script editor: every spoken line grouped by who says it, with the slide, the speaker and how long auto-present holds the line.
+
+- Edit a line and its hold time updates at about 3 words a second (you can change the seconds by hand). The clock at the top turns red past one minute.
+- **Save script** keeps your edits in this browser, and the notes panel and auto-present use them. Cmd or Ctrl+S saves too.
+- **Revert to previous save** steps back one save. **Reset to original** goes back to the script in the code (and can itself be reverted).
+- Saved edits stay in the browser you made them in. To make them the deck's script for everyone, click **Copy script** and send the text to whoever updates `src/content/content.ts`.
 
 After the last pitch slide comes the appendix (personas, media plan, the bottle, label panels, the mark, team, sources). Auto-present never runs into it; it is there for questions.
 
@@ -83,5 +95,5 @@ Press **P** (or open `/print/`), then print from Chrome with **Margins: None** a
 ## Working together
 
 - Make a branch, commit, push, and open a pull request. Never push straight to `main`.
-- When a pull request merges into `main`, or anything is pushed to `film-look`, GitHub rebuilds both sites in about two minutes. If `npm run check` fails on either branch, both sites keep their last good version.
+- When a pull request merges into `main`, GitHub rebuilds the live site in about a minute. If `npm run check` fails, the live site keeps the last good version.
 - The team rules (design, writing and the 60 second timing) are in `CLAUDE.md`. Read it before changing slides.

@@ -73,7 +73,7 @@ function keyActions(move: (offset: 1 | -1) => void, goTo: (index: number) => voi
  * Slide and build-step position. Arrows, space, click and swipe move it; the address bar tracks the
  * slide as #5 so one section can be rehearsed on its own.
  */
-export function useDeckNavigation(stepCounts: number[]) {
+export function useDeckNavigation(stepCounts: number[], keysEnabled = true) {
   const slideCount = stepCounts.length;
   const [position, setPosition] = useState<DeckPosition>({ index: 0, step: 0, ready: false });
   const pointerStart = useRef<number | null>(null);
@@ -97,6 +97,7 @@ export function useDeckNavigation(stepCounts: number[]) {
   }, [position.ready, position.index]);
 
   useEffect(() => {
+    if (!keysEnabled) return;
     const actions = keyActions(move, goTo, slideCount);
     function handleKeyDown(event: KeyboardEvent) {
       const action = actions[event.key];
@@ -106,7 +107,7 @@ export function useDeckNavigation(stepCounts: number[]) {
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [goTo, move, slideCount]);
+  }, [goTo, move, slideCount, keysEnabled]);
 
   const handlePointerDown = useCallback((event: PointerEvent) => {
     pointerStart.current = event.button === 0 && !startsOnControl(event) ? event.clientX : null;

@@ -16,8 +16,22 @@ export function openPrint() {
   else window.open(printHref, "_blank");
 }
 
-/** Presenter keys: N notes, F full screen, P print, A auto-present. Escape closes the notes. */
-export function usePresenterKeys(toggleAutoplay: () => void) {
+/** While the script editor is open, only S and Escape reach the deck, and only from outside a text field. */
+const KEYS_WITH_SCRIPT_OPEN = ["s", "Escape"];
+
+function isTyping(event: KeyboardEvent): boolean {
+  return event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable]") !== null;
+}
+
+function ignored(event: KeyboardEvent, name: string, scriptOpen: boolean): boolean {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.repeat || isTyping(event)) return true;
+  return scriptOpen && !KEYS_WITH_SCRIPT_OPEN.includes(name);
+}
+
+type ScriptToggle = { scriptOpen: boolean; setScriptOpen: (update: (open: boolean) => boolean) => void };
+
+/** Presenter keys: N notes, F full screen, P print, A auto-present, S script editor. Escape closes. */
+export function usePresenterKeys(toggleAutoplay: () => void, { scriptOpen, setScriptOpen }: ScriptToggle) {
   const [notesOpen, setNotesOpen] = useState(false);
 
   useEffect(() => {
@@ -26,19 +40,22 @@ export function usePresenterKeys(toggleAutoplay: () => void) {
       f: toggleFullscreen,
       p: openPrint,
       a: toggleAutoplay,
-      Escape: () => setNotesOpen(false),
+      s: () => setScriptOpen((open) => !open),
+      Escape: () => (scriptOpen ? setScriptOpen(() => false) : setNotesOpen(false)),
     };
+    const key = (event: KeyboardEvent) => (actions[event.key] ? event.key : event.key.toLowerCase());
 
     function handleKeyDown(event: KeyboardEvent) {
-      const action = actions[event.key] ?? actions[event.key.toLowerCase()];
-      if (!action || event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+      const name = key(event);
+      const action = actions[name];
+      if (!action || ignored(event, name, scriptOpen)) return;
       event.preventDefault();
       action();
     }
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [toggleAutoplay]);
+  }, [toggleAutoplay, scriptOpen, setScriptOpen]);
 
   return { notesOpen, toggleNotes: () => setNotesOpen((open) => !open) };
 }

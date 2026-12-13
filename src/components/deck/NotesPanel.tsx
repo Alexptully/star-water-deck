@@ -4,7 +4,8 @@ import { Pause, Play, Printer, X } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import { ease } from "@/lib/motion";
 import { Button } from "./Button";
-import { elapsedBefore, formatClock, pitchLength, type SlideDefinition } from "./deckTypes";
+import { sources } from "@/content/sources";
+import { elapsedBefore, formatClock, pitchLength, sourcesForStep, type SlideDefinition } from "./deckTypes";
 
 const shortcuts = [
   ["Auto-present", "A"],
@@ -13,6 +14,7 @@ const shortcuts = [
   ["Notes", "N"],
   ["Full screen", "F"],
   ["Print", "P"],
+  ["Script editor", "S"],
 ];
 
 type NotesPanelProps = {
@@ -36,12 +38,40 @@ function Clock({ slides, index, step }: { slides: SlideDefinition[]; index: numb
   );
 }
 
+/** The next line to say, and the slide it belongs to, which may be the next slide. */
+function nextLine(slides: SlideDefinition[], index: number, step: number) {
+  const slide = slides[index];
+  if (step + 1 < slide.beats.length) return { beat: slide.beats[step + 1], slide };
+  const following = slides[index + 1];
+  return following ? { beat: following.beats[0], slide: following } : undefined;
+}
+
+/** "Next:" names the speaker only when the line passes to someone else, as a handoff cue. */
+function nextLabel(current: SlideDefinition, upcoming: SlideDefinition): string {
+  const speaker = upcoming.speaker;
+  return speaker && speaker !== current.speaker ? `Next, ${speaker}:` : "Next:";
+}
+
+/** The step's sources and the brief requirement it covers: off the slide, but here if a judge asks. */
+function Citations({ slide, step }: { slide: SlideDefinition; step: number }) {
+  const cited = sourcesForStep(slide, step).map((id) => sources[id].cite);
+  if (cited.length === 0 && !slide.section) return null;
+  return (
+    <p className="text-sm text-ink-muted">
+      {slide.section ? <span className="font-semibold text-ink">{`Covers: ${slide.section}. `}</span> : null}
+      {cited.length > 0 ? `Source${cited.length > 1 ? "s" : ""}: ${cited.join("; ")}` : null}
+    </p>
+  );
+}
+
 function Script({ slides, index, step }: { slides: SlideDefinition[]; index: number; step: number }) {
   const slide = slides[index];
   const beat = slide.beats[Math.min(step, slide.beats.length - 1)];
-  const nextBeat = slide.beats[step + 1] ?? slides[index + 1]?.beats[0];
+  const next = nextLine(slides, index, step);
+  const speaker = slide.speaker;
   return (
     <div className="space-y-3 overflow-y-auto px-6 pt-3 pb-4">
+      {speaker ? <p className="text-base font-bold text-navy">{speaker}</p> : null}
       <p className="text-2xl leading-snug font-semibold">{beat.say}</p>
       <p className="text-sm text-ink-muted">{`Held for ${(beat.ms / 1000).toFixed(1)} s in auto-present`}</p>
       {(slide.notes ?? []).map((paragraph) => (
@@ -49,7 +79,8 @@ function Script({ slides, index, step }: { slides: SlideDefinition[]; index: num
           {paragraph}
         </p>
       ))}
-      {nextBeat ? <p className="text-base text-ink-muted">{`Next: ${nextBeat.say}`}</p> : null}
+      {next ? <p className="text-base text-ink-muted">{`${nextLabel(slide, next.slide)} ${next.beat.say}`}</p> : null}
+      <Citations slide={slide} step={step} />
     </div>
   );
 }

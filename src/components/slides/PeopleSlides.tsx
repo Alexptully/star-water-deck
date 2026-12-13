@@ -1,41 +1,61 @@
 "use client";
 
 import { CONSTELLATION_BOX, Constellation, heartOf } from "@/components/brand/Constellation";
-import { Pop, Reveal, Words } from "@/components/deck/primitives";
+import { DrawPath, Pop, Reveal } from "@/components/deck/primitives";
 import type { SlideProps } from "@/components/deck/deckTypes";
 import { claire, jobs, marisol, type Persona } from "@/content/content";
 import { places } from "@/lib/la";
 import { sparklePath } from "@/lib/shapes";
+import { TopHeadline } from "./parts";
 
 /** Where each persona's constellation sits on the stage. */
 export const PERSONA_FIGURE = { left: 170, top: 150, scale: 1.55 };
-export const JOBS_LIST = { left: 120, top: 690, rowHeight: 92 };
+/**
+ * The people who bottle Star Water, drawn as four stars that rise left to right above the skyline,
+ * joined like a constellation. Each star is its center on the stage; its name sits under it.
+ */
+export const JOBS_STARS = [
+  { x: 330, y: 560 },
+  { x: 750, y: 505 },
+  { x: 1170, y: 450 },
+  { x: 1590, y: 395 },
+];
+const JOBS_NAME_WIDTH = 380;
 
 export function personaHeart(variant: "long" | "bob") {
   const heart = heartOf(variant);
   return { x: Math.round(PERSONA_FIGURE.left + heart.x * PERSONA_FIGURE.scale), y: Math.round(PERSONA_FIGURE.top + heart.y * PERSONA_FIGURE.scale) };
 }
 
+function JobsConstellation({ show }: { show: boolean }) {
+  const d = JOBS_STARS.map((star, index) => `${index === 0 ? "M" : "L"}${star.x},${star.y}`).join(" ");
+  return (
+    <svg aria-hidden viewBox="0 0 1920 1080" className="pointer-events-none absolute inset-0 h-full w-full">
+      <DrawPath d={d} show={show} seconds={1.1} fill="none" stroke="var(--color-star-faint)" strokeWidth={3} strokeDasharray="2 14" strokeLinecap="round" />
+      {JOBS_STARS.map((star, index) => (
+        <Pop key={star.x} show={show} delay={0.15 + index * 0.18}>
+          <circle cx={star.x} cy={star.y} r={46} fill="var(--color-gold)" opacity={0.16} />
+          <path d={sparklePath(star.x, star.y, 30, 0.18)} fill="var(--color-gold)" />
+        </Pop>
+      ))}
+    </svg>
+  );
+}
+
 export function JobsSlide({ step }: SlideProps) {
+  const showPeople = step >= 1;
   return (
     <>
-      <div className="absolute top-[96px] left-stage-x max-w-[1500px]">
-        <Words text={jobs.headline} highlight={["second", "chance"]} className="type-display text-star" delay={0.1} />
-      </div>
-      <ul className="absolute" style={{ left: JOBS_LIST.left, top: JOBS_LIST.top }}>
-        {jobs.groups.map((group, index) => (
-          <li key={group} className="flex items-center gap-6" style={{ height: JOBS_LIST.rowHeight }}>
-            <svg viewBox="-20 -20 40 40" className="h-9 w-9 shrink-0" aria-hidden>
-              <Pop show={step >= 1} delay={index * 0.12}>
-                <path d={sparklePath(0, 0, 18, 0.18)} fill="var(--color-gold)" />
-              </Pop>
-            </svg>
-            <Reveal show={step >= 1} delay={index * 0.12} rise={16}>
-              <p className="type-lead text-star">{group}</p>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+      <TopHeadline text={jobs.headline} highlight={["second", "chance"]} accent="pink" width={1500} />
+      <JobsConstellation show={showPeople} />
+      {jobs.groups.map((group, index) => {
+        const star = JOBS_STARS[index];
+        return (
+          <Reveal key={group} show={showPeople} delay={0.25 + index * 0.18} rise={16} className="absolute text-center" style={{ left: star.x - JOBS_NAME_WIDTH / 2, top: star.y + 52, width: JOBS_NAME_WIDTH }}>
+            <p className="type-lead text-balance text-star">{group}</p>
+          </Reveal>
+        );
+      })}
     </>
   );
 }

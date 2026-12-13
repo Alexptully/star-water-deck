@@ -15,7 +15,14 @@ type LaMapProps = {
   delay?: number;
   /** Seconds between stars. */
   stagger?: number;
+  /** "bold" fills the land and brightens the coast, for a slide where the map itself is the picture. */
+  tone?: "quiet" | "bold";
   className?: string;
+};
+
+const TONES = {
+  quiet: { land: "var(--color-night-raised)", landOpacity: 0.7, coast: "var(--color-orbit)", coastWidth: 2.5 },
+  bold: { land: "var(--color-line)", landOpacity: 0.85, coast: "var(--color-orbit-bright)", coastWidth: 4 },
 };
 
 /** Coastal names sit over the ocean, to the left of their point, so they never cross inland stars. */
@@ -29,7 +36,7 @@ function Name({ id, tone }: { id: PlaceId; tone: "bright" | "dim" }) {
       x={onLeft ? x - 20 : x + 20}
       y={y + 8}
       textAnchor={onLeft ? "end" : "start"}
-      fontSize={22}
+      fontSize={30}
       fontWeight={600}
       fill={tone === "bright" ? "var(--color-star)" : "var(--color-star-faint)"}
       stroke="var(--color-night)"
@@ -44,7 +51,8 @@ function Name({ id, tone }: { id: PlaceId; tone: "bright" | "dim" }) {
 }
 
 /** A stylized map of the LA basin: the coast, two ridgelines, and neighborhoods as points of light. */
-export function LaMap({ stars = [], dimmed = [], labeled = [], delay = 0, stagger = 0.05, className }: LaMapProps) {
+export function LaMap({ stars = [], dimmed = [], labeled = [], delay = 0, stagger = 0.05, tone = "quiet", className }: LaMapProps) {
+  const look = TONES[tone];
   const allPlaces = Object.keys(places) as PlaceId[];
   const quiet = allPlaces.filter((id) => !stars.includes(id) && !dimmed.includes(id));
   return (
@@ -58,8 +66,8 @@ export function LaMap({ stars = [], dimmed = [], labeled = [], delay = 0, stagge
           <rect x={-20} y={-20} width={MAP_WIDTH + 40} height={MAP_HEIGHT + 40} fill="url(#la-land-fade)" />
         </mask>
       </defs>
-      <path d={landPath} fill="var(--color-night-raised)" opacity={0.7} mask="url(#la-land-mask)" />
-      <DrawPath d={coastPath} delay={delay} seconds={1.2} fill="none" stroke="var(--color-orbit)" strokeOpacity={0.7} strokeWidth={2.5} />
+      <path d={landPath} fill={look.land} opacity={look.landOpacity} mask="url(#la-land-mask)" />
+      <DrawPath d={coastPath} delay={delay} seconds={1.2} fill="none" stroke={look.coast} strokeOpacity={0.8} strokeWidth={look.coastWidth} />
       {ridges.map((d, index) => (
         <DrawPath key={d} d={d} delay={delay + 0.2 + index * 0.1} seconds={1.2} fill="none" stroke="var(--color-line)" strokeWidth={10} strokeLinecap="round" />
       ))}

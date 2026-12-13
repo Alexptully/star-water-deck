@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { Beat } from "@/content/content";
 import type { SourceId } from "@/content/sources";
 import type { GlintSpot } from "./Glint";
+import type { PlanetSpots } from "./Scenery";
 
 export type SlideProps = { step: number };
 
@@ -9,7 +10,7 @@ export type SlideDefinition = {
   id: string;
   /** Read by the notes panel and screen readers. */
   name: string;
-  /** The requirement from the brief this slide covers, shown in the footer. */
+  /** The requirement from the brief this slide covers, shown in the notes panel. */
   section?: string;
   /** The timed one-minute pitch, or the appendix that auto-present never reaches. */
   part: "pitch" | "appendix";
@@ -23,8 +24,14 @@ export type SlideDefinition = {
   glint: Array<GlintSpot | null>;
   /** How bright the night sky is behind this slide, 0 to 1. */
   sky?: number;
+  /** Where the film's two planets sit on this slide. A planet left out drifts off stage. */
+  planets?: PlanetSpots;
+  /** Whether the film's palm-tree LA skyline stands along the bottom of this slide. */
+  skyline?: boolean;
   /** Extra presenter notes beyond the spoken lines. */
   notes?: string[];
+  /** Who says this slide's lines (from config.lineup, or the script editor). Unset for the film and the appendix. */
+  speaker?: string;
   Content: ComponentType<SlideProps>;
 };
 

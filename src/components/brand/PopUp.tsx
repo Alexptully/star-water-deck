@@ -5,7 +5,6 @@ import { Pop, useStill } from "@/components/deck/primitives";
 import { config, hasAsset } from "@/content/config";
 import { popUp } from "@/content/content";
 import { asset } from "@/lib/asset";
-import { places } from "@/lib/la";
 import { ease } from "@/lib/motion";
 import { sparklePath } from "@/lib/shapes";
 import { LabelArt, PANEL } from "./LabelArt";
@@ -67,13 +66,13 @@ function Canopy() {
         <path key={`${x}-${y}`} d={sparklePath(x, y, r, 0.2)} fill="var(--color-lemon)" />
       ))}
       <path d={valancePath()} fill="var(--color-gold)" />
-      <text x={700} y={198} textAnchor="middle" fontSize={58} fill="var(--color-navy)" style={{ fontFamily: "var(--font-display)" }}>
+      <text x={716} y={202} textAnchor="end" fontSize={58} fill="var(--color-navy)" style={{ fontFamily: "var(--font-display)" }}>
         Star
       </text>
-      <text x={752} y={216} textAnchor="end" fontSize={16} fontWeight={700} fill="var(--color-navy)" style={{ fontFamily: "var(--font-sans)" }}>
+      <text x={728} y={202} textAnchor="start" fontSize={34} fontWeight={600} fill="var(--color-navy)" style={{ fontFamily: "var(--font-display)" }}>
         water
       </text>
-      <path d={`${sparklePath(590, 184, 14, 0.2)} ${sparklePath(810, 184, 14, 0.2)}`} fill="var(--color-navy)" />
+      <path d={`${sparklePath(560, 184, 14, 0.2)} ${sparklePath(850, 184, 14, 0.2)}`} fill="var(--color-navy)" />
     </g>
   );
 }
@@ -100,7 +99,7 @@ function PinnedCard({ index, delay }: { index: number; delay: number }) {
         {hasAsset(teamArt) && index === 0 ? (
           <image href={asset(teamArt)} x={cell.x} y={cell.y} width={CARD.width} height={CARD_HEIGHT} preserveAspectRatio="xMidYMid slice" />
         ) : (
-          <LabelArt palette={edition.palette} motif={edition.motif} edition={places[edition.place].name} showWindow={false} x={cell.x} y={cell.y} width={CARD.width} />
+          <LabelArt palette={edition.palette} motif={edition.motif} showWindow={false} x={cell.x} y={cell.y} width={CARD.width} />
         )}
         <circle cx={center.x} cy={cell.y + 12} r={8} fill="var(--color-cut)" />
       </g>

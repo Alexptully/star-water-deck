@@ -6,12 +6,14 @@ import { duration, ease } from "@/lib/motion";
 import { glintForStep, holdMs, lastGlint, stepCount, type SlideDefinition } from "./deckTypes";
 import { Glint } from "./Glint";
 import { NotesPanel } from "./NotesPanel";
+import { ScriptEditor } from "./ScriptEditor";
+import { Planets, Skyline } from "./Scenery";
 import { Sky } from "./Sky";
-import { SlideFooter } from "./SlideFooter";
 import { slides } from "./slides";
 import { Toast } from "./Toast";
 import { useAutoplay } from "./useAutoplay";
 import { useDeckNavigation } from "./useDeckNavigation";
+import { useScript } from "./useScript";
 import { openPrint, useIdleCursor, usePresenterKeys, useStageScale } from "./usePresenterKeys";
 
 const lastPitchIndex = slides.reduce((last, slide, index) => (slide.part === "pitch" ? index : last), 0);
@@ -57,34 +59,35 @@ function useAutoPresent(index: number, step: number, goTo: (index: number) => vo
     say("Auto-present finished");
   }, [say]);
 
-  return { running, toggle, finish, toast };
+  return { running, toggle, finish, toast, say };
 }
 
 type StageProps = { index: number; step: number; ready: boolean; scale: number | null };
 
-/** The 1080p stage: night sky, the current slide, the traveling star, the footer and the grain. */
+/** The 1080p stage: deep space, the film's planets and skyline, the current slide, the traveling star and the grain. */
 function Stage({ index, step, ready, scale }: StageProps) {
   const slide = slides[index];
   const visible = ready && scale !== null;
   return (
     <div className="stage relative shrink-0 overflow-hidden bg-night" style={{ scale: scale ?? 1, opacity: visible ? 1 : 0 }}>
-      <Sky level={slide.sky ?? 0.5} />
+      <Sky level={slide.sky ?? 0.5} index={index} />
+      <Planets spots={slide.planets} />
+      <Skyline show={slide.skyline ?? false} />
       <AnimatePresence initial={false}>
         {ready && (
           <motion.section
             key={slide.id}
             aria-label={`Slide ${index + 1} of ${slides.length}: ${slide.name}`}
             className="absolute inset-0"
-            initial={{ scale: 1.03 }}
-            animate={{ scale: 1, transition: { duration: 1.1, ease: ease.drawn } }}
-            exit={{ opacity: 0, scale: 0.985, filter: "blur(8px)", transition: { duration: duration.exit, ease: ease.exit } }}
+            initial={{ scale: 0.94, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1, transition: { duration: 0.9, ease: ease.drawn } }}
+            exit={{ opacity: 0, scale: 1.07, filter: "blur(10px)", transition: { duration: duration.exit + 0.06, ease: ease.exit } }}
           >
             <slide.Content step={step} />
           </motion.section>
         )}
       </AnimatePresence>
       <Glint spot={ready ? glintForStep(slide, step) : null} turn={stepsBefore(slides, index, step)} rest={lastGlint(slides, index, step)} />
-      <SlideFooter slide={slide} step={step} />
       <div aria-hidden className="grain pointer-events-none absolute inset-0 z-40" />
     </div>
   );
@@ -92,17 +95,19 @@ function Stage({ index, step, ready, scale }: StageProps) {
 
 export function Deck() {
   const stepCounts = useMemo(() => slides.map(stepCount), []);
-  const { index, step, ready, goTo, move, handlePointerDown, handlePointerUp, handleContextMenu } = useDeckNavigation(stepCounts);
+  const [scriptOpen, setScriptOpen] = useState(false);
+  const { index, step, ready, goTo, move, handlePointerDown, handlePointerUp, handleContextMenu } = useDeckNavigation(stepCounts, !scriptOpen);
   const autoPresent = useAutoPresent(index, step, goTo);
-  const { notesOpen, toggleNotes } = usePresenterKeys(autoPresent.toggle);
-  const hideCursor = useIdleCursor() && !notesOpen;
+  const { notesOpen, toggleNotes } = usePresenterKeys(autoPresent.toggle, { scriptOpen, setScriptOpen });
+  const script = useScript(slides);
+  const hideCursor = useIdleCursor() && !notesOpen && !scriptOpen;
   const scale = useStageScale();
   const advance = useCallback(() => move(1), [move]);
 
   useAutoplay({
     running: autoPresent.running,
     positionKey: `${index}-${step}`,
-    holdMs: holdMs(slides[index], step),
+    holdMs: holdMs(script.slides[index], step),
     atEnd: isPitchEnd(index, step),
     onAdvance: advance,
     onFinish: autoPresent.finish,
@@ -118,8 +123,8 @@ export function Deck() {
       >
         <Stage index={index} step={step} ready={ready} scale={scale} />
         <NotesPanel
-          open={notesOpen}
-          slides={slides}
+          open={notesOpen && !scriptOpen}
+          slides={script.slides}
           index={index}
           step={step}
           autoplay={autoPresent.running}
@@ -127,6 +132,7 @@ export function Deck() {
           onPrint={openPrint}
           onClose={toggleNotes}
         />
+        <ScriptEditor open={scriptOpen} script={script} onClose={() => setScriptOpen(false)} onNotice={autoPresent.say} />
         <Toast message={autoPresent.toast.message} version={autoPresent.toast.version} />
       </main>
     </MotionConfig>

@@ -3,28 +3,37 @@
 /*
   Every slide draws on a fixed 1920 by 1080 stage, so each size below is a real pixel at 1080p.
   Components use these tokens (as classes, or as var(--color-*) inside SVG) and never raw colors.
-  The palette comes from the team's Figma file: navy W, orbit blue S, star gold, sky and lemon from the label.
+  Film edition: the stage, text and accents come from the team's star film (deep indigo space, violet
+  nebulae, white type, stardust gold, hot pink, aqua and sun orange). The logo and label colors still come
+  from the team's Figma file: navy W, orbit blue S, star gold, sky and lemon.
 */
 @theme {
   --color-*: initial;
   --color-transparent: transparent;
 
-  /* The night sky over LA: the stage. */
-  --color-night: #070a14;
-  --color-night-raised: #10152a;
-  --color-night-sunken: #03050b;
-  --color-line: #262c40;
+  /* Deep space from the film: the stage. */
+  --color-night: #140c45;
+  --color-night-raised: #261a72;
+  --color-night-sunken: #0b0629;
+  --color-line: #3a2d8c;
 
-  /* Starlight text on the night stage. */
-  --color-star: #f3eee3;
-  --color-star-muted: #aaacb8;
-  --color-star-faint: #6d7182;
+  /* White type on the stage, with the film's lavender for quieter text. */
+  --color-star: #ffffff;
+  --color-star-muted: #cbc5f2;
+  --color-star-faint: #8f86cc;
 
-  /* Brand colors, sampled from the Figma logo and label panels. */
-  --color-gold: #f6dca2;
-  --color-gold-hot: #fff4d6;
+  /* The film's glows and pops, sampled from its frames. */
+  --color-nebula: #5a26a6;
+  --color-dusk: #b13ca8;
+  --color-pink: #ec4499;
+  --color-aqua: #22d3d3;
+  --color-sun: #f88a2a;
+
+  /* Brand colors: stardust gold from the film, the rest sampled from the Figma logo and label panels. */
+  --color-gold: #f9c93c;
+  --color-gold-hot: #fff3c2;
   --color-orbit: #4e8bcb;
-  --color-orbit-bright: #7fb2e6;
+  --color-orbit-bright: #8c9cf4;
   --color-navy: #172a92;
   --color-sky: #bcddf8;
   --color-lemon: #fae59e;
@@ -36,44 +45,45 @@
   --color-ink: #15161c;
   --color-ink-muted: #5e606c;
 
-  --font-display: var(--font-league), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-display: var(--font-overpass), ui-sans-serif, sans-serif;
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 
-  --text-fine: 18px;
+  --text-fine: 24px;
   --text-fine--line-height: 1.35;
-  --text-caption: 23px;
+  --text-caption: 28px;
   --text-caption--line-height: 1.38;
-  --text-label: 26px;
+  --text-label: 30px;
   --text-label--line-height: 1.25;
-  --text-body: 30px;
+  --text-body: 34px;
   --text-body--line-height: 1.4;
-  --text-lead: 40px;
+  --text-lead: 44px;
   --text-lead--line-height: 1.25;
-  --text-heading: 64px;
+  --text-heading: 50px;
   --text-heading--line-height: 1;
-  --text-title: 116px;
-  --text-title--line-height: 0.95;
-  --text-display: 210px;
-  --text-display--line-height: 0.9;
-  --text-hero: 360px;
-  --text-hero--line-height: 0.85;
-  --text-mega: 560px;
-  --text-mega--line-height: 0.8;
+  --text-title: 92px;
+  --text-title--line-height: 1.02;
+  --text-display: 150px;
+  --text-display--line-height: 0.98;
+  --text-hero: 250px;
+  --text-hero--line-height: 0.92;
+  --text-mega: 420px;
+  --text-mega--line-height: 0.9;
 
   --spacing-stage-x: 120px;
   --spacing-stage-y: 96px;
-  --spacing-footer: 64px;
 
   --radius-card: 28px;
   --radius-phone: 76px;
   --radius-screen: 60px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.05) inset, 0 40px 80px -40px rgb(0 0 0 / 0.9);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.08) inset, 0 40px 80px -40px rgb(6 2 26 / 0.9);
   --shadow-float: 0 30px 80px -20px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
   --shadow-phone: 0 60px 120px -40px rgb(0 0 0 / 0.95), 0 0 0 12px #1b1f2e, 0 0 0 13px rgb(255 255 255 / 0.08);
   --shadow-paper: 0 50px 100px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(0 0 0 / 0.05);
-  --shadow-glow: 0 0 80px 10px rgb(246 220 162 / 0.35);
+  --shadow-glow: 0 0 80px 10px rgb(249 201 60 / 0.4);
+  /* The film's captions sit on a soft, dark drop shadow. */
+  --shadow-caption: 0 0.05em 0 rgb(9 4 34 / 0.55), 0 0.12em 0.4em rgb(9 4 34 / 0.35);
 
   --ease-drawn: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-sweep: cubic-bezier(0.65, 0, 0.35, 1);
@@ -103,25 +113,25 @@
   font-family: var(--font-display);
   font-size: var(--text-mega);
   line-height: var(--text-mega--line-height);
-  font-weight: 400;
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
-  font-variation-settings: "wdth" 100;
+  text-shadow: var(--shadow-caption);
 }
 
 @utility type-hero {
   font-family: var(--font-display);
   font-size: var(--text-hero);
   line-height: var(--text-hero--line-height);
-  font-weight: 400;
-  font-variation-settings: "wdth" 100;
+  font-weight: 900;
+  text-shadow: var(--shadow-caption);
 }
 
 @utility type-display {
   font-family: var(--font-display);
   font-size: var(--text-display);
   line-height: var(--text-display--line-height);
-  font-weight: 400;
-  font-variation-settings: "wdth" 100;
+  font-weight: 900;
+  text-shadow: var(--shadow-caption);
   text-wrap: balance;
 }
 
@@ -129,16 +139,16 @@
   font-family: var(--font-display);
   font-size: var(--text-heading);
   line-height: var(--text-heading--line-height);
-  font-weight: 400;
-  font-variation-settings: "wdth" 100;
+  font-weight: 900;
+  text-shadow: var(--shadow-caption);
 }
 
 @utility type-title {
   font-family: var(--font-display);
   font-size: var(--text-title);
   line-height: var(--text-title--line-height);
-  font-weight: 400;
-  font-variation-settings: "wdth" 100;
+  font-weight: 900;
+  text-shadow: var(--shadow-caption);
   text-wrap: balance;
 }
 
@@ -187,7 +197,7 @@
 .grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
-  opacity: 0.09;
+  opacity: 0.05;
 }
 
 /* Starfield twinkle: a few stars breathe at their own pace. */
@@ -220,6 +230,32 @@
   animation: breathe 3.2s ease-in-out infinite;
 }
 
+/* The film's planets bob gently wherever they sit. */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* The sunburst behind the bottle turns about once a minute. */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin 60s linear infinite;
+}
+
 /* Print: one landscape page per slide or build step, animations at their end state. */
 @page {
   size: 1920px 1080px;
@@ -235,7 +271,9 @@
   }
 
   .twinkle,
-  .breathe {
+  .breathe,
+  .float,
+  .spin-slow {
     animation: none;
   }
 }

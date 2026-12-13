@@ -70,7 +70,7 @@ export function PersonaDetailSlide() {
 export function MediaPlanSlide() {
   return (
     <>
-      <TopHeadline text={mediaPlan.heading} />
+      <TopHeadline text={mediaPlan.heading} width={1700} />
       <Reveal delay={0.15} className="absolute inset-x-stage-x top-[260px]">
         <table className="w-full table-fixed border-collapse text-left">
           <thead>
@@ -117,8 +117,8 @@ export function BottleBuildSlide() {
   const photo = config.art.bottlePhoto;
   return (
     <>
-      <TopHeadline text={bottleBuild.heading} />
-      <div className="absolute top-[110px] left-[1380px] h-[880px]">
+      <TopHeadline text={bottleBuild.heading} width={1420} />
+      <div className="absolute top-[230px] left-[1420px] h-[780px]">
         {hasAsset(photo) ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={asset(photo)} alt="The glowing Star Water prototype" className="h-full w-auto object-contain" />
@@ -162,7 +162,7 @@ function Swatches() {
     <div className="flex gap-6">
       {brand.swatches.map((swatch) => (
         <div key={swatch.token}>
-          <div className="h-24 w-32 rounded-2xl shadow-card" style={{ background: `var(${swatch.token})` }} />
+          <div className="h-24 w-28 rounded-2xl shadow-card" style={{ background: `var(${swatch.token})` }} />
           <p className="type-caption mt-3 text-star-muted">{swatch.name}</p>
         </div>
       ))}
@@ -191,7 +191,6 @@ export function BrandSlide() {
           <p className="type-label text-gold">{brand.rejectedLabel}</p>
           <p className="type-caption mt-2 text-star-faint line-through">{brand.rejected.join(", ")}</p>
           <p className="type-caption mt-4 text-star-muted">{brand.why}</p>
-          <p className="type-caption mt-4 text-star-faint">{brand.typeface}</p>
         </Reveal>
       </div>
     </>
@@ -221,13 +220,13 @@ export function SourcesSlide() {
   return (
     <>
       <TopHeadline text={sourcesSlide.heading} />
-      <ol className="absolute inset-x-stage-x top-[240px] space-y-6">
+      <ol className="absolute inset-x-stage-x top-[220px] grid grid-cols-2 gap-x-16 gap-y-6">
         {Object.entries(sources).map(([key, source], index) => (
           <Reveal key={key} delay={0.05 + index * 0.04} rise={12}>
             <li>
               <p className="type-label text-star">{source.cite}</p>
               <p className="type-caption text-star-muted">{source.title}</p>
-              {source.url ? <p className="type-fine text-orbit-bright">{source.url}</p> : null}
+              {source.url ? <p className="type-fine break-all text-orbit-bright">{source.url}</p> : null}
             </li>
           </Reveal>
         ))}

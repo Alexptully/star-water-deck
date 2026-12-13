@@ -12,7 +12,7 @@ const BOX = 300;
 const UNIT = 50; // one glint unit in pixels at scale 1 (the path has a radius of 1 inside a 6 unit box)
 
 /** The four-point star from the logo, with a soft gold halo and a white-hot core. */
-export function GlintMark({ halo = true, id }: { halo?: boolean; id: string }) {
+export function GlintMark({ halo = true, id, tint }: { halo?: boolean; id: string; tint?: string }) {
   return (
     <svg viewBox="-3 -3 6 6" width={BOX} height={BOX} aria-hidden className="overflow-visible">
       <defs>
@@ -24,9 +24,9 @@ export function GlintMark({ halo = true, id }: { halo?: boolean; id: string }) {
         </radialGradient>
       </defs>
       {halo ? <circle r={3} fill={`url(#${id}-halo)`} /> : null}
-      <path d={GLINT_PATH} fill="var(--color-gold)" />
-      <path d={GLINT_PATH} transform="scale(0.55)" fill="var(--color-gold-hot)" />
-      <circle r={0.16} fill="white" />
+      <path d={GLINT_PATH} fill={tint ?? "var(--color-gold)"} />
+      {tint ? null : <path d={GLINT_PATH} transform="scale(0.55)" fill="var(--color-gold-hot)" />}
+      {tint ? null : <circle r={0.16} fill="white" />}
     </svg>
   );
 }
@@ -39,11 +39,12 @@ function target(spot: GlintSpot | null, turn: number, last: GlintSpot) {
 
 const CENTER: GlintSpot = { x: 960, y: 540, size: 0 };
 
-/** Softer and softer springs: the copies lag behind the star and read as a comet tail while it travels. */
+/** Softer and softer springs: the copies lag behind the star and read as the film's aqua-to-pink comet tail. */
 const TRAIL = [
-  { stiffness: 95, damping: 19, opacity: 0.26 },
-  { stiffness: 62, damping: 17, opacity: 0.16 },
-  { stiffness: 40, damping: 15, opacity: 0.09 },
+  { stiffness: 105, damping: 19, opacity: 0.55, tint: "var(--color-aqua)" },
+  { stiffness: 74, damping: 18, opacity: 0.4, tint: "var(--color-orbit-bright)" },
+  { stiffness: 50, damping: 16, opacity: 0.28, tint: "var(--color-pink)" },
+  { stiffness: 34, damping: 15, opacity: 0.16, tint: "var(--color-pink)" },
 ];
 
 /**
@@ -70,7 +71,7 @@ export function Glint({ spot, turn, rest = CENTER }: { spot: GlintSpot | null; t
           animate={{ ...goal, opacity: goal.opacity * ghost.opacity }}
           transition={{ type: "spring", stiffness: ghost.stiffness, damping: ghost.damping }}
         >
-          <GlintMark id={`glint-trail-${index}`} halo={false} />
+          <GlintMark id={`glint-trail-${index}`} halo={false} tint={ghost.tint} />
         </motion.div>
       ))}
       <motion.div className="absolute top-0 left-0" initial={false} animate={goal} transition={glintSpring}>

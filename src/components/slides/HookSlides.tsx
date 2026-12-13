@@ -110,7 +110,7 @@ export function BurstSlide() {
           />
         ))}
       </svg>
-      <BottomHeadline text={burst.headline} highlight={["dies,"]} delay={0.4} />
+      <BottomHeadline text={burst.headline} highlight={["dies,"]} accent="pink" delay={0.4} />
     </>
   );
 }
@@ -175,7 +175,7 @@ export function OxygenSlide() {
         <Atom x={h[0].x} y={h[0].y} r={hRadius} fill="var(--color-sky)" letter={oxygen.atoms.hydrogen} textFill="var(--color-ink)" delay={0.35} from={{ x: 560, y: h[0].y + 120 }} />
         <Atom x={h[1].x} y={h[1].y} r={hRadius} fill="var(--color-sky)" letter={oxygen.atoms.hydrogen} textFill="var(--color-ink)" delay={0.42} from={{ x: 1880, y: h[1].y + 120 }} />
       </svg>
-      <BottomHeadline text={oxygen.headline} highlight={["star"]} />
+      <BottomHeadline text={oxygen.headline} highlight={["star"]} accent="aqua" />
     </>
   );
 }
