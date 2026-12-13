@@ -30,34 +30,34 @@
   --color-lemon: #fae59e;
   --color-cut: #e0453a;
 
-  /* Paper and ink for printed things: labels, posters, sidewalk concrete. */
+  /* Paper and ink for printed things: labels and posters. */
   --color-paper: #fbf8f1;
   --color-paper-shade: #e9e3d6;
   --color-ink: #15161c;
   --color-ink-muted: #5e606c;
-  --color-concrete: #d8d2c6;
-  --color-grime: #34312c;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-league), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 
   --text-fine: 18px;
   --text-fine--line-height: 1.35;
-  --text-caption: 24px;
-  --text-caption--line-height: 1.35;
-  --text-label: 28px;
+  --text-caption: 23px;
+  --text-caption--line-height: 1.38;
+  --text-label: 26px;
   --text-label--line-height: 1.25;
-  --text-body: 32px;
+  --text-body: 30px;
   --text-body--line-height: 1.4;
-  --text-lead: 46px;
-  --text-lead--line-height: 1.2;
-  --text-title: 96px;
-  --text-title--line-height: 1;
-  --text-display: 176px;
-  --text-display--line-height: 0.92;
-  --text-hero: 300px;
+  --text-lead: 40px;
+  --text-lead--line-height: 1.25;
+  --text-heading: 64px;
+  --text-heading--line-height: 1;
+  --text-title: 116px;
+  --text-title--line-height: 0.95;
+  --text-display: 210px;
+  --text-display--line-height: 0.9;
+  --text-hero: 360px;
   --text-hero--line-height: 0.85;
-  --text-mega: 460px;
+  --text-mega: 560px;
   --text-mega--line-height: 0.8;
 
   --spacing-stage-x: 120px;
@@ -103,53 +103,50 @@
   font-family: var(--font-display);
   font-size: var(--text-mega);
   line-height: var(--text-mega--line-height);
-  font-weight: 760;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
-  font-variation-settings:
-    "opsz" 96,
-    "wdth" 78;
+  font-variation-settings: "wdth" 100;
 }
 
 @utility type-hero {
   font-family: var(--font-display);
   font-size: var(--text-hero);
   line-height: var(--text-hero--line-height);
-  font-weight: 740;
-  font-variation-settings:
-    "opsz" 96,
-    "wdth" 82;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
 }
 
 @utility type-display {
   font-family: var(--font-display);
   font-size: var(--text-display);
   line-height: var(--text-display--line-height);
-  font-weight: 680;
-  font-variation-settings:
-    "opsz" 96,
-    "wdth" 86;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
   text-wrap: balance;
+}
+
+@utility type-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
 }
 
 @utility type-title {
   font-family: var(--font-display);
   font-size: var(--text-title);
   line-height: var(--text-title--line-height);
-  font-weight: 620;
-  font-variation-settings:
-    "opsz" 80,
-    "wdth" 90;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
   text-wrap: balance;
 }
 
 @utility type-lead {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: var(--text-lead);
   line-height: var(--text-lead--line-height);
   font-weight: 500;
-  font-variation-settings:
-    "opsz" 40,
-    "wdth" 96;
   text-wrap: pretty;
 }
 
@@ -158,9 +155,6 @@
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
   font-weight: 400;
-  font-variation-settings:
-    "opsz" 24,
-    "wdth" 100;
   text-wrap: pretty;
 }
 
@@ -168,30 +162,21 @@
   font-family: var(--font-sans);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
-  font-weight: 600;
-  font-variation-settings:
-    "opsz" 24,
-    "wdth" 96;
+  font-weight: 700;
 }
 
 @utility type-caption {
   font-family: var(--font-sans);
   font-size: var(--text-caption);
   line-height: var(--text-caption--line-height);
-  font-weight: 450;
-  font-variation-settings:
-    "opsz" 18,
-    "wdth" 100;
+  font-weight: 400;
 }
 
 @utility type-fine {
   font-family: var(--font-sans);
   font-size: var(--text-fine);
   line-height: var(--text-fine--line-height);
-  font-weight: 420;
-  font-variation-settings:
-    "opsz" 14,
-    "wdth" 100;
+  font-weight: 400;
 }
 
 @utility figures-tabular {

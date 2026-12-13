@@ -2,7 +2,6 @@ import { logoPointOnStage } from "@/components/brand/Logo";
 import { mapToStage } from "@/components/brand/LaMap";
 import { LENS_BOX } from "@/components/brand/LensDiagram";
 import { PANEL } from "@/components/brand/LabelArt";
-import { SIDEWALK } from "@/components/brand/Sidewalk";
 import {
   AppendixSlide,
   BottleBuildSlide,
@@ -16,8 +15,6 @@ import {
 import {
   LaunchSlide,
   PrintSlide,
-  SIDEWALK_BOX,
-  SidewalkSlide,
   SocialSlide,
   TIMELINE,
   WALK_MAP,
@@ -64,11 +61,6 @@ const labelCenter = (() => {
 
 const voteWinner = { x: VOTE_ROW.left + VOTE_ROW.width / 2, y: Math.round(VOTE_ROW.top + (VOTE_ROW.width * PANEL.height) / PANEL.width / 2) };
 
-const sidewalkTip = (() => {
-  const scale = SIDEWALK_BOX.width / SIDEWALK.width;
-  return { x: Math.round(SIDEWALK_BOX.left + SIDEWALK.star.x * scale), y: Math.round(SIDEWALK_BOX.top + 60 + 65 * scale) };
-})();
-
 const oxygenEdge = { x: Math.round(molecule.o.x + molecule.oRadius * 0.72), y: Math.round(molecule.o.y - molecule.oRadius * 0.72) };
 
 /* ---------------------------------------------------------------- The opening: 11.5 seconds */
@@ -104,15 +96,14 @@ const pitch: SlideDefinition[] = [
   { id: "name", name: "Star Water", section: "Title treatment", part: "pitch", beats: copy.name.beats, notes: copy.name.notes, glint: [logoTip(NAME_LOGO, 40)], sky: 0.7, Content: NameSlide },
   { id: "glow", name: "The bottle glows", section: "Label", part: "pitch", beats: copy.glow.beats, notes: copy.glow.notes, sourcesByStep: [["teamPrototype"]], glint: [at(bottleLensOnStage(GLOW_BOTTLE), 50)], sky: 0.5, Content: GlowSlide },
   { id: "lens", name: "How it glows", section: "Label", part: "pitch", beats: copy.lens.beats, sourcesByStep: [["teamPrototype"]], glint: [{ x: LENS_DIAGRAM.left + LENS_BOX.focus.x + 15, y: LENS_DIAGRAM.top + LENS_BOX.focus.y, size: 34 }], sky: 0.4, Content: LensSlide },
-  { id: "labels", name: "Neighborhood labels", section: "Label", part: "pitch", beats: copy.labels.beats, glint: [at(labelCenter, 30)], sky: 0.4, Content: LabelsSlide },
-  { id: "vote", name: "The label vote", section: "Label", part: "pitch", beats: copy.vote.beats, glint: [at(voteWinner, 46)], sky: 0.4, Content: VoteSlide },
   { id: "jobs", name: "Second-chance jobs", part: "pitch", beats: copy.jobs.beats, notes: copy.jobs.notes, printSteps: [1], glint: [{ x: 1680, y: 300, size: 40 }], sky: 0.45, Content: JobsSlide },
   { id: "marisol", name: "Persona: Marisol", section: "Personas", part: "pitch", beats: copy.marisol.beats, glint: [at(personaHeart("long"), 42)], sky: 0.55, Content: MarisolSlide },
   { id: "claire", name: "Persona: Claire", section: "Personas", part: "pitch", beats: copy.claire.beats, glint: [at(personaHeart("bob"), 42)], sky: 0.55, Content: ClaireSlide },
-  { id: "print", name: "Print ad", section: "Print ad", part: "pitch", beats: copy.printAd.beats, glint: [{ x: 550, y: 607, size: 34 }], sky: 0.4, Content: PrintSlide },
+  { id: "print", name: "Print ad", section: "Print ad", part: "pitch", beats: copy.printAd.beats, glint: [{ x: 550, y: 586, size: 34 }], sky: 0.4, Content: PrintSlide },
   { id: "social", name: "Social media ad", section: "Social media ad", part: "pitch", beats: copy.social.beats, glint: [{ x: 400, y: 640, size: 30 }], sky: 0.4, Content: SocialSlide },
-  { id: "sidewalk", name: "Sidewalk stars", section: "Guerrilla", part: "pitch", beats: copy.sidewalk.beats, notes: copy.sidewalk.notes, glint: [at(sidewalkTip, 40)], sky: 0.3, Content: SidewalkSlide },
-  { id: "walk", name: "A Walk of Fame for every neighborhood", section: "Guerrilla", part: "pitch", beats: copy.walk.beats, glint: [at(mapToStage("downtown", WALK_MAP), 34)], sky: 0.5, Content: WalkSlide },
+  { id: "labels", name: "The label contest", section: "Guerrilla", part: "pitch", beats: copy.labels.beats, notes: copy.labels.notes, glint: [at(labelCenter, 30)], sky: 0.4, Content: LabelsSlide },
+  { id: "vote", name: "The label vote", section: "Guerrilla", part: "pitch", beats: copy.vote.beats, glint: [at(voteWinner, 46)], sky: 0.4, Content: VoteSlide },
+  { id: "walk", name: "Winners become local stars", section: "Guerrilla", part: "pitch", beats: copy.walk.beats, notes: copy.walk.notes, glint: [at(mapToStage("downtown", WALK_MAP), 34)], sky: 0.5, Content: WalkSlide },
   { id: "launch", name: "Placement and launch", section: "Placement and launch", part: "pitch", beats: copy.launch.beats, sourcesByStep: [["pandoBrief", "la28Dates", "mwdPureWater"]], glint: [{ x: milestoneX(0), y: TIMELINE.y, size: 40 }], sky: 0.4, Content: LaunchSlide },
   { id: "close", name: "A second chance", part: "pitch", beats: copy.close.beats, glint: [at(bottleLensOnStage(CLOSE_BOTTLE), 52)], sky: 0.7, Content: CloseSlide },
   { id: "end", name: "Made with stardust", part: "pitch", beats: copy.end.beats, glint: [logoTip(END_LOGO, 40)], sky: 0.9, Content: EndSlide },

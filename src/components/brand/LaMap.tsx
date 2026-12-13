@@ -18,15 +18,24 @@ type LaMapProps = {
   className?: string;
 };
 
+/** Coastal names sit over the ocean, to the left of their point, so they never cross inland stars. */
+const NAMES_ON_LEFT: PlaceId[] = ["santaMonica", "venice", "sanPedro"];
+
 function Name({ id, tone }: { id: PlaceId; tone: "bright" | "dim" }) {
   const [x, y] = placePoint(id);
+  const onLeft = NAMES_ON_LEFT.includes(id);
   return (
     <text
-      x={x + 20}
+      x={onLeft ? x - 20 : x + 20}
       y={y + 8}
+      textAnchor={onLeft ? "end" : "start"}
       fontSize={22}
-      fontWeight={560}
+      fontWeight={600}
       fill={tone === "bright" ? "var(--color-star)" : "var(--color-star-faint)"}
+      stroke="var(--color-night)"
+      strokeWidth={6}
+      strokeLinejoin="round"
+      paintOrder="stroke"
       style={{ fontFamily: "var(--font-sans)" }}
     >
       {places[id].name}
