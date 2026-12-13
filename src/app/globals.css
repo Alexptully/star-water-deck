@@ -45,8 +45,8 @@
   --color-ink: #15161c;
   --color-ink-muted: #5e606c;
 
-  --font-display: var(--font-nunito), ui-rounded, ui-sans-serif, sans-serif;
-  --font-sans: var(--font-nunito), ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-overpass), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 
   --text-fine: 18px;
   --text-fine--line-height: 1.35;
@@ -114,7 +114,7 @@
   font-family: var(--font-display);
   font-size: var(--text-mega);
   line-height: var(--text-mega--line-height);
-  font-weight: 1000;
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
   text-shadow: var(--shadow-caption);
 }
@@ -123,7 +123,7 @@
   font-family: var(--font-display);
   font-size: var(--text-hero);
   line-height: var(--text-hero--line-height);
-  font-weight: 950;
+  font-weight: 900;
   text-shadow: var(--shadow-caption);
 }
 
@@ -131,7 +131,7 @@
   font-family: var(--font-display);
   font-size: var(--text-display);
   line-height: var(--text-display--line-height);
-  font-weight: 950;
+  font-weight: 900;
   text-shadow: var(--shadow-caption);
   text-wrap: balance;
 }
@@ -140,7 +140,7 @@
   font-family: var(--font-display);
   font-size: var(--text-heading);
   line-height: var(--text-heading--line-height);
-  font-weight: 950;
+  font-weight: 900;
   text-shadow: var(--shadow-caption);
 }
 
@@ -148,7 +148,7 @@
   font-family: var(--font-display);
   font-size: var(--text-title);
   line-height: var(--text-title--line-height);
-  font-weight: 950;
+  font-weight: 900;
   text-shadow: var(--shadow-caption);
   text-wrap: balance;
 }
@@ -157,7 +157,7 @@
   font-family: var(--font-sans);
   font-size: var(--text-lead);
   line-height: var(--text-lead--line-height);
-  font-weight: 700;
+  font-weight: 500;
   text-wrap: pretty;
 }
 
@@ -165,7 +165,7 @@
   font-family: var(--font-sans);
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
-  font-weight: 600;
+  font-weight: 400;
   text-wrap: pretty;
 }
 
@@ -173,21 +173,21 @@
   font-family: var(--font-sans);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
-  font-weight: 850;
+  font-weight: 700;
 }
 
 @utility type-caption {
   font-family: var(--font-sans);
   font-size: var(--text-caption);
   line-height: var(--text-caption--line-height);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 @utility type-fine {
   font-family: var(--font-sans);
   font-size: var(--text-fine);
   line-height: var(--text-fine--line-height);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 @utility figures-tabular {

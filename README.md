@@ -11,7 +11,7 @@ There are two versions of the same pitch, with the same slides, lines and timing
 | Version | Branch | Look |
 | --- | --- | --- |
 | Original | `main` | The Figma branding on a near-black stage, with condensed movie-poster type |
-| Film edition | `film-look` | The look of our star film: indigo space, violet nebulae, its two ringed planets, the palm-tree LA skyline and heavy rounded type, with the Figma logo and labels kept |
+| Film edition | `film-look` | The look of our star film: indigo space, violet nebulae, its two ringed planets and the palm-tree LA skyline, with headlines in Overpass (LA freeway-sign lettering) and the Figma logo and labels kept |
 
 One GitHub Pages site serves both. A push to either branch rebuilds both, so each link keeps working.
 

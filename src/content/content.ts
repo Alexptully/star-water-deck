@@ -372,7 +372,7 @@ export const brand = {
     { token: "--color-pink", name: "Film pink" },
     { token: "--color-aqua", name: "Film aqua" },
   ],
-  typeface: "Set in Nunito, the open font closest to the heavy, soft lettering in our star film, from black headlines to semibold text",
+  typeface: "Set in Overpass, an open take on Highway Gothic, the lettering on LA's freeway signs, and Atkinson Hyperlegible Next, drawn for low-vision readers by the Braille Institute in Los Angeles",
   rejectedLabel: "Names we tried first",
   rejected: ["Dino", "Palms Water", "H2 Whoa", "Wishwater", "Lumi", "Second Water", "Gleam", "Glimmer", "Reverie"],
   why: "Star ties the pieces together: LA as the city of stars, stars that die and come back, and people who are ready to shine.",
