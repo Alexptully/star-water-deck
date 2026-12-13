@@ -78,7 +78,7 @@ const opening = hasAsset(config.hookVideo) ? [videoSlide] : hookSlides;
 
 const pitch: SlideDefinition[] = [
   { id: "year", name: "2032", part: "pitch", beats: copy.year.beats, sourcesByStep: [["mwdPureWater", "pandoBrief"]], glint: [{ x: 1090, y: 300, size: 44 }], sky: 0.35, Content: YearSlide },
-  { id: "nickname", name: "Toilet to tap", part: "pitch", beats: copy.nickname.beats, sourcesByStep: [["pandoBrief"]], glint: [null], sky: 0.25, Content: NicknameSlide },
+  { id: "nickname", name: "Sewer water", part: "pitch", beats: copy.nickname.beats, notes: copy.nickname.notes, sourcesByStep: [["pandoBrief"]], glint: [null], sky: 0.25, Content: NicknameSlide },
   { id: "trust", name: "Where trust is lowest", part: "pitch", beats: copy.trust.beats, sourcesByStep: [["pandoBrief"]], glint: [null], sky: 0.25, Content: TrustSlide },
   { id: "reframe", name: "Reborn, not recycled", part: "pitch", beats: copy.reframe.beats, glint: [{ x: 1010, y: 560, size: 56 }], sky: 0.6, Content: ReframeSlide },
   { id: "name", name: "Star Water", section: "Title treatment", part: "pitch", beats: copy.name.beats, notes: copy.name.notes, glint: [logoTip(NAME_LOGO, 40)], sky: 0.7, Content: NameSlide },

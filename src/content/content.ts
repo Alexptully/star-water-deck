@@ -57,9 +57,10 @@ export const year = {
 };
 
 export const nickname = {
-  phrase: "Toilet to tap",
-  caption: "The nickname most people hear first",
-  beats: [{ say: "People hear “toilet to tap” and stop listening,", ms: 2400 }],
+  phrase: "Sewer water",
+  caption: "What most people picture first",
+  beats: [{ say: "People hear “sewer water” and stop listening,", ms: 2300 }],
+  notes: ["The brief calls this the \"toilet to tap\" barrier: people picture sewage before they hear anything about purification."],
 };
 
 export const trust = {
