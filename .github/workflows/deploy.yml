@@ -1,10 +1,7 @@
-name: Deploy both decks to GitHub Pages
+name: Deploy the deck to GitHub Pages
 
-# GitHub Pages serves one site per repository, so every deploy builds both versions of the deck:
-#   main       -> https://<owner>.github.io/<repo>/      (the original deck)
-#   film-look  -> https://<owner>.github.io/<repo>/v2/   (the film edition)
-# Only main may deploy to Pages (the github-pages environment rule), so this runs on a push to main.
-# After pushing film-look, run it by hand on main (Actions > Run workflow) to update /v2/.
+# A push to main rebuilds the site at https://<owner>.github.io/<repo>/.
+# The old /v2/ address (the film edition's preview) redirects there.
 
 on:
   push:
@@ -20,47 +17,24 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
-env:
-  BASE: /${{ github.event.repository.name }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
-          path: original
-      - uses: actions/checkout@v4
-        with:
-          ref: film-look
-          path: film
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            original/package-lock.json
-            film/package-lock.json
-      # A failing check stops the deploy, so both live sites keep their last good version.
-      - name: Build the original deck
-        working-directory: original
-        run: npm ci && npm run check && npm run build
+      - run: npm ci
+      # A failing check stops the deploy, so the live site keeps the last good version.
+      - run: npm run check
+      - run: npm run build
         env:
-          PAGES_BASE_PATH: ${{ env.BASE }}
-      - name: Build the film edition
-        working-directory: film
-        run: npm ci && npm run check && npm run build
-        env:
-          PAGES_BASE_PATH: ${{ env.BASE }}/v2
-      - name: Put the film edition under /v2
-        run: |
-          mkdir site
-          cp -r original/out/. site/
-          cp -r film/out site/v2
+          PAGES_BASE_PATH: /${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: out
 
   deploy:
     needs: build
