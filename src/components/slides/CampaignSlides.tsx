@@ -4,12 +4,11 @@ import { BookmarkSimple, ChatCircle, Heart, MusicNotes, ShareFat } from "@phosph
 import { Bottle } from "@/components/brand/Bottle";
 import { Constellation } from "@/components/brand/Constellation";
 import { LabelArt } from "@/components/brand/LabelArt";
-import { LaMap } from "@/components/brand/LaMap";
 import { Phone } from "@/components/brand/Phone";
 import { Poster } from "@/components/brand/Poster";
 import { Pop, Reveal, Words } from "@/components/deck/primitives";
 import { config, hasAsset } from "@/content/config";
-import { launch, placementLabels, printAd, social, walk } from "@/content/content";
+import { launch, placementLabels, printAd, social } from "@/content/content";
 import { asset } from "@/lib/asset";
 import { sparklePath } from "@/lib/shapes";
 import { KeyValues, TopHeadline } from "./parts";
@@ -19,7 +18,6 @@ export const PHONES = [
   { left: 190, top: 110, rotate: -4 },
   { left: 650, top: 150, rotate: 4 },
 ];
-export const WALK_MAP = { left: 840, top: 60, width: 1000 };
 export const TIMELINE = { left: 220, right: 1500, y: 560 };
 
 function CampaignHeading({ heading, where, when, left }: { heading: string; where: string; when: string; left: number }) {
@@ -108,19 +106,6 @@ export function SocialSlide() {
         </Reveal>
       ))}
       <CampaignHeading heading={social.heading} where={social.where} when={social.when} left={1180} />
-    </>
-  );
-}
-
-export function WalkSlide() {
-  return (
-    <>
-      <div className="absolute top-0 bottom-0 left-stage-x flex max-w-[680px] items-center">
-        <Words text={walk.headline} highlight={["local", "star"]} className="type-title text-star" delay={0.1} />
-      </div>
-      <div className="absolute" style={{ left: WALK_MAP.left, top: WALK_MAP.top, width: WALK_MAP.width }}>
-        <LaMap stars={walk.stars} labeled={walk.labeled} delay={0} stagger={0.04} className="w-full" />
-      </div>
     </>
   );
 }

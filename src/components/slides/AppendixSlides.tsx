@@ -3,11 +3,12 @@
 import { Bottle } from "@/components/brand/Bottle";
 import { Constellation } from "@/components/brand/Constellation";
 import { LabelArt } from "@/components/brand/LabelArt";
+import { LaMap } from "@/components/brand/LaMap";
 import { Logo } from "@/components/brand/Logo";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { Reveal } from "@/components/deck/primitives";
 import { config, hasAsset } from "@/content/config";
-import { appendix, bottleBuild, brand, claire, labelPanels, marisol, mediaPlan, personaDetail, sourcesSlide, teamSlide, type Persona } from "@/content/content";
+import { appendix, bottleBuild, brand, claire, contestDetail, labelPanels, marisol, mediaPlan, personaDetail, sourcesSlide, teamSlide, type Persona } from "@/content/content";
 import { sources } from "@/content/sources";
 import { asset } from "@/lib/asset";
 import { places } from "@/lib/la";
@@ -94,6 +95,20 @@ export function MediaPlanSlide() {
           </tbody>
         </table>
       </Reveal>
+    </>
+  );
+}
+
+export function ContestDetailSlide() {
+  return (
+    <>
+      <TopHeadline text={contestDetail.heading} />
+      <div className="absolute top-[250px] left-stage-x max-w-[820px]">
+        <KeyValues rows={contestDetail.steps} delay={0.15} tone="compact" />
+      </div>
+      <div className="absolute top-[150px] left-[1000px] w-[840px]">
+        <LaMap stars={contestDetail.stars} labeled={contestDetail.labeled} delay={0} stagger={0.03} className="w-full" />
+      </div>
     </>
   );
 }
