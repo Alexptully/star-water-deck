@@ -6,12 +6,15 @@ import { LabelArt } from "@/components/brand/LabelArt";
 import { LaMap } from "@/components/brand/LaMap";
 import { Logo } from "@/components/brand/Logo";
 import { Wordmark } from "@/components/brand/Wordmark";
+import type { CSSProperties } from "react";
+import { GlintMark } from "@/components/deck/Glint";
 import { Reveal } from "@/components/deck/primitives";
 import { config, hasAsset } from "@/content/config";
 import { appendix, bottleBuild, brand, claire, contestDetail, labelPanels, marisol, mediaPlan, personaDetail, sourcesSlide, teamSlide, type Persona } from "@/content/content";
 import { sources } from "@/content/sources";
 import { asset } from "@/lib/asset";
 import { places } from "@/lib/la";
+import { GLINT_PATH } from "@/lib/shapes";
 import { Card, KeyValues, TopHeadline } from "./parts";
 
 export function AppendixSlide() {
@@ -197,19 +200,73 @@ export function BrandSlide() {
   );
 }
 
+type Teammate = (typeof config.team)[number];
+
+/** The team slide's star column: each mark is MARK pixels square, and the little stars ride a flat RING over it. */
+const MARK = 120;
+const RING = { centerY: 40, radiusX: 58, radiusY: 15, star: 22 };
+const RING_PATH = `M${MARK / 2 - RING.radiusX},${RING.centerY} a${RING.radiusX},${RING.radiusY} 0 1,0 ${RING.radiusX * 2},0 a${RING.radiusX},${RING.radiusY} 0 1,0 -${RING.radiusX * 2},0`;
+const RING_TINTS = ["var(--color-gold)", "var(--color-aqua)", "var(--color-pink)"];
+
+/** How each kind of star is drawn with the deck's glint: lit with a halo, lit without one, or faded. */
+const STAR_LOOK = {
+  shining: { halo: true, tint: undefined, opacity: 1 },
+  dazed: { halo: false, tint: undefined, opacity: 0.9 },
+  dim: { halo: false, tint: "var(--color-star-faint)", opacity: 0.5 },
+} as const;
+
+/** The cartoon "seeing stars" ring: small glints spaced evenly on a flat ring over the teammate's star. */
+function SeeingStars({ count }: { count: number }) {
+  if (count === 0) return null;
+  const stars = Array.from({ length: count }, (_, index) => (
+    <svg
+      key={index}
+      viewBox="-1 -1 2 2"
+      width={RING.star}
+      height={RING.star}
+      aria-hidden
+      className="orbit-dizzy absolute top-0 left-0"
+      style={{ offsetPath: `path("${RING_PATH}")`, "--orbit-start": `${(index / count) * 100}%` } as CSSProperties}
+    >
+      <path d={GLINT_PATH} fill={RING_TINTS[index % RING_TINTS.length]} />
+    </svg>
+  ));
+  return (
+    <>
+      <svg viewBox={`0 0 ${MARK} ${MARK}`} width={MARK} height={MARK} aria-hidden className="absolute inset-0">
+        <ellipse cx={MARK / 2} cy={RING.centerY} rx={RING.radiusX} ry={RING.radiusY} fill="none" stroke="var(--color-star-faint)" strokeOpacity={0.35} strokeWidth={2} />
+      </svg>
+      {stars}
+    </>
+  );
+}
+
+function TeammateStar({ teammate }: { teammate: Teammate }) {
+  const look = STAR_LOOK[teammate.star];
+  return (
+    <div className="relative shrink-0" style={{ width: MARK, height: MARK }}>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.5]" style={{ opacity: look.opacity }}>
+        <GlintMark id={`teammate-${teammate.name}`} halo={look.halo} tint={look.tint} />
+      </div>
+      <SeeingStars count={teammate.seeingStars} />
+    </div>
+  );
+}
+
 export function TeamSlide() {
   return (
     <>
       <TopHeadline text={teamSlide.heading} />
-      <div className="absolute top-[280px] left-stage-x space-y-8">
-        {config.team.map((member, index) => (
-          <Reveal key={member.name} delay={0.1 + index * 0.06} rise={16} className="flex gap-12">
-            <p className="type-lead w-[320px] text-gold">{member.name}</p>
-            <p className="type-lead text-star">{member.made}</p>
+      <div className="absolute top-[250px] left-stage-x space-y-4">
+        {config.team.map((teammate, index) => (
+          <Reveal key={teammate.name} delay={0.1 + index * 0.08} rise={16} className="flex items-center gap-10">
+            <TeammateStar teammate={teammate} />
+            <p className="type-lead w-[220px] shrink-0 text-star">{teammate.name}</p>
+            <p className="type-lead max-w-[1240px] text-star-muted">{teammate.status}</p>
           </Reveal>
         ))}
       </div>
-      <Reveal delay={0.5} className="absolute bottom-[110px] left-stage-x">
+      <Reveal delay={0.5} className="absolute bottom-[90px] left-stage-x">
         <p className="type-caption text-star-faint">{`${config.teamName}. ${config.event}, ${config.pitchDate}.`}</p>
       </Reveal>
     </>

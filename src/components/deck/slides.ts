@@ -106,7 +106,7 @@ const appendixSlides: SlideDefinition[] = [
   { id: "bottle-build", name: "How the bottle works", section: "Label", part: "appendix", beats: copy.bottleBuild.beats, sourcesByStep: [["teamPrototype"]], glint: [null], sky: 0.2, Content: BottleBuildSlide },
   { id: "label-panels", name: "Label panels", section: "Label", part: "appendix", beats: copy.labelPanels.beats, sourcesByStep: [["teamPrototype"]], glint: [null], sky: 0.2, Content: LabelPanelsSlide },
   { id: "brand", name: "The mark", section: "Title treatment", part: "appendix", beats: copy.brand.beats, notes: [copy.brand.typeface], glint: [null], sky: 0.2, Content: BrandSlide },
-  { id: "team", name: "Team", part: "appendix", beats: copy.teamSlide.beats, glint: [null], sky: 0.3, Content: TeamSlide },
+  { id: "team", name: "How is everyone", part: "appendix", beats: copy.teamSlide.beats, glint: [null], sky: 0.3, Content: TeamSlide },
   { id: "sources", name: "Sources", part: "appendix", beats: copy.sourcesSlide.beats, glint: [null], sky: 0.2, Content: SourcesSlide },
 ];
 

@@ -58,7 +58,7 @@ Every number on a slide is listed here and in `src/content/sources.ts`.
 
 - `hookVideo`: the 11.5 second star life-cycle film (music only, with its own captions), now in `public/team/star-lifecycle.mp4`. Set it to an empty string to use the drawn opening, which runs the same 11.5 seconds.
 - `art.printAd`, `art.socialAds`, `art.labelFront`, `art.bottlePhoto`: the team's finished pieces (Sophie and Riya: label and print ad; Jake and Matt: social ads; Alex: the prototype photo). Each one replaces the drawn mockup on its slide.
-- `team`, `teamName`: names and who made what.
+- `team`, `teamName`: names and how everyone is doing (the appendix team slide).
 
 ## Team
 
