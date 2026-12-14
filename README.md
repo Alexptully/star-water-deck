@@ -52,7 +52,7 @@ Press **S** for the script editor: every spoken line grouped by who says it, wit
 - **Revert to previous save** steps back one save. **Reset to original** goes back to the script in the code (and can itself be reverted).
 - Saved edits stay in the browser you made them in. To make them the deck's script for everyone, click **Copy script** and send the text to whoever updates `src/content/content.ts`.
 
-After the last pitch slide comes the appendix (personas, media plan, the bottle, label panels, the mark, team, sources). Auto-present never runs into it; it is there for questions.
+After the last pitch slide comes the appendix (personas, media plan, the two social ads in full, the bottle, label panels, the mark, team, sources). Auto-present never runs into it; it is there for questions.
 
 ## Changing things
 
@@ -99,8 +99,10 @@ To change one, put a new photo in `public/team/`, set its path in `art.personaPh
 
 The two phones on the social slide show our finished ads:
 
-- `social-ad-film.mp4`: our bottle film, made in Blender from the same bottle model. The deck copy is 720 by 1280 with no sound. The whole 15 second film plays on a loop for as long as the slide is up, opening on the glowing star (`startAt` in `config.ts`), so auto-present shows its first second and a half. `social-ad-film-poster.jpg` is the frame the print version shows.
+- `social-ad-film.mp4`: our bottle film, made in Blender from the same bottle model. The deck copy is 720 by 1280. On the social slide the whole 15 second film plays on a loop without sound for as long as the slide is up, opening on the glowing star (`startAt` in `config.ts`), so auto-present shows its first second and a half. `social-ad-film-poster.jpg` is the frame the print version shows.
 - `social-ad-breaking.jpg`: the tabloid feed post. "The Leak" is an outlet name we made up.
+
+The appendix shows each ad whole on its own slide (The TikTok ad, The Instagram ad). There the film plays once from the top with its sound, then keeps looping without it; click the film to play it again with sound.
 
 Credits and open questions for the tabloid post:
 
