@@ -53,22 +53,32 @@ export const year = {
   year: 2032,
   countFrom: 2026,
   caption: "Southern California starts drinking purified wastewater",
-  beats: [{ say: "By 2032, Southern California will drink purified wastewater,", ms: 2900 }],
+  beats: [{ say: "By 2032, Southern California will drink purified wastewater,", ms: 2800 }],
 };
 
 export const nickname = {
   phrase: "Sewer water",
   caption: "What most people picture first",
-  beats: [{ say: "but people hear “sewer water” and tune out,", ms: 2400 }],
+  beats: [{ say: "but people hear “sewer water” and tune out,", ms: 2200 }],
   notes: ["The brief calls this the \"toilet to tap\" barrier: people picture sewage before they hear anything about purification."],
 };
 
+/** How the people Pure Water will serve drink water at home today (mwdSurvey2024). */
 export const trust = {
-  headline: "Trust is lowest where agencies failed people before",
-  /** Neighborhoods drawn dim on the map. Illustrative only; the brief names no specific places. */
-  dimmed: ["boyleHeights", "eastLA", "huntingtonPark", "watts", "compton", "pacoima"] as PlaceId[],
-  labeled: ["boyleHeights", "watts", "pacoima"] as PlaceId[],
-  beats: [{ say: "especially where agencies have let them down.", ms: 2100 }],
+  share: 13,
+  caption: "of the people Pure Water will serve drink straight from the tap",
+  /** Each share is rounded in the survey, so they add to 102; the bar draws them in proportion. */
+  habits: [
+    { label: "straight from the tap", share: 13, ours: true },
+    { label: "filtered at home", share: 48 },
+    { label: "bottled", share: 36 },
+    { label: "other", share: 5 },
+  ],
+  beats: [{ say: "and only 13 percent here drink straight from the tap.", ms: 2700 }],
+  notes: [
+    "From Metropolitan Water District's own survey of 1,010 LA County residents that Pure Water will serve (May 2024): 48% filter their tap water at home, 36% mostly drink bottled water and only 13% drink it straight from the tap.",
+    "The same research names the yuck factor and doubts that the water will be tested correctly as the biggest obstacles. The reborn story answers the first, and the bottling jobs and label contest build the second.",
+  ],
 };
 
 /* ---------------------------------------------------------------- The reframe and the name */
@@ -76,13 +86,13 @@ export const trust = {
 export const reframe = {
   oldWord: "Recycled",
   newWord: "Reborn",
-  beats: [{ say: "So, like the stars in the film, it's reborn,", ms: 2700 }],
+  beats: [{ say: "So, like the stars in the film, it's reborn,", ms: 2500 }],
 };
 
 export const name = {
   wordmark: "Star",
   wordmarkSmall: "water",
-  beats: [{ say: "and we named it Star Water.", ms: 1800 }],
+  beats: [{ say: "and we named it Star Water.", ms: 1600 }],
   notes: [
     "The mark is the team's SW monogram from Figma: the W points like a star, the S orbits it, and a four-point star rises behind both.",
     "“Water” stays tiny, the way Liquid Death sets “mountain water” under its name.",
@@ -92,10 +102,11 @@ export const name = {
 /* ---------------------------------------------------------------- The product */
 
 export const glow = {
-  headline: "The bottle glows",
-  beats: [{ say: "The bottle glows", ms: 1300 }],
+  headline: "Hold it up and it shines like a star",
+  beats: [{ say: "Hold it up and it shines", ms: 1800 }],
   notes: [
-    "Hold up the real bottle now, lit from behind with a phone flashlight or the LED in its base.",
+    "The bottle glows when light hits it. The water-filled dome in the shell works as a lens: it gathers the light and focuses it into the star on the label, so the star lights up. A window, a phone flashlight or a stage light all work, and the LED in its base does the same job on stage.",
+    "Hold up the real bottle now, toward the brightest light in the room.",
     "The drawing is the prototype: a 64 mm round PETG shell, crystal facets above and below the label band, and the raised eight-point north star in the label's window.",
   ],
 };
@@ -260,7 +271,7 @@ export const launch = {
 
 export const close = {
   line: "A second chance at water, and at life",
-  beats: [{ say: "so by 2032, purified water feels like a second chance.", ms: 3300 }],
+  beats: [{ say: "so by 2032, purified water feels like a second chance.", ms: 3000 }],
 };
 
 export const end = {

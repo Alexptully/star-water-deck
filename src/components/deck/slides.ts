@@ -78,10 +78,10 @@ const opening = hasAsset(config.hookVideo) ? [videoSlide] : hookSlides;
 const pitch: SlideDefinition[] = [
   { id: "year", name: "2032", part: "pitch", beats: copy.year.beats, sourcesByStep: [["mwdPureWater", "pandoBrief"]], glint: [{ x: 1090, y: 300, size: 44 }], sky: 0.35, Content: YearSlide },
   { id: "nickname", name: "Sewer water", part: "pitch", beats: copy.nickname.beats, notes: copy.nickname.notes, sourcesByStep: [["pandoBrief"]], glint: [null], sky: 0.25, Content: NicknameSlide },
-  { id: "trust", name: "Where trust is lowest", part: "pitch", beats: copy.trust.beats, sourcesByStep: [["pandoBrief"]], glint: [null], sky: 0.25, Content: TrustSlide },
+  { id: "trust", name: "Few drink from the tap", part: "pitch", beats: copy.trust.beats, notes: copy.trust.notes, sourcesByStep: [["mwdSurvey2024"]], glint: [null], sky: 0.25, Content: TrustSlide },
   { id: "reframe", name: "Reborn, not recycled", part: "pitch", beats: copy.reframe.beats, glint: [{ x: 1010, y: 560, size: 56 }], sky: 0.6, Content: ReframeSlide },
   { id: "name", name: "Star Water", section: "Title treatment", part: "pitch", beats: copy.name.beats, notes: copy.name.notes, glint: [logoTip(NAME_LOGO, 40)], sky: 0.7, Content: NameSlide },
-  { id: "glow", name: "The bottle glows", section: "Label", part: "pitch", beats: copy.glow.beats, notes: copy.glow.notes, sourcesByStep: [["teamPrototype"]], glint: [at(bottleLensOnStage(GLOW_BOTTLE), 50)], sky: 0.5, Content: GlowSlide },
+  { id: "glow", name: "It shines like a star", section: "Label", part: "pitch", beats: copy.glow.beats, notes: copy.glow.notes, sourcesByStep: [["teamPrototype"]], glint: [at(bottleLensOnStage(GLOW_BOTTLE), 50)], sky: 0.5, Content: GlowSlide },
   { id: "lens", name: "How it glows", section: "Label", part: "pitch", beats: copy.lens.beats, sourcesByStep: [["teamPrototype"]], glint: [{ x: LENS_DIAGRAM.left + LENS_BOX.focus.x + 15, y: LENS_DIAGRAM.top + LENS_BOX.focus.y, size: 34 }], sky: 0.4, Content: LensSlide },
   { id: "jobs", name: "Second-chance jobs", part: "pitch", beats: copy.jobs.beats, notes: copy.jobs.notes, printSteps: [1], glint: [{ x: 1680, y: 300, size: 40 }, at(JOBS_STARS[3], 44)], sky: 0.45, Content: JobsSlide },
   { id: "marisol", name: "Persona: Marisol", section: "Personas", part: "pitch", beats: copy.marisol.beats, glint: [at(personaHeart("long"), 42)], sky: 0.55, Content: MarisolSlide },
@@ -119,7 +119,7 @@ const appendixSlides: SlideDefinition[] = [
 const scenery: Record<string, Pick<SlideDefinition, "planets" | "skyline">> = {
   year: { planets: { violet: { x: 1580, y: 640, size: 78 } } },
   nickname: { planets: { violet: { x: 1640, y: 760, size: 62 }, rose: { x: 380, y: 760, size: 92 } } },
-  trust: { planets: { rose: { x: 330, y: 930, size: 52 } } },
+  trust: { planets: { rose: { x: 1560, y: 290, size: 72 } } },
   reframe: { planets: { rose: { x: 1380, y: 300, size: 98 }, violet: { x: 1660, y: 820, size: 54 } } },
   name: { planets: { rose: { x: 1660, y: 860, size: 64 } } },
   glow: { planets: { violet: { x: 420, y: 250, size: 70 } }, skyline: true },

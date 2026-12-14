@@ -34,7 +34,7 @@ export function GlowSlide() {
       <div className="absolute" style={{ left: GLOW_BOTTLE.left, top: GLOW_BOTTLE.top, height: GLOW_BOTTLE.height }}>
         <BottlePicture glowDelay={0} />
       </div>
-      <BottomHeadline text={glow.headline} highlight={["glows"]} delay={0.05} aboveSkyline />
+      <BottomHeadline text={glow.headline} highlight={["star"]} delay={0.05} aboveSkyline />
     </>
   );
 }
