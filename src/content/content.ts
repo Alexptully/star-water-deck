@@ -235,7 +235,7 @@ export const social = {
   when: "Weekly from April 2027",
   story: {
     series: "Take two",
-    caption: "Meet Dee. Bottling Star Water was her second chance.",
+    caption: "Not just recycled. Reborn.",
     handle: "starwater.la",
     sound: "Original sound: Take two",
   },
