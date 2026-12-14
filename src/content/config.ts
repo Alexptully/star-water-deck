@@ -4,6 +4,13 @@
  * Images and video: drop the file into public/team/ and put its path here, for example "/team/print-ad.png".
  * An empty string means the slide keeps the mockup that ships with the deck.
  */
+/**
+ * A finished social ad for one of the two phones. A "reel" fills the screen (a 9 by 16 video or frame);
+ * a "post" is a feed picture of any shape, shown whole under the account name. A video needs a `poster`
+ * frame for the print version, and can open at `startAt` seconds so a short slide lands on a good moment.
+ */
+export type SocialAd = { src: string; format: "reel" | "post"; poster?: string; startAt?: number };
+
 export const config = {
   /** Browser tab title and the closing slide. */
   productName: "Star Water",
@@ -44,8 +51,11 @@ export const config = {
   art: {
     /** Print ad slide: the poster as designed (portrait, about 2 by 3). */
     printAd: "",
-    /** Social slide: up to two vertical (9 by 16) ad frames or screenshots. */
-    socialAds: ["", ""] as [string, string],
+    /** Social slide: one finished ad per phone. Leave `src` empty to keep that phone's mockup. */
+    socialAds: [
+      { src: "/team/social-ad-film.mp4", format: "reel", poster: "/team/social-ad-film-poster.jpg", startAt: 1.5 },
+      { src: "/team/social-ad-breaking.jpg", format: "post" },
+    ] as [SocialAd, SocialAd],
     /** Label slide: the flat front label panel (95.8 by 77.0 mm). */
     labelFront: "",
     /** Bottle slides and appendix: a photo of the real glowing prototype, ideally lit from behind on black. */

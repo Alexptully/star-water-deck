@@ -220,7 +220,7 @@ export function SourcesSlide() {
   return (
     <>
       <TopHeadline text={sourcesSlide.heading} />
-      <ol className="absolute inset-x-stage-x top-[220px] grid grid-cols-2 gap-x-16 gap-y-6">
+      <ol className="absolute inset-x-stage-x top-[210px] grid grid-cols-2 gap-x-16 gap-y-4">
         {Object.entries(sources).map(([key, source], index) => (
           <Reveal key={key} delay={0.05 + index * 0.04} rise={12}>
             <li>

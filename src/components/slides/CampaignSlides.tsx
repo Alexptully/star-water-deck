@@ -5,8 +5,9 @@ import { Bottle } from "@/components/brand/Bottle";
 import { LabelArt } from "@/components/brand/LabelArt";
 import { Phone } from "@/components/brand/Phone";
 import { Poster } from "@/components/brand/Poster";
-import { Pop, Reveal, Words } from "@/components/deck/primitives";
-import { config, hasAsset } from "@/content/config";
+import { Logo } from "@/components/brand/Logo";
+import { Pop, Reveal, Words, useStill } from "@/components/deck/primitives";
+import { config, hasAsset, type SocialAd } from "@/content/config";
 import { launch, placementLabels, printAd, social } from "@/content/content";
 import { asset } from "@/lib/asset";
 import { sparklePath } from "@/lib/shapes";
@@ -84,13 +85,61 @@ function DropScreen() {
   );
 }
 
-function PhoneScreen({ index }: { index: 0 | 1 }) {
-  const team = config.art.socialAds[index];
-  if (hasAsset(team)) {
+const FILL_SCREEN = "h-full w-full object-cover";
+
+/** A finished reel, full screen. A video plays muted on a loop; the print version shows its poster frame. */
+function ReelScreen({ ad }: { ad: SocialAd }) {
+  const still = useStill();
+  const isVideo = ad.src.endsWith(".mp4");
+  if (!isVideo || still) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={asset(team)} alt={`Social ad ${index + 1}`} className="h-full w-full object-cover" />;
+    return <img src={asset(isVideo ? (ad.poster ?? "") : ad.src)} alt="Social ad: a short film of the glowing bottle" className={FILL_SCREEN} />;
   }
-  return index === 0 ? <StoryScreen /> : <DropScreen />;
+  return (
+    <video
+      src={asset(ad.src)}
+      poster={ad.poster ? asset(ad.poster) : undefined}
+      className={`pointer-events-none ${FILL_SCREEN}`}
+      autoPlay
+      muted
+      loop
+      playsInline
+      aria-label="Social ad: a short film of the glowing bottle"
+      onLoadedMetadata={(event) => {
+        event.currentTarget.currentTime = ad.startAt ?? 0;
+      }}
+    />
+  );
+}
+
+/** A finished feed post, shown whole under the account name with its caption. */
+function PostScreen({ ad }: { ad: SocialAd }) {
+  const handle = social.story.handle;
+  return (
+    <div className="flex h-full flex-col bg-night-sunken pt-20">
+      <div className="flex items-center gap-3 px-5 pb-4">
+        <Logo className="h-11 w-11" />
+        <p className="type-fine font-semibold text-star">{handle}</p>
+      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={asset(ad.src)} alt="Social ad: a tabloid front page about the bottle, headlined AI's got a drinking problem" className="w-full" />
+      <div className="flex items-center gap-5 px-5 pt-4 text-star">
+        <Heart size={36} weight="fill" aria-hidden />
+        <ChatCircle size={36} aria-hidden />
+        <ShareFat size={36} aria-hidden />
+        <BookmarkSimple size={36} aria-hidden className="ml-auto" />
+      </div>
+      <p className="type-fine px-5 pt-3 text-star">
+        <span className="font-semibold">{handle}</span> {social.post.caption}
+      </p>
+    </div>
+  );
+}
+
+function PhoneScreen({ index }: { index: 0 | 1 }) {
+  const ad = config.art.socialAds[index];
+  if (!hasAsset(ad.src)) return index === 0 ? <StoryScreen /> : <DropScreen />;
+  return ad.format === "reel" ? <ReelScreen ad={ad} /> : <PostScreen ad={ad} />;
 }
 
 export function SocialSlide() {

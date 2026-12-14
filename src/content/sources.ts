@@ -41,9 +41,10 @@ export const sources = {
     title: "Our glowing bottle prototype: 1 mm clear PETG vacuum-formed over a 3D-printed buck at IYA; label panels 95.8 by 77.0 mm",
     url: "",
   },
-  personaPhotos: {
-    cite: "Persona photos: StockSnap, CC0 1.0",
-    title: "Stock photos of models who stand in for our personas: Marisol by Matt Moloney, Claire by Candace McDaniel (links in the README)",
+  photos: {
+    cite: "Photos: StockSnap (CC0) and Kai M\u00f6rk (CC BY 3.0 DE)",
+    title:
+      "Persona photos of stock models by Matt Moloney and Candace McDaniel. Camera imagery in the social ad adapted from Kai M\u00f6rk, Munich Security Conference, 2007 (links in the README)",
     url: "",
   },
 } as const;

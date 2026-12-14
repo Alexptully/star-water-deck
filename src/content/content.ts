@@ -230,6 +230,8 @@ export const social = {
     title: "LA, pick the next label",
     action: "Vote for the next label",
   },
+  /** The caption under a finished feed post. */
+  post: { caption: "AI's thirsty. LA's got an answer." },
   beats: [{ say: "and on TikTok and Reels.", ms: 1400 }],
 };
 

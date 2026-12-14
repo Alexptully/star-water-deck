@@ -84,10 +84,10 @@ const pitch: SlideDefinition[] = [
   { id: "glow", name: "The bottle glows", section: "Label", part: "pitch", beats: copy.glow.beats, notes: copy.glow.notes, sourcesByStep: [["teamPrototype"]], glint: [at(bottleLensOnStage(GLOW_BOTTLE), 50)], sky: 0.5, Content: GlowSlide },
   { id: "lens", name: "How it glows", section: "Label", part: "pitch", beats: copy.lens.beats, sourcesByStep: [["teamPrototype"]], glint: [{ x: LENS_DIAGRAM.left + LENS_BOX.focus.x + 15, y: LENS_DIAGRAM.top + LENS_BOX.focus.y, size: 34 }], sky: 0.4, Content: LensSlide },
   { id: "jobs", name: "Second-chance jobs", part: "pitch", beats: copy.jobs.beats, notes: copy.jobs.notes, printSteps: [1], glint: [{ x: 1680, y: 300, size: 40 }, at(JOBS_STARS[3], 44)], sky: 0.45, Content: JobsSlide },
-  { id: "marisol", name: "Persona: Marisol", section: "Personas", part: "pitch", beats: copy.marisol.beats, sourcesByStep: [["personaPhotos"]], glint: [at(PERSONA_STAR, 42)], sky: 0.55, Content: MarisolSlide },
-  { id: "claire", name: "Persona: Claire", section: "Personas", part: "pitch", beats: copy.claire.beats, sourcesByStep: [["personaPhotos"]], glint: [at(PERSONA_STAR, 42)], sky: 0.55, Content: ClaireSlide },
+  { id: "marisol", name: "Persona: Marisol", section: "Personas", part: "pitch", beats: copy.marisol.beats, sourcesByStep: [["photos"]], glint: [at(PERSONA_STAR, 42)], sky: 0.55, Content: MarisolSlide },
+  { id: "claire", name: "Persona: Claire", section: "Personas", part: "pitch", beats: copy.claire.beats, sourcesByStep: [["photos"]], glint: [at(PERSONA_STAR, 42)], sky: 0.55, Content: ClaireSlide },
   { id: "print", name: "Print ad", section: "Print ad", part: "pitch", beats: copy.printAd.beats, glint: [{ x: 550, y: 586, size: 34 }], sky: 0.4, Content: PrintSlide },
-  { id: "social", name: "Social media ad", section: "Social media ad", part: "pitch", beats: copy.social.beats, glint: [{ x: 400, y: 640, size: 30 }], sky: 0.4, Content: SocialSlide },
+  { id: "social", name: "Social media ad", section: "Social media ad", part: "pitch", beats: copy.social.beats, sourcesByStep: [["photos"]], glint: [{ x: 400, y: 640, size: 30 }], sky: 0.4, Content: SocialSlide },
   { id: "popup", name: "The label pop-up", section: "Guerrilla", part: "pitch", beats: copy.popUp.beats, notes: copy.popUp.notes, glint: [at(openSpotOnStage(), 34)], sky: 0.4, Content: PopUpSlide },
   { id: "vote", name: "The label vote", section: "Guerrilla", part: "pitch", beats: copy.vote.beats, notes: copy.vote.notes, glint: [at(voteWinner, 46)], sky: 0.4, Content: VoteSlide },
   { id: "star", name: "Make them a star", section: "Guerrilla", part: "pitch", beats: copy.makeAStar.beats, notes: copy.makeAStar.notes, glint: [at(creditOnStage(), 38)], sky: 0.5, Content: SignSlide },
@@ -100,7 +100,7 @@ const pitch: SlideDefinition[] = [
 
 const appendixSlides: SlideDefinition[] = [
   { id: "appendix", name: "Appendix", part: "appendix", beats: copy.appendix.beats, glint: [null], sky: 0.3, Content: AppendixSlide },
-  { id: "personas", name: "Personas in detail", section: "Personas", part: "appendix", beats: copy.personaDetail.beats, notes: copy.personaDetail.notes, sourcesByStep: [["personaPhotos"]], glint: [null], sky: 0.2, Content: PersonaDetailSlide },
+  { id: "personas", name: "Personas in detail", section: "Personas", part: "appendix", beats: copy.personaDetail.beats, notes: copy.personaDetail.notes, sourcesByStep: [["photos"]], glint: [null], sky: 0.2, Content: PersonaDetailSlide },
   { id: "media-plan", name: "Media plan", section: "Placement and launch", part: "appendix", beats: copy.mediaPlan.beats, sourcesByStep: [["la28Dates"]], glint: [null], sky: 0.2, Content: MediaPlanSlide },
   { id: "contest", name: "How the label contest works", section: "Guerrilla", part: "appendix", beats: copy.contestDetail.beats, sourcesByStep: [["la28Dates"]], glint: [null], sky: 0.2, Content: ContestDetailSlide },
   { id: "bottle-build", name: "How the bottle works", section: "Label", part: "appendix", beats: copy.bottleBuild.beats, sourcesByStep: [["teamPrototype"]], glint: [null], sky: 0.2, Content: BottleBuildSlide },

@@ -67,7 +67,7 @@ Put the file in `public/team/`, then set its path in `config.ts`:
 | --- | --- |
 | `hookVideo` | The opening film, as an `.mp4` (already set to `/team/star-lifecycle.mp4`). Set `hookVideoSeconds` to its length. Set `hookVideo` to `""` to use the drawn opening. |
 | `art.printAd` | The print ad (portrait, about 2 by 3) |
-| `art.socialAds` | One or two vertical (9 by 16) social ad frames |
+| `art.socialAds` | One finished social ad per phone (already set, see below): a `reel` fills the screen, a `post` is a feed picture shown whole |
 | `art.labelFront` | The flat front label panel |
 | `art.bottlePhoto` | A photo of the glowing prototype, ideally lit from behind on black |
 | `art.bottle` | The two bottle renders every slide uses, lit and unlit (already set, see below) |
@@ -92,6 +92,19 @@ The personas are real stock photographs of models, both released under CC0 1.0 o
 - Claire: [Woman Portrait](https://stocksnap.io/photo/woman-portrait-KSXH58AKBR) by Candace McDaniel
 
 To change one, put a new photo in `public/team/`, set its path in `art.personaPhotos`, and update the credit here and in `src/content/sources.ts`.
+
+### The social ads
+
+The two phones on the social slide show our finished ads:
+
+- `social-ad-film.mp4`: our bottle film, made in Blender from the same bottle model. The deck copy is 720 by 1280 with no sound, plays on a loop and opens on the glowing star. `social-ad-film-poster.jpg` is the frame the print version shows.
+- `social-ad-breaking.jpg`: the tabloid feed post. "The Leak" is an outlet name we made up.
+
+Credits and open questions for the tabloid post:
+
+- The cameras are adapted from [Impressions before conference beginning, 43rd Munich Security Conference](https://commons.wikimedia.org/wiki/File:Msc_2007-Saturday,_09.00_-_11.00_Uhr-Moerk019_Presse.jpg) by Kai Mörk, 2007, [CC BY 3.0 Germany](https://creativecommons.org/licenses/by/3.0/de/deed.en). Keep this credit with the ad wherever it is shared.
+- The event photo in the corner came from the team. Its photographer and license are not confirmed, so clear the photo and the person's likeness before using the ad outside the class pitch.
+- The crossed-out OpenAI logo is a registered trademark, used here as parody. Clear it before any public campaign use.
 
 ## Running it on your computer
 
