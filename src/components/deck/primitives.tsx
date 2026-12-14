@@ -2,7 +2,7 @@
 
 import { animate, motion, useMotionValue, useTransform, type SVGMotionProps } from "motion/react";
 import { createContext, useContext, useEffect, type CSSProperties, type ReactNode } from "react";
-import { duration, ease, wordStagger } from "@/lib/motion";
+import { duration, ease, paced, pacedSpring, wordStagger } from "@/lib/motion";
 
 /* ---------------------------------------------------------------- Still mode (print) */
 
@@ -16,7 +16,7 @@ export function useStill(): boolean {
 
 /** Collapses a transition to nothing in still mode, so print shows each animation finished. */
 export function timing(still: boolean, seconds: number, delay = 0, curve: readonly number[] = ease.drawn) {
-  return still ? { duration: 0, delay: 0 } : { duration: seconds, delay, ease: curve as [number, number, number, number] };
+  return still ? { duration: 0, delay: 0 } : { duration: paced(seconds), delay: paced(delay), ease: curve as [number, number, number, number] };
 }
 
 /* ---------------------------------------------------------------- Reveal */
@@ -133,7 +133,7 @@ export function Pop({ children, delay = 0, show = true }: PopProps) {
     <motion.g
       initial={still ? false : { scale: 0, opacity: 0 }}
       animate={show ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
-      transition={still ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 18, delay }}
+      transition={still ? { duration: 0 } : { ...pacedSpring({ type: "spring", stiffness: 320, damping: 18 }), delay: paced(delay) }}
     >
       {children}
     </motion.g>
@@ -152,7 +152,7 @@ export function CountUp({ from, to, seconds = 0.9, delay = 0, className }: Count
 
   useEffect(() => {
     if (still) return;
-    const controls = animate(value, to, { duration: seconds, delay, ease: ease.drawn });
+    const controls = animate(value, to, { duration: paced(seconds), delay: paced(delay), ease: ease.drawn });
     return () => controls.stop();
   }, [still, value, to, seconds, delay]);
 

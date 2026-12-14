@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { useStill } from "@/components/deck/primitives";
 import { config } from "@/content/config";
 import { asset } from "@/lib/asset";
-import { duration, ease } from "@/lib/motion";
+import { duration, ease, paced } from "@/lib/motion";
 import { LENS_CENTER, VIEW } from "./bottleGeometry";
 
 /**
@@ -46,8 +46,8 @@ function timings(still: boolean, lightUp: boolean, delay: number): { dark: false
   if (still) return { dark: false, enter: { duration: 0 }, lit: { duration: 0 } };
   return {
     dark: lightUp ? { opacity: 0 } : false,
-    enter: { duration: duration.enter, delay, ease: ease.drawn },
-    lit: { duration: 0.9, delay: delay + (lightUp ? 0.45 : 0), ease: ease.drawn },
+    enter: { duration: paced(duration.enter), delay: paced(delay), ease: ease.drawn },
+    lit: { duration: paced(0.9), delay: paced(delay + (lightUp ? 0.45 : 0)), ease: ease.drawn },
   };
 }
 

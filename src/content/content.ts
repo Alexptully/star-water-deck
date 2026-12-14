@@ -328,6 +328,40 @@ export const mediaPlan = {
   beats: [{ say: "Every piece has a place and a date.", ms: 3000 }],
 };
 
+export const secondChances = {
+  heading: "Turning Second Chances into Real Opportunities",
+  pillars: [
+    {
+      label: "Employment",
+      title: "Creating Opportunities",
+      accent: "pink",
+      points: [
+        "Prioritize hiring Angelenos who face barriers to employment.",
+        "Partner with local organizations to connect individuals with job opportunities.",
+        "Provide paid training and hands-on experience in production, distribution, marketing and community events.",
+        "Help individuals develop skills to pursue their own dreams.",
+      ],
+    },
+    {
+      label: "Community",
+      title: "Creating Recognition",
+      accent: "gold",
+      points: [
+        "Invite Angelenos to express their creativity through neighborhood label competitions.",
+        "Give communities a voice through citywide voting.",
+        "Showcase winning artists’ names and designs on Star Water bottles.",
+        "Give local talent a platform for recognition beyond their neighborhoods.",
+      ],
+    },
+  ] as Array<{ label: string; title: string; accent: "pink" | "gold"; points: string[] }>,
+  purpose: {
+    label: "Our Shared Purpose.",
+    text: "While our employment initiative creates pathways to opportunity, our label campaign creates pathways to recognition. Both challenge the barriers that prevent people from reaching their full potential.",
+    close: "Everyone deserves a chance to shine.",
+  },
+  beats: [{ say: "The jobs create opportunity, and the label contest creates recognition.", ms: 3000 }],
+};
+
 export const contestDetail = {
   heading: "How the label contest works",
   steps: [

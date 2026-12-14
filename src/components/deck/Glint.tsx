@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { GLINT_PATH } from "@/lib/shapes";
-import { glintSpring } from "@/lib/motion";
+import { glintSpring, paced, pacedSpring } from "@/lib/motion";
 import { useStill } from "./primitives";
 
 /**
@@ -73,12 +73,12 @@ export function Glint({ spot, turn, rest = CENTER }: { spot: GlintSpot | null; t
           className="absolute top-0 left-0"
           initial={false}
           animate={{ ...goal, opacity: goal.opacity * ghost.opacity }}
-          transition={{ type: "spring", stiffness: ghost.stiffness, damping: ghost.damping, delay }}
+          transition={{ ...pacedSpring({ type: "spring", stiffness: ghost.stiffness, damping: ghost.damping }), delay: paced(delay) }}
         >
           <GlintMark id={`glint-trail-${index}`} halo={false} tint={ghost.tint} />
         </motion.div>
       ))}
-      <motion.div className="absolute top-0 left-0" initial={false} animate={goal} transition={{ ...glintSpring, delay }}>
+      <motion.div className="absolute top-0 left-0" initial={false} animate={goal} transition={{ ...glintSpring, delay: paced(delay) }}>
         <div className="breathe">
           <GlintMark id="glint-main" />
         </div>

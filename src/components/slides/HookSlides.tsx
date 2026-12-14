@@ -6,7 +6,7 @@ import { DrawPath, Pop, useStill } from "@/components/deck/primitives";
 import { config } from "@/content/config";
 import { burst, ignite, oxygen, reborn, stardust } from "@/content/content";
 import { asset } from "@/lib/asset";
-import { ease } from "@/lib/motion";
+import { ease, paced, pacedSpring } from "@/lib/motion";
 import { sparklePath } from "@/lib/shapes";
 import { DROP_PATH, STAR_CENTER, clusterTarget, clusters, dropDust, molecule, particles } from "./hook-data";
 import { BottomHeadline } from "./parts";
@@ -61,7 +61,7 @@ function Swell({ still }: { still: boolean }) {
         fill="url(#swell-halo)"
         initial={{ r: 120, opacity: 0.8 }}
         animate={{ r: [120, 420, 460], opacity: [0.8, 1, 0] }}
-        transition={{ duration: 0.95, times: [0, 0.75, 1], ease: "easeIn" }}
+        transition={{ duration: paced(0.95), times: [0, 0.75, 1], ease: "easeIn" }}
       />
       <motion.circle
         cx={CX}
@@ -69,7 +69,7 @@ function Swell({ still }: { still: boolean }) {
         fill="url(#swell-fill)"
         initial={{ r: 40, opacity: 1 }}
         animate={{ r: [40, 170, 190], opacity: [1, 1, 0] }}
-        transition={{ duration: 0.95, times: [0, 0.75, 1], ease: "easeIn" }}
+        transition={{ duration: paced(0.95), times: [0, 0.75, 1], ease: "easeIn" }}
       />
       <motion.circle
         cx={CX}
@@ -77,7 +77,7 @@ function Swell({ still }: { still: boolean }) {
         fill="white"
         initial={{ r: 0, opacity: 0 }}
         animate={{ r: [0, 420], opacity: [0.95, 0] }}
-        transition={{ duration: 0.55, delay: 0.7, ease: ease.drawn }}
+        transition={{ duration: paced(0.55), delay: paced(0.7), ease: ease.drawn }}
       />
     </>
   );
@@ -97,7 +97,7 @@ export function BurstSlide() {
           strokeWidth={3}
           initial={still ? false : { r: 60, opacity: 0 }}
           animate={still ? { r: 900, opacity: 0.12 } : { r: [60, 950], opacity: [0.9, 0] }}
-          transition={still ? { duration: 0 } : { duration: 1.5, delay: 0.72, ease: ease.drawn }}
+          transition={still ? { duration: 0 } : { duration: paced(1.5), delay: paced(0.72), ease: ease.drawn }}
         />
         {particles.map((particle, index) => (
           <motion.circle
@@ -106,7 +106,7 @@ export function BurstSlide() {
             fill={particle.color}
             initial={still ? false : { cx: CX, cy: CY, opacity: 0 }}
             animate={{ cx: particle.x, cy: particle.y, opacity: 0.9 }}
-            transition={still ? { duration: 0 } : { duration: particle.seconds, delay: 0.72, ease: ease.drawn }}
+            transition={still ? { duration: 0 } : { duration: paced(particle.seconds), delay: paced(0.72), ease: ease.drawn }}
           />
         ))}
       </svg>
@@ -128,7 +128,7 @@ export function RebornSlide() {
               fill={particle.color}
               initial={still ? false : { cx: particle.x, cy: particle.y, r: particle.r, opacity: 0.9 }}
               animate={{ cx: goal.x, cy: goal.y, r: particle.r * 0.5, opacity: 0.55 }}
-              transition={still ? { duration: 0 } : { duration: 1.1, delay: (index % 12) * 0.015, ease: ease.sweep }}
+              transition={still ? { duration: 0 } : { duration: paced(1.1), delay: paced((index % 12) * 0.015), ease: ease.sweep }}
             />
           );
         })}
@@ -150,7 +150,7 @@ function Atom({ x, y, r, fill, letter, textFill, delay, from }: { x: number; y: 
     <motion.g
       initial={still ? false : { x: from.x - x, y: from.y - y, opacity: 0 }}
       animate={{ x: 0, y: 0, opacity: 1 }}
-      transition={still ? { duration: 0 } : { type: "spring", stiffness: 120, damping: 16, delay }}
+      transition={still ? { duration: 0 } : { ...pacedSpring({ type: "spring", stiffness: 120, damping: 16 }), delay: paced(delay) }}
     >
       <circle cx={x} cy={y} r={r} fill={fill} />
       <text x={x} y={y + r * 0.34} textAnchor="middle" fontSize={r * 0.95} fontWeight={720} fill={textFill} style={{ fontFamily: "var(--font-display)" }}>
@@ -196,7 +196,7 @@ export function StardustSlide() {
           fill="url(#drop-fill)"
           initial={still ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={still ? { duration: 0 } : { duration: 0.6, delay: 0.2, ease: ease.drawn }}
+          transition={still ? { duration: 0 } : { duration: paced(0.6), delay: paced(0.2), ease: ease.drawn }}
         />
         <DrawPath d={DROP_PATH} seconds={0.8} fill="none" stroke="var(--color-sky)" strokeWidth={6} />
         {dropDust.map((dust, index) => (

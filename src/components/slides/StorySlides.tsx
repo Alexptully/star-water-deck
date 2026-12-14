@@ -6,7 +6,7 @@ import { Logo, logoPointOnStage } from "@/components/brand/Logo";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { CountUp, Reveal, Strike, timing, useStill } from "@/components/deck/primitives";
 import { nickname, reframe, trust, year } from "@/content/content";
-import { duration, ease } from "@/lib/motion";
+import { duration, ease, paced } from "@/lib/motion";
 
 /** The tap-habits bar on the trust slide: one bar across the stage, each habit's share in proportion. */
 export const HABITS_BAR = { left: 120, top: 700, width: 1680, height: 72, gap: 6 };
@@ -90,7 +90,7 @@ function HabitSegment({ segment, index }: { segment: Segment; index: number }) {
         style={{ height: HABITS_BAR.height }}
         initial={still ? false : { scaleX: 0 }}
         animate={{ scaleX: 1 }}
-        transition={still ? { duration: 0 } : { duration: 0.7, delay: 0.5 + index * 0.12, ease: ease.drawn }}
+        transition={still ? { duration: 0 } : { duration: paced(0.7), delay: paced(0.5 + index * 0.12), ease: ease.drawn }}
       />
       {segment.ours ? null : <HabitLabel segment={segment} index={index} />}
     </div>

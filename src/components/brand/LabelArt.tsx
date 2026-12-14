@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { useStill } from "@/components/deck/primitives";
 import type { LabelMotif, LabelPalette } from "@/content/content";
-import { ease } from "@/lib/motion";
+import { ease, paced } from "@/lib/motion";
 import { northStarPath, sparklePath, starPath } from "@/lib/shapes";
 
 /**
@@ -140,7 +140,7 @@ function CreditTag({ credit, edition, delay }: { credit: string; edition?: strin
     <motion.g
       initial={still ? false : { opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={still ? { duration: 0 } : { duration: 0.6, delay, ease: ease.drawn }}
+      transition={still ? { duration: 0 } : { duration: paced(0.6), delay: paced(delay), ease: ease.drawn }}
     >
       <rect x={CREDIT.left} y={CREDIT.top} width={CREDIT.width} height={CREDIT.height} rx={36} fill={PAPER} />
       <text x={CREDIT.left + 40} y={CREDIT.top + 58} fontSize={38} fontWeight={700} fill={INK} style={{ fontFamily: "var(--font-sans)" }}>

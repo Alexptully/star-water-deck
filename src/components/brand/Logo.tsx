@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { DrawPath, useStill } from "@/components/deck/primitives";
-import { ease } from "@/lib/motion";
+import { ease, paced } from "@/lib/motion";
 import { LOGO_TRACED, LOGO_VIEW } from "./logoPaths";
 
 /** The top tip of the star, in logo units, for landing the traveling star on it. */
@@ -41,7 +41,7 @@ function Layer({ d, color, delay }: { d: string; color: string; delay: number })
         fillRule="evenodd"
         initial={still ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={still ? { duration: 0 } : { duration: 0.45, delay: delay + 0.45, ease: ease.drawn }}
+        transition={still ? { duration: 0 } : { duration: paced(0.45), delay: paced(delay + 0.45), ease: ease.drawn }}
       />
     </g>
   );
