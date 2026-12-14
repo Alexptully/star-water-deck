@@ -17,11 +17,11 @@ Every item below is on screen, and each slide's notes (N) name the one it covers
 | Title treatment (the product name) | Star Water (logo and wordmark); appendix: The mark |
 | Label on the bottle | It shines like a star, How it glows; appendix: Label panels, How the bottle works |
 | Print ad | Print ad |
-| Social media ad (one or more) | Social media ad |
+| Social media ad (one or more) | Social media ad; appendix: The TikTok ad, The Instagram ad |
 | One unconventional or guerrilla approach | The label pop-up, The label vote, Make them a star; appendix: How the label contest works |
 | Where and when the ads run | Print ad and Social media ad (where and when), Placement and launch; appendix: Media plan |
 | At least two personas | Persona: Marisol, Persona: Claire; appendix: Personas in detail |
-| Appendix | Appendix and the eight slides after it |
+| Appendix | Appendix and the slides after it |
 
 ## The idea
 

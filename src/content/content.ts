@@ -318,7 +318,7 @@ export const end = {
 export const appendix = {
   heading: "Appendix",
   line: "The detail behind the minute",
-  contents: ["Personas", "Media plan", "Label contest", "How the bottle glows", "Label panels", "Brand", "Sources"],
+  contents: ["Personas", "Media plan", "Social ads in full", "Label contest", "How the bottle glows", "Label panels", "Brand", "Sources"],
   beats: [{ say: "The appendix holds the detail for questions.", ms: 3000 }],
 };
 
@@ -343,6 +343,29 @@ export const mediaPlan = {
     ["Guerrilla: the label contest", "Pop-ups across LA where anyone can submit a design; winning labels near LA28 venues", "Opens April 22, 2027, peaking July 2028", "Anyone who stops by, then Marisol and her neighbors"],
   ],
   beats: [{ say: "Every piece has a place and a date.", ms: 3000 }],
+};
+
+/** The two finished social ads, each shown whole on its own appendix slide. */
+export const socialAdsInFull = {
+  tiktok: {
+    heading: "The TikTok ad",
+    facts: [
+      { label: "What it is", value: "A 15-second film, rendered in 3D from our real bottle model" },
+      { label: "Where", value: "TikTok and Instagram Reels" },
+      { label: "When", value: "Weekly from April 2027" },
+    ],
+    beats: [{ say: "This is the whole TikTok ad, a 3D render of our real bottle.", ms: 3000 }],
+    notes: ["The film plays once with its sound when the slide opens, then keeps looping without it. Click the film to play it again with sound."],
+  },
+  instagram: {
+    heading: "The Instagram ad",
+    facts: [
+      { label: "What it is", value: "One picture for the feed, laid out as a tabloid front page" },
+      { label: "Where", value: "Instagram" },
+      { label: "When", value: "Weekly from April 2027" },
+    ],
+    beats: [{ say: "And this is the whole Instagram ad, a tabloid front page.", ms: 3000 }],
+  },
 };
 
 export const secondChances = {
