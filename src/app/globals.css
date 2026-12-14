@@ -45,9 +45,22 @@
   --color-ink: #15161c;
   --color-ink-muted: #5e606c;
 
+  /* The phone mockups: TikTok's black bars, and Instagram's white feed in light mode. */
+  --color-app-bar: #000000;
+  --color-app-surface: #ffffff;
+  --color-app-surface-muted: #efefef;
+  --color-app-line: #dbdbdb;
+
   --font-display: var(--font-overpass), ui-sans-serif, sans-serif;
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 
+  /* Text inside the phone mockups, sized like a real app on a phone this big. */
+  --text-app-small: 16px;
+  --text-app-small--line-height: 1.2;
+  --text-app: 20px;
+  --text-app--line-height: 1.3;
+  --text-app-strong: 23px;
+  --text-app-strong--line-height: 1.25;
   --text-fine: 24px;
   --text-fine--line-height: 1.35;
   --text-caption: 28px;
@@ -331,4 +344,9 @@
     color-mix(in srgb, var(--color-gold) 10%, transparent) 55%,
     transparent
   );
+}
+
+/* White app text and icons over a photo or film, as TikTok and Instagram draw them. */
+@utility app-legible {
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.55));
 }

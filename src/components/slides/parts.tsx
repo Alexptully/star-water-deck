@@ -15,16 +15,32 @@ export function BottomHeadline({ text, highlight, accent, delay = 0.15, aboveSky
 }
 
 /** A headline set at the top-left of the stage, for slides where the picture sits below. */
-export function TopHeadline({ text, highlight, accent, delay = 0.1, width = 1400 }: { text: string; highlight?: string[]; accent?: Accent; delay?: number; width?: number }) {
+type TopHeadlineProps = {
+  text: string;
+  highlight?: string[];
+  accent?: Accent;
+  accents?: Record<string, Accent>;
+  /** A smaller line under the headline that says what it means in practice. */
+  subline?: string;
+  delay?: number;
+  width?: number;
+};
+
+export function TopHeadline({ text, highlight, accent, accents, subline, delay = 0.1, width = 1400 }: TopHeadlineProps) {
   return (
     <div className="absolute top-stage-y left-stage-x" style={{ maxWidth: width }}>
-      <Words text={text} highlight={highlight} accent={accent} delay={delay} className="type-title text-star" />
+      <Words text={text} highlight={highlight} accent={accent} accents={accents} delay={delay} className="type-title text-star" />
+      {subline ? (
+        <Reveal delay={delay + 0.35} rise={16}>
+          <p className="type-lead mt-5 text-star-muted">{subline}</p>
+        </Reveal>
+      ) : null}
     </div>
   );
 }
 
 const keyValueStyles = {
-  night: { gap: "gap-y-7", label: "type-label text-gold", value: "type-lead text-star" },
+  night: { gap: "gap-y-7", label: "type-label text-gold", value: "type-lead text-balance text-star" },
   compact: { gap: "gap-y-5", label: "type-caption font-semibold text-gold", value: "type-body text-star" },
   card: { gap: "gap-y-4", label: "type-caption font-semibold text-gold", value: "type-caption text-star" },
 };

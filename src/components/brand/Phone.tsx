@@ -1,9 +1,13 @@
 import type { ReactNode } from "react";
 
-/** The regular phone holds a 9 by 19.5 screen. The large one holds a 9 by 16 screen, so a finished reel shows whole. */
+/**
+ * The regular phone holds a 9 by 19.5 screen. The large one holds a 9 by 16 screen, so a finished reel
+ * shows whole. The tall one is a modern phone as big as the stage allows, for the app mockups.
+ */
 const SIZES = {
   regular: "h-[860px] w-[400px]",
   large: "h-[952px] w-[548px]",
+  tall: "h-[984px] w-[464px]",
 };
 
 /** A phone, drawn with a ring of shadow rather than a border. */

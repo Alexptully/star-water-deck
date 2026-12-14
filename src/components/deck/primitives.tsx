@@ -60,14 +60,23 @@ type WordsProps = {
   text: string;
   className?: string;
   delay?: number;
-  /** Words to tint in the accent color, matched exactly. */
+  /** Words to tint in the accent color, matched without trailing punctuation ("light." matches "light"). */
   highlight?: string[];
   accent?: Accent;
+  /** Words that take their own accent instead, such as "water" in aqua beside "light" in gold. */
+  accents?: Record<string, Accent>;
   as?: "h1" | "h2" | "p";
 };
 
 /** A headline whose words rise one after another from behind a mask. Reads in under a second. */
-export function Words({ text, className, delay = 0, highlight = [], accent = "gold", as = "h2" }: WordsProps) {
+function accentClass(word: string, highlight: string[], accent: Accent, accents: Record<string, Accent>): string {
+  const bare = word.replace(/[.,!?;:]+$/, "");
+  const own = accents[bare];
+  if (own) return ACCENT_CLASS[own];
+  return highlight.includes(bare) ? ACCENT_CLASS[accent] : "";
+}
+
+export function Words({ text, className, delay = 0, highlight = [], accent = "gold", accents = {}, as = "h2" }: WordsProps) {
   const still = useStill();
   const Tag = motion[as];
   const words = text.split(" ");
@@ -76,7 +85,7 @@ export function Words({ text, className, delay = 0, highlight = [], accent = "go
       {words.map((word, index) => (
         <span key={`${word}-${index}`} aria-hidden className="inline-block overflow-hidden pb-[0.12em] align-top">
           <motion.span
-            className={`inline-block ${highlight.includes(word) ? ACCENT_CLASS[accent] : ""}`}
+            className={`inline-block ${accentClass(word, highlight, accent, accents)}`}
             initial={still ? false : { y: "105%", opacity: 0 }}
             animate={{ y: "0%", opacity: 1 }}
             transition={timing(still, 0.55, delay + index * wordStagger)}

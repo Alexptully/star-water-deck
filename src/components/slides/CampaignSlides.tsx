@@ -12,6 +12,7 @@ import { launch, placementLabels, printAd, social } from "@/content/content";
 import { asset } from "@/lib/asset";
 import { sparklePath } from "@/lib/shapes";
 import { KeyValues, TopHeadline } from "./parts";
+import { InstagramPostScreen, TikTokScreen } from "./SocialFeeds";
 
 export const POSTER_BOX = { left: 250, top: 80 };
 /** Where the two finished print ads sit: the bus shelter case, and the magazine page beside it. */
@@ -19,10 +20,10 @@ export const PRINT_ADS = {
   shelter: { left: 110, top: 90 },
   magazine: { left: 790, top: 120, rotate: 3, width: 560 },
 };
-/** The two social ads, as big as the stage allows: the reel in a phone, the feed post as a card beside it. */
+/** The two social ads, each in a phone inside its app: the film on TikTok, the front page as an Instagram post. */
 export const SOCIAL_ADS = {
-  reel: { left: 118, top: 64, rotate: -3 },
-  post: { left: 748, top: 128, rotate: 3, width: 660 },
+  reel: { left: 150, top: 48, rotate: -3 },
+  post: { left: 760, top: 48, rotate: 3 },
 };
 /** Where the drawn mockups sit when an ad has no finished piece yet. */
 const MOCKUP_TOP = 110;
@@ -174,31 +175,33 @@ function ReelAd() {
   const { left, rotate } = SOCIAL_ADS.reel;
   return (
     <Reveal rise={50} className="absolute" style={{ left, top: finished ? SOCIAL_ADS.reel.top : MOCKUP_TOP, rotate: `${rotate}deg` }}>
-      <Phone size={finished ? "large" : "regular"}>{finished ? <ReelScreen ad={ad} /> : <StoryScreen />}</Phone>
+      <Phone size={finished ? "tall" : "regular"}>
+        {finished ? (
+          <TikTokScreen>
+            <ReelScreen ad={ad} />
+          </TikTokScreen>
+        ) : (
+          <StoryScreen />
+        )}
+      </Phone>
     </Reveal>
   );
 }
 
-/** A finished feed post is shown whole, as a card: inside a phone it would be half the size. */
+/** A finished feed post, whole, in the Instagram feed. */
 function PostAd() {
   const ad = config.art.socialAds[1];
   const finished = hasAsset(ad.src);
-  const { left, top, rotate, width } = SOCIAL_ADS.post;
+  const { left, top, rotate } = SOCIAL_ADS.post;
   return (
     <Reveal delay={0.12} rise={50} className="absolute" style={{ left, top: finished ? top : MOCKUP_TOP, rotate: `${rotate}deg` }}>
-      {finished ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={asset(ad.src)}
-          alt="Social ad: a tabloid front page about the bottle, headlined AI's got a drinking problem"
-          className="rounded-card shadow-float"
-          style={{ width }}
-        />
-      ) : (
-        <Phone>
+      <Phone size={finished ? "tall" : "regular"}>
+        {finished ? (
+          <InstagramPostScreen src={asset(ad.src)} alt="Social ad: a tabloid front page about the bottle, headlined AI's got a drinking problem" />
+        ) : (
           <DropScreen />
-        </Phone>
-      )}
+        )}
+      </Phone>
     </Reveal>
   );
 }
@@ -208,7 +211,7 @@ export function SocialSlide() {
     <>
       <ReelAd />
       <PostAd />
-      <CampaignHeading heading={social.heading} where={social.where} when={social.when} left={1480} size="narrow" />
+      <CampaignHeading heading={social.heading} where={social.where} when={social.when} left={1420} size="narrow" />
     </>
   );
 }
