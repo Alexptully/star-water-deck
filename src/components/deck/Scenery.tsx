@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { memo } from "react";
 import { between, round, seeded } from "@/lib/random";
-import { ease } from "@/lib/motion";
+import { ease, paced, pacedSpring } from "@/lib/motion";
 import { useStill } from "./primitives";
 
 /*
@@ -60,7 +60,7 @@ function planetTarget(spot: PlanetSpot) {
   return { x: spot.x - BOX / 2, y: spot.y - BOX / 2, scale: spot.size / UNIT };
 }
 
-const PLANET_SPRING = { type: "spring", stiffness: 34, damping: 16, mass: 1.2 } as const;
+const PLANET_SPRING = pacedSpring({ type: "spring", stiffness: 34, damping: 16, mass: 1.2 });
 
 function Planet({ kind, spot }: { kind: PlanetKind; spot: PlanetSpot | undefined }) {
   const still = useStill();
@@ -192,7 +192,7 @@ export function Skyline({ show }: { show: boolean }) {
       className="pointer-events-none absolute bottom-0 left-0 w-full"
       initial={false}
       animate={{ y: show ? 0 : SKYLINE.height + 20, opacity: show ? 1 : 0 }}
-      transition={still ? { duration: 0 } : { duration: 1.1, ease: ease.drawn }}
+      transition={still ? { duration: 0 } : { duration: paced(1.1), ease: ease.drawn }}
     >
       <SkylineArt />
     </motion.div>

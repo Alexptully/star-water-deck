@@ -8,6 +8,7 @@ import { Reveal, Words, useStill } from "@/components/deck/primitives";
 import { makeAStar, popUp, vote } from "@/content/content";
 import { places } from "@/lib/la";
 import { TopHeadline } from "./parts";
+import { paced } from "@/lib/motion";
 
 /* The guerrilla approach: label pop-ups, an LA-wide vote, and a signed winner. */
 
@@ -97,7 +98,7 @@ function VotePin({ pin, index }: { pin: VotePinData; index: number }) {
   const point = mapToStage(pin.place, VOTE_MAP);
   const look = PIN_LOOK[pin.winner ? "winner" : "other"];
   const settled = { scale: look.scale, opacity: look.opacity };
-  const transition = { duration: 1.9, delay: 0.25 + index * 0.12, times: [0, 0.3, 0.62, 1], ease: "easeOut" as const };
+  const transition = { duration: paced(1.9), delay: paced(0.25 + index * 0.12), times: [0, 0.3, 0.62, 1], ease: "easeOut" as const };
   return (
     <motion.div
       className="absolute flex flex-col items-center"

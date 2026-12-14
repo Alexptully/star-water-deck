@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { memo, type CSSProperties } from "react";
 import { between, round, seeded } from "@/lib/random";
-import { ease } from "@/lib/motion";
+import { ease, paced } from "@/lib/motion";
 import { useStill } from "./primitives";
 
 /*
@@ -126,13 +126,13 @@ const Field = memo(function Field() {
 export function Sky({ level, index = 0 }: { level: number; index?: number }) {
   const still = useStill();
   const camera = cameraFor(index);
-  const pan = still ? { duration: 0 } : { duration: 1.4, ease: ease.drawn };
+  const pan = still ? { duration: 0 } : { duration: paced(1.4), ease: ease.drawn };
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
       <motion.div className="absolute inset-0" initial={false} animate={{ x: -camera.x * 0.45, y: -camera.y * 0.45 }} transition={pan}>
         <Nebulae />
       </motion.div>
-      <motion.div className="absolute inset-0" initial={false} animate={{ opacity: level, x: -camera.x, y: -camera.y }} transition={still ? { duration: 0 } : { opacity: { duration: 1.2, ease: ease.sweep }, x: pan, y: pan }}>
+      <motion.div className="absolute inset-0" initial={false} animate={{ opacity: level, x: -camera.x, y: -camera.y }} transition={still ? { duration: 0 } : { opacity: { duration: paced(1.2), ease: ease.sweep }, x: pan, y: pan }}>
         <Field />
       </motion.div>
     </div>

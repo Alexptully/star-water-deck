@@ -2,7 +2,7 @@
 
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { duration, ease } from "@/lib/motion";
+import { duration, ease, paced } from "@/lib/motion";
 import { glintForStep, holdMs, lastGlint, stepCount, type SlideDefinition, type SlideEntry } from "./deckTypes";
 import { Glint } from "./Glint";
 import { NotesPanel } from "./NotesPanel";
@@ -68,11 +68,11 @@ function useAutoPresent(index: number, step: number, goTo: (index: number) => vo
  */
 const sectionMotion = {
   hidden: (entry: SlideEntry = "fresh") => (entry === "continue" ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }),
-  shown: { opacity: 1, scale: 1, transition: { duration: 0.9, ease: ease.drawn } },
+  shown: { opacity: 1, scale: 1, transition: { duration: paced(0.9), ease: ease.drawn } },
   gone: (entry: SlideEntry = "fresh") =>
     entry === "continue"
-      ? { opacity: 0, transition: { duration: duration.quick, ease: ease.exit } }
-      : { opacity: 0, scale: 1.07, filter: "blur(10px)", transition: { duration: duration.exit + 0.06, ease: ease.exit } },
+      ? { opacity: 0, transition: { duration: paced(duration.quick), ease: ease.exit } }
+      : { opacity: 0, scale: 1.07, filter: "blur(10px)", transition: { duration: paced(duration.exit + 0.06), ease: ease.exit } },
 };
 
 type StageProps = { index: number; step: number; ready: boolean; scale: number | null };

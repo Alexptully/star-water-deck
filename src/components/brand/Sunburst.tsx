@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { useId } from "react";
 import { useStill } from "@/components/deck/primitives";
-import { ease } from "@/lib/motion";
+import { ease, paced } from "@/lib/motion";
 import { round, seeded, between } from "@/lib/random";
 
 /**
@@ -38,7 +38,7 @@ export function Sunburst({ x, y, radius, delay = 0 }: { x: number; y: number; ra
         className="h-full w-full overflow-visible"
         initial={still ? false : { opacity: 0, scale: 0.6 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={still ? { duration: 0 } : { duration: 1.2, delay, ease: ease.drawn }}
+        transition={still ? { duration: 0 } : { duration: paced(1.2), delay: paced(delay), ease: ease.drawn }}
       >
         <defs>
           <radialGradient id={`${id}-fade`}>

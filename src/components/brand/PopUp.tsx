@@ -5,7 +5,7 @@ import { Pop, useStill } from "@/components/deck/primitives";
 import { config, hasAsset } from "@/content/config";
 import { popUp } from "@/content/content";
 import { asset } from "@/lib/asset";
-import { ease } from "@/lib/motion";
+import { ease, paced } from "@/lib/motion";
 import { sparklePath } from "@/lib/shapes";
 import { LabelArt, PANEL } from "./LabelArt";
 
@@ -162,7 +162,7 @@ function DropIn({ delay }: { delay: number }) {
       <motion.g
         initial={still ? false : { y: DROP.start, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={still ? { duration: 0 } : { duration: 0.9, delay, ease: ease.drawn }}
+        transition={still ? { duration: 0 } : { duration: paced(0.9), delay: paced(delay), ease: ease.drawn }}
       >
         <LabelArt palette="sky" motif="palm" showWindow={false} x={x} y={restY} width={DROP.width} />
       </motion.g>
