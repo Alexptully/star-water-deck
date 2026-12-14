@@ -15,7 +15,7 @@ Every item below is on screen, and each slide's notes (N) name the one it covers
 | Requirement | Slide |
 | --- | --- |
 | Title treatment (the product name) | Star Water (logo and wordmark); appendix: The mark |
-| Label on the bottle | The bottle glows, How it glows; appendix: Label panels, How the bottle works |
+| Label on the bottle | It shines like a star, How it glows; appendix: Label panels, How the bottle works |
 | Print ad | Print ad |
 | Social media ad (one or more) | Social media ad |
 | One unconventional or guerrilla approach | The label pop-up, The label vote, Make them a star; appendix: How the label contest works |

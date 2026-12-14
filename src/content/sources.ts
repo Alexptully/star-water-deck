@@ -20,6 +20,12 @@ export const sources = {
       "European Space Agency, New molecules around old stars (17 June 2014): dying stars return oxygen, carbon and nitrogen made by fusion to the gas that forms the next stars",
     url: "https://www.esa.int/Science_Exploration/Space_Science/Herschel/New_molecules_around_old_stars",
   },
+  mwdSurvey2024: {
+    cite: "Metropolitan Water District, Pure Water Southern California resident survey, May 2024",
+    title:
+      "Metropolitan Water District, key findings of opinion research (presented August 19, 2024): 1,010 LA County residents to be served by Pure Water Southern California, surveyed May 19 to 30, 2024. Drinking water at home: 48% filtered tap, 36% bottled, 13% unfiltered tap, 5% other. Biggest obstacles: the yuck factor and doubts that the water will be tested correctly.",
+    url: "https://mwdh2o.com/media/c5onysso/08192024-leg-6a2-presentation.pdf",
+  },
   mwdPureWater: {
     cite: "Metropolitan Water District, Pure Water Southern California fact sheet, 2022",
     title:
