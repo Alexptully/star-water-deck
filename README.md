@@ -128,5 +128,7 @@ Press **P** (or open `/print/`), then print from Chrome with **Margins: None** a
 ## Working together
 
 - Make a branch, commit, push, and open a pull request. Never push straight to `main`.
+- Your pull request merges itself once `npm run check` and the build pass, so nobody has to click Merge. This works for anyone added as a collaborator on the repo, as long as the branch lives in this repo (not a fork). If the check fails, the pull request stays open with the error on its Checks tab.
+- To keep a pull request from merging while you're still working on it, open it as a draft. It merges when you click "Ready for review".
 - When a pull request merges into `main`, GitHub rebuilds the live site in about a minute. If `npm run check` fails, the live site keeps the last good version.
 - The team rules (design, writing and the 60 second timing) are in `CLAUDE.md`. Read it before changing slides.

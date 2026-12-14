@@ -1,0 +1,56 @@
+name: Merge team pull requests
+
+# A pull request from the team (the repo owner or a collaborator, on a branch in this repo) merges itself
+# into main once npm run check and the build pass, then the live site redeploys.
+# Drafts wait until they're marked ready for review, so open a draft to keep a pull request from merging.
+# Pull requests from forks, which anyone on GitHub can open, are never merged automatically.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+# A new push to the same pull request replaces the run that's checking the old one.
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env:
+          PAGES_BASE_PATH: /${{ github.event.repository.name }}
+
+  # This job runs none of the pull request's code; it only merges and redeploys.
+  merge:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Merge the pull request
+        run: gh pr merge "$PR_NUMBER" --repo "$REPO" --merge
+      # GitHub doesn't start other workflows for a merge made with the workflow's own token,
+      # so the push to main won't trigger the deploy by itself.
+      - name: Redeploy the site
+        run: gh workflow run deploy.yml --repo "$REPO" --ref main

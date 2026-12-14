@@ -33,6 +33,7 @@ Keep the slides clean: no progress bar, dots, slide numbers or footer. A slide's
 - `npm run build:single` writes `dist/star-water-deck.html`, the whole deck in one file that opens offline with a double-click
 - `npm run check` runs the type checker, the linter with its complexity limit, and the em dash scan. Run it before saying a task is done.
 - Work on a branch and open a pull request. Never push straight to `main`.
+- A pull request from the team (the owner or a collaborator, on a branch in this repo) merges itself once `npm run check` and the build pass, and the site redeploys (`.github/workflows/auto-merge.yml`). Open it as a draft to hold it back. Pull requests from forks never merge automatically.
 
 ## This deck: a timed minute
 
