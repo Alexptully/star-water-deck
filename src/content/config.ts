@@ -21,15 +21,15 @@ export const config = {
 
   /**
    * Appendix team slide: how everyone is doing. Each person's star shows it: `star` is "shining" (lit, with
-   * a halo), "dazed" (lit, no halo) or "dim" (sick), and `seeingStars` is how many little stars circle it.
+   * a halo), "dazed" (lit, no halo), "flickering" (lit, but sputtering) or "dim" (sick), and `seeingStars` is how many little stars circle it.
    */
   team: [
     { name: "Riya", status: "Healthy and functioning", star: "shining", seeingStars: 0 },
-    { name: "Alex", status: "Sick", star: "dim", seeingStars: 0 },
+    { name: "Alex", status: "Sick but functioning", star: "flickering", seeingStars: 0 },
     { name: "Matt", status: "Currently concussed for the 5th time", star: "dazed", seeingStars: 5 },
     { name: "Sophie", status: "Fell on a rock and is currently concussed with a head injury", star: "dazed", seeingStars: 3 },
     { name: "Jake", status: "Concussed and has COVID", star: "dim", seeingStars: 3 },
-  ] as Array<{ name: string; status: string; star: "shining" | "dazed" | "dim"; seeingStars: number }>,
+  ] as Array<{ name: string; status: string; star: "shining" | "dazed" | "flickering" | "dim"; seeingStars: number }>,
 
   /**
    * Who says which part of the pitch, in order: one turn each, listed by the slides that person speaks
