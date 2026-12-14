@@ -52,7 +52,7 @@ export const year = {
   /** Start-up year for Pure Water Southern California (MWD fact sheet) and the brief's 2032 date. */
   year: 2032,
   countFrom: 2026,
-  caption: "Southern California starts drinking purified wastewater",
+  caption: "By 2032, purified wastewater could reach Southern California’s taps.",
   beats: [{ say: "By 2032, Southern California will drink purified wastewater,", ms: 2800 }],
 };
 
