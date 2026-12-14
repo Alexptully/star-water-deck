@@ -205,14 +205,15 @@ type Teammate = (typeof config.team)[number];
 /** The team slide's star column: each mark is MARK pixels square, and the little stars ride a flat RING over it. */
 const MARK = 120;
 const RING = { centerY: 40, radiusX: 58, radiusY: 15, star: 22 };
-const RING_PATH = `M${MARK / 2 - RING.radiusX},${RING.centerY} a${RING.radiusX},${RING.radiusY} 0 1,0 ${RING.radiusX * 2},0 a${RING.radiusX},${RING.radiusY} 0 1,0 -${RING.radiusX * 2},0`;
+const RING_PATH = `M${MARK / 2 - RING.radiusX},${RING.centerY} a${RING.radiusX},${RING.radiusY} 0 1,0 ${RING.radiusX * 2},0 a${RING.radiusX},${RING.radiusY} 0 1,0 -${RING.radiusX * 2},0 z`;
 const RING_TINTS = ["var(--color-gold)", "var(--color-aqua)", "var(--color-pink)"];
 
 /** How each kind of star is drawn with the deck's glint: lit with a halo, lit without one, or faded. */
 const STAR_LOOK = {
-  shining: { halo: true, tint: undefined, opacity: 1 },
-  dazed: { halo: false, tint: undefined, opacity: 0.9 },
-  dim: { halo: false, tint: "var(--color-star-faint)", opacity: 0.5 },
+  shining: { halo: true, tint: undefined, opacity: 1, flicker: false },
+  dazed: { halo: false, tint: undefined, opacity: 0.9, flicker: false },
+  flickering: { halo: false, tint: undefined, opacity: 0.9, flicker: true },
+  dim: { halo: false, tint: "var(--color-star-faint)", opacity: 0.5, flicker: false },
 } as const;
 
 /** The cartoon "seeing stars" ring: small glints spaced evenly on a flat ring over the teammate's star. */
@@ -246,7 +247,9 @@ function TeammateStar({ teammate }: { teammate: Teammate }) {
   return (
     <div className="relative shrink-0" style={{ width: MARK, height: MARK }}>
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.5]" style={{ opacity: look.opacity }}>
-        <GlintMark id={`teammate-${teammate.name}`} halo={look.halo} tint={look.tint} />
+        <div className={look.flicker ? "flicker" : undefined}>
+          <GlintMark id={`teammate-${teammate.name}`} halo={look.halo} tint={look.tint} />
+        </div>
       </div>
       <SeeingStars count={teammate.seeingStars} />
     </div>

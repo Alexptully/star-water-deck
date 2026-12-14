@@ -256,6 +256,29 @@
   animation: spin 60s linear infinite;
 }
 
+/* A sick but functioning teammate's star on the team slide stays lit but sputters like a weak bulb. */
+@keyframes flicker {
+  0%,
+  38%,
+  66%,
+  100% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  57% {
+    opacity: 0.45;
+  }
+}
+
+.flicker {
+  animation: flicker 3s linear infinite;
+}
+
 /*
  * The little stars that circle a concussed teammate's star on the team slide. Each one travels a flat ring
  * (its offset-path) from its own starting point, so they stay spread out, and in print, where the animation
@@ -294,6 +317,7 @@
   .breathe,
   .float,
   .spin-slow,
+  .flicker,
   .orbit-dizzy {
     animation: none;
   }
