@@ -9,7 +9,7 @@ A web slide deck for the IYA Innovators Forum, Prompt 4 (Pando and the Metropoli
 - Next.js (App Router, static export) with TypeScript and Tailwind CSS v4
 - `motion` for animation
 - Phosphor Icons (`@phosphor-icons/react`), not lucide and not emojis
-- All slide copy, stats, sources and chart data live in one content file (`src/content/content.ts`). All team placeholders and swappable assets (team names, the intro film, the finished print ad, social ads, label and a photo of the prototype) live in one config file (`src/content/config.ts`). Sources live in `src/content/sources.ts`.
+- All slide copy, stats, sources and chart data live in one content file (`src/content/content.ts`). All team placeholders and swappable assets (team names, the intro film, the bottle renders, the persona photos, the finished print ad, social ads, label and a photo of the prototype) live in one config file (`src/content/config.ts`). Sources live in `src/content/sources.ts`.
 
 The visual reference is the Standard Physics deck: one full-bleed stage, huge display type, drawn SVG diagrams that animate in, paper grain, a neutral palette with one accent, and fine-print sources.
 
@@ -114,7 +114,7 @@ These rules target reflexes, not accessibility. Accessible names, alt text and s
 
 The deck should look like a design textbook or a designer's portfolio. Take on the big version of the task.
 
-- Use real imagery: generated images, or models built in Blender or Inkscape. No stock photos and no real company logos. Refer to companies by name in text only.
+- Use real imagery. Every bottle in the deck is a Blender render of our real bottle model (`models/star-bottle.stl`, rendered by `scripts/render-bottle.py`), never a drawing of it. People are real photographs, never drawings or AI-generated faces: use stock photos with a license that allows reuse (CC0 where possible), and credit each one in `sources.ts` and the README. A stock model can stand in for a persona, but never caption a stranger's photo with a hardship (recovery, incarceration, homelessness). No real company logos. Refer to companies by name in text only.
 - Use animation and interactivity, and check animations frame by frame instead of assuming the CSS is right.
 - Carry detail all the way through: grain, texture, edge treatment and weight.
 - Repeat one motif across the whole deck, the way strong writers and photographers repeat an image. This deck's motif: the four-point star from the SW logo. One glint travels from slide to slide on a comet trail and lands on whatever matters next (set per step in `slides.ts`, `glint`). It goes out on the two distrust slides and comes back on "Reborn".

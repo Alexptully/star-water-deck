@@ -1,7 +1,7 @@
 "use client";
 
 import { Bottle } from "@/components/brand/Bottle";
-import { Constellation } from "@/components/brand/Constellation";
+import { Portrait } from "@/components/brand/Portrait";
 import { LabelArt } from "@/components/brand/LabelArt";
 import { LaMap } from "@/components/brand/LaMap";
 import { Logo } from "@/components/brand/Logo";
@@ -38,11 +38,11 @@ export function AppendixSlide() {
   );
 }
 
-function PersonaCard({ persona, variant, delay }: { persona: Persona; variant: "long" | "bob"; delay: number }) {
+function PersonaCard({ persona, photo, delay }: { persona: Persona; photo: string; delay: number }) {
   return (
     <Reveal delay={delay} rise={30} className="flex-1">
       <Card className="flex h-full gap-10">
-        <Constellation variant={variant} className="h-[260px] w-[216px] shrink-0" delay={delay} />
+        <Portrait src={photo} alt={`${persona.name}, ${persona.age}`} className="w-[216px] shrink-0 self-start" />
         <div>
           <p className="type-lead font-semibold text-star">{`${persona.name}, ${persona.age}`}</p>
           <p className="type-label mt-3 text-star-muted">{`${places[persona.place].name}. ${persona.work}.`}</p>
@@ -60,8 +60,8 @@ export function PersonaDetailSlide() {
     <>
       <TopHeadline text={personaDetail.heading} />
       <div className="absolute inset-x-stage-x top-[230px] flex gap-10">
-        <PersonaCard persona={marisol} variant="long" delay={0.1} />
-        <PersonaCard persona={claire} variant="bob" delay={0.2} />
+        <PersonaCard persona={marisol} photo={config.art.personaPhotos.marisol} delay={0.1} />
+        <PersonaCard persona={claire} photo={config.art.personaPhotos.claire} delay={0.2} />
       </div>
     </>
   );

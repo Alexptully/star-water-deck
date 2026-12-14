@@ -2,7 +2,6 @@
 
 import { BookmarkSimple, ChatCircle, Heart, MusicNotes, ShareFat } from "@phosphor-icons/react";
 import { Bottle } from "@/components/brand/Bottle";
-import { Constellation } from "@/components/brand/Constellation";
 import { LabelArt } from "@/components/brand/LabelArt";
 import { Phone } from "@/components/brand/Phone";
 import { Poster } from "@/components/brand/Poster";
@@ -54,8 +53,7 @@ function StoryScreen() {
     <div className="relative flex h-full flex-col bg-night px-7 pt-20 pb-9">
       <p className="self-start rounded-pill bg-gold px-4 py-1 type-caption font-semibold text-night">{social.story.series}</p>
       <div className="relative mt-6 flex flex-1 items-center justify-center">
-        <Constellation variant="long" className="absolute h-[420px] opacity-60" />
-        <Bottle glow={1} className="relative mt-24 h-[330px]" />
+        <Bottle glow={1} className="h-[440px]" />
       </div>
       <div className="absolute right-5 bottom-44 flex flex-col items-center gap-7 text-star">
         {icons.map((Icon, index) => (

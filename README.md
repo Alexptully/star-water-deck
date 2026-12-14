@@ -70,8 +70,28 @@ Put the file in `public/team/`, then set its path in `config.ts`:
 | `art.socialAds` | One or two vertical (9 by 16) social ad frames |
 | `art.labelFront` | The flat front label panel |
 | `art.bottlePhoto` | A photo of the glowing prototype, ideally lit from behind on black |
+| `art.bottle` | The two bottle renders every slide uses, lit and unlit (already set, see below) |
+| `art.personaPhotos` | A portrait for each persona, 5 wide by 6 tall (already set, see below) |
 
 Example, inside `art`: `printAd: "/team/print-ad.png",`
+
+### The bottle and the people
+
+The bottle on every slide is a render of our real bottle model, `models/star-bottle.stl`, not a drawing. To remake it (for example after the model changes), install Blender 5 and run these from the project folder:
+
+```sh
+blender -b -P scripts/render-bottle.py -- lit
+blender -b -P scripts/render-bottle.py -- unlit
+```
+
+Each takes about a minute and writes `public/team/bottle-lit.webp` or `bottle-unlit.webp`. The two share one camera, so the deck can fade the lit bottle in over the dark one.
+
+The personas are real stock photographs of models, both released under CC0 1.0 on StockSnap and cropped to 5 by 6:
+
+- Marisol: [Woman Portrait](https://stocksnap.io/photo/woman-portrait-XKNXHW017D) by Matt Moloney
+- Claire: [Woman Portrait](https://stocksnap.io/photo/woman-portrait-KSXH58AKBR) by Candace McDaniel
+
+To change one, put a new photo in `public/team/`, set its path in `art.personaPhotos`, and update the credit here and in `src/content/sources.ts`.
 
 ## Running it on your computer
 

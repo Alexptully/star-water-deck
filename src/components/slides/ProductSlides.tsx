@@ -23,7 +23,7 @@ function BottlePicture({ glowDelay }: { glowDelay: number }) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={asset(config.art.bottlePhoto)} alt="The glowing Star Water prototype" className="h-full w-auto object-contain" />;
   }
-  return <Bottle glow={1} draw delay={glowDelay} className="h-full w-auto" />;
+  return <Bottle glow={1} lightUp delay={glowDelay} className="h-full w-auto" />;
 }
 
 export function GlowSlide() {

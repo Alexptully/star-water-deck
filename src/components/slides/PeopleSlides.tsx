@@ -1,15 +1,18 @@
 "use client";
 
-import { CONSTELLATION_BOX, Constellation, heartOf } from "@/components/brand/Constellation";
+import { PORTRAIT_RATIO, Portrait } from "@/components/brand/Portrait";
 import { DrawPath, Pop, Reveal } from "@/components/deck/primitives";
 import type { SlideProps } from "@/components/deck/deckTypes";
+import { config } from "@/content/config";
 import { claire, jobs, marisol, type Persona } from "@/content/content";
 import { places } from "@/lib/la";
 import { sparklePath } from "@/lib/shapes";
 import { TopHeadline } from "./parts";
 
-/** Where each persona's constellation sits on the stage. */
-export const PERSONA_FIGURE = { left: 170, top: 150, scale: 1.55 };
+/** Where each persona's photo sits on the stage. */
+const PERSONA_PHOTO = { left: 190, top: 170, height: 740 };
+/** The traveling star lands on the top right corner of the photo. */
+export const PERSONA_STAR = { x: Math.round(PERSONA_PHOTO.left + PERSONA_PHOTO.height * PORTRAIT_RATIO), y: PERSONA_PHOTO.top };
 /**
  * The people who bottle Star Water, drawn as four stars that rise left to right above the skyline,
  * joined like a constellation. Each star is its center on the stage; its name sits under it.
@@ -21,11 +24,6 @@ export const JOBS_STARS = [
   { x: 1590, y: 395 },
 ];
 const JOBS_NAME_WIDTH = 380;
-
-export function personaHeart(variant: "long" | "bob") {
-  const heart = heartOf(variant);
-  return { x: Math.round(PERSONA_FIGURE.left + heart.x * PERSONA_FIGURE.scale), y: Math.round(PERSONA_FIGURE.top + heart.y * PERSONA_FIGURE.scale) };
-}
 
 function JobsConstellation({ show }: { show: boolean }) {
   const d = JOBS_STARS.map((star, index) => `${index === 0 ? "M" : "L"}${star.x},${star.y}`).join(" ");
@@ -60,13 +58,12 @@ export function JobsSlide({ step }: SlideProps) {
   );
 }
 
-function PersonaSlide({ persona, variant }: { persona: Persona; variant: "long" | "bob" }) {
-  const size = { width: CONSTELLATION_BOX.width * PERSONA_FIGURE.scale, height: CONSTELLATION_BOX.height * PERSONA_FIGURE.scale };
+function PersonaSlide({ persona, photo }: { persona: Persona; photo: string }) {
   return (
     <>
-      <div className="absolute" style={{ left: PERSONA_FIGURE.left, top: PERSONA_FIGURE.top, ...size }}>
-        <Constellation variant={variant} className="h-full w-full" />
-      </div>
+      <Reveal rise={40} className="absolute" style={PERSONA_PHOTO}>
+        <Portrait src={photo} alt={`${persona.name}, ${persona.age}`} className="h-full" />
+      </Reveal>
       <div className="absolute top-[200px] left-[920px] max-w-[880px]">
         <Reveal rise={30}>
           <p className="type-display text-star">{`${persona.name}, ${persona.age}`}</p>
@@ -86,9 +83,9 @@ function PersonaSlide({ persona, variant }: { persona: Persona; variant: "long" 
 }
 
 export function MarisolSlide() {
-  return <PersonaSlide persona={marisol} variant="long" />;
+  return <PersonaSlide persona={marisol} photo={config.art.personaPhotos.marisol} />;
 }
 
 export function ClaireSlide() {
-  return <PersonaSlide persona={claire} variant="bob" />;
+  return <PersonaSlide persona={claire} photo={config.art.personaPhotos.claire} />;
 }

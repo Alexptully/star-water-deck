@@ -2,7 +2,7 @@
  * Team placeholders and swappable assets. Edit this file, not the slides.
  *
  * Images and video: drop the file into public/team/ and put its path here, for example "/team/print-ad.png".
- * An empty string means the slide keeps the drawn version that ships with the deck.
+ * An empty string means the slide keeps the mockup that ships with the deck.
  */
 export const config = {
   /** Browser tab title and the closing slide. */
@@ -50,6 +50,13 @@ export const config = {
     labelFront: "",
     /** Bottle slides and appendix: a photo of the real glowing prototype, ideally lit from behind on black. */
     bottlePhoto: "",
+    /**
+     * Every bottle in the deck: two renders of our real bottle model from the same camera, one with the
+     * north star lit and one in the dark. Remake them with scripts/render-bottle.py.
+     */
+    bottle: { lit: "/team/bottle-lit.webp", unlit: "/team/bottle-unlit.webp" },
+    /** Persona slides: a portrait photo for each persona, 5 wide by 6 tall. Credits are in sources.ts. */
+    personaPhotos: { marisol: "/team/persona-marisol.jpg", claire: "/team/persona-claire.jpg" },
   },
 } as const;
 
