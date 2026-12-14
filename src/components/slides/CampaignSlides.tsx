@@ -1,6 +1,7 @@
 "use client";
 
 import { BookmarkSimple, ChatCircle, Heart, MusicNotes, ShareFat } from "@phosphor-icons/react";
+import { useEffect, useRef } from "react";
 import { Bottle } from "@/components/brand/Bottle";
 import { LabelArt } from "@/components/brand/LabelArt";
 import { Phone } from "@/components/brand/Phone";
@@ -87,16 +88,31 @@ function DropScreen() {
 
 const FILL_SCREEN = "h-full w-full object-cover";
 
-/** A finished reel, full screen. A video plays muted on a loop; the print version shows its poster frame. */
-function ReelScreen({ ad }: { ad: SocialAd }) {
-  const still = useStill();
-  const isVideo = ad.src.endsWith(".mp4");
-  if (!isVideo || still) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={asset(isVideo ? (ad.poster ?? "") : ad.src)} alt="Social ad: a short film of the glowing bottle" className={FILL_SCREEN} />;
-  }
+/**
+ * A finished video reel: the whole film, muted, playing on a loop for as long as the slide is up.
+ * Browsers only start a video by themselves when it is muted, and some want that set before they are
+ * asked to play, so this mutes it and starts it by hand instead of trusting the autoplay attribute.
+ */
+function ReelVideo({ ad }: { ad: SocialAd }) {
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    element.muted = true;
+    element.defaultMuted = true;
+    const start = () => {
+      if (element.currentTime === 0) element.currentTime = ad.startAt ?? 0;
+      element.play().catch(() => {
+        // A browser that still refuses keeps showing the poster frame.
+      });
+    };
+    if (element.readyState >= HTMLMediaElement.HAVE_METADATA) start();
+    else element.addEventListener("loadedmetadata", start, { once: true });
+    return () => element.removeEventListener("loadedmetadata", start);
+  }, [ad.startAt]);
   return (
     <video
+      ref={video}
       src={asset(ad.src)}
       poster={ad.poster ? asset(ad.poster) : undefined}
       className={`pointer-events-none ${FILL_SCREEN}`}
@@ -104,19 +120,26 @@ function ReelScreen({ ad }: { ad: SocialAd }) {
       muted
       loop
       playsInline
+      preload="auto"
       aria-label="Social ad: a short film of the glowing bottle"
-      onLoadedMetadata={(event) => {
-        event.currentTarget.currentTime = ad.startAt ?? 0;
-      }}
     />
   );
 }
 
-/** A finished feed post, shown whole under the account name with its caption. */
+/** A finished reel, full screen. The print version shows a video's poster frame. */
+function ReelScreen({ ad }: { ad: SocialAd }) {
+  const still = useStill();
+  const isVideo = ad.src.endsWith(".mp4");
+  if (isVideo && !still) return <ReelVideo ad={ad} />;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={asset(isVideo ? (ad.poster ?? "") : ad.src)} alt="Social ad: a short film of the glowing bottle" className={FILL_SCREEN} />;
+}
+
+/** A finished feed post, shown whole under the account name. */
 function PostScreen({ ad }: { ad: SocialAd }) {
   const handle = social.story.handle;
   return (
-    <div className="flex h-full flex-col bg-night-sunken pt-20">
+    <div className="flex h-full flex-col justify-center bg-night-sunken pt-8">
       <div className="flex items-center gap-3 px-5 pb-4">
         <Logo className="h-11 w-11" />
         <p className="type-fine font-semibold text-star">{handle}</p>
@@ -129,9 +152,6 @@ function PostScreen({ ad }: { ad: SocialAd }) {
         <ShareFat size={36} aria-hidden />
         <BookmarkSimple size={36} aria-hidden className="ml-auto" />
       </div>
-      <p className="type-fine px-5 pt-3 text-star">
-        <span className="font-semibold">{handle}</span> {social.post.caption}
-      </p>
     </div>
   );
 }

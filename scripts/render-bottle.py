@@ -9,6 +9,10 @@ Each run writes a transparent WebP to public/team/, where the deck picks it up (
 src/content/config.ts). `lit` is the bottle with its north star glowing and `unlit` is the same shot with
 the light off, so the deck can fade one into the other.
 
+The front label panel (models/label-front.png, the 95.8 by 77.0 mm panel from the deck's label slide
+without its cut line) is wrapped around the label band. Its star window is cut from the model itself:
+the outline of the raised star plus a small margin, so the window always fits the star.
+
 The camera is orthographic and frames exactly the box the deck draws the bottle in (80 by 216 mm, the
 bottle standing 5 mm above the bottom edge), so the star's center lands where `bottleGeometry.ts` says.
 Units are millimeters. The bottle stands on z = 0 with its raised star facing -Y, toward the camera.
@@ -28,6 +32,7 @@ MODE = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else 'lit'
 LIT = MODE == 'lit'
 HEIGHT_PX = int(os.environ.get('BOTTLE_HEIGHT_PX', 2160))
 SAMPLES = int(os.environ.get('BOTTLE_SAMPLES', 160))
+OUT = Path(os.environ.get('BOTTLE_OUT', ROOT / 'public' / 'team'))
 
 # The deck's frame: 400 by 1080 px at 5 px per mm, with 25 px of margin above the cap and below the base.
 FRAME_MM = (80.0, 216.0)
@@ -35,12 +40,22 @@ FRAME_CENTER_Z = 103.0
 STAR_Z = 93.0
 BODY_RADIUS = 31.43
 
+# The front label panel: its printed size, where it sits on the bottle, and the gap around the star.
+LABEL_MM = (95.8, 77.0)
+LABEL_Z = (54.0, 131.0)
+LABEL_RADIUS = BODY_RADIUS + .2
+WINDOW_MARGIN_MM = 1.5
+MASK_PX_PER_MM = 10
+STAR_MATERIAL = 2
+
 # The deck's palette in linear light: deep indigo space, violet nebula, stardust gold, sky blue.
 NIGHT = (.007, .004, .060)
 NEBULA = (.060, .016, .190)
 ICE = (.62, .74, 1.0)
 VIOLET = (.50, .36, 1.0)
 GOLD = (1.0, .57, .16)
+LABEL_GLOW = float(os.environ.get('LABEL_GLOW', .65))
+LABEL_LIT_SHARE = float(os.environ.get('LABEL_LIT_SHARE', .22))
 
 random.seed(751)
 
@@ -70,7 +85,7 @@ scene.render.film_transparent = True
 scene.render.image_settings.file_format = 'WEBP'
 scene.render.image_settings.color_mode = 'RGBA'
 scene.render.image_settings.quality = 90
-scene.render.filepath = str(ROOT / 'public' / 'team' / f'bottle-{MODE}.webp')
+scene.render.filepath = str(OUT / f'bottle-{MODE}.webp')
 scene.view_settings.view_transform = 'Standard'
 scene.world = bpy.data.worlds.new('Night')
 scene.world.color = (.003, .002, .018)
@@ -168,11 +183,120 @@ def bottle():
         if z > 187:
             face.material_index = 1
         elif 59 < z < 127 and y < -19 and math.hypot(x, y) > BODY_RADIUS - .016:
-            face.material_index = 2
+            face.material_index = STAR_MATERIAL
+    return mesh
+
+
+def unwrap(point):
+    """A point on the front of the bottle as (millimeters around from the center line, height)."""
+    return LABEL_RADIUS * math.atan2(point.x, -point.y), point.z
+
+
+def grow(mask, radius):
+    """Every pixel within `radius` of a set pixel."""
+    grown = mask.copy()
+    rows, columns = mask.shape
+    for down in range(-radius, radius + 1):
+        reach = int(math.sqrt(radius * radius - down * down))
+        for across in range(-reach, reach + 1):
+            target = grown[max(0, down):rows + min(0, down), max(0, across):columns + min(0, across)]
+            target |= mask[max(0, -down):rows + min(0, -down), max(0, -across):columns + min(0, -across)]
+    return grown
+
+
+def star_window(mesh):
+    """The label's star window as a picture: 1 where the raised star (plus a margin) shows through."""
+    columns = round(LABEL_MM[0] * MASK_PX_PER_MM)
+    rows = round(LABEL_MM[1] * MASK_PX_PER_MM)
+    mask = np.zeros((rows, columns), dtype=bool)
+    vertices = mesh.data.vertices
+    for face in mesh.data.polygons:
+        if face.material_index != STAR_MATERIAL:
+            continue
+        corners = np.array([unwrap(vertices[index].co) for index in face.vertices[:3]])
+        longest = max(np.linalg.norm(corners[a] - corners[b]) for a, b in ((0, 1), (1, 2), (2, 0)))
+        steps = max(2, math.ceil(longest * MASK_PX_PER_MM))
+        first, second = np.meshgrid(np.linspace(0, 1, steps), np.linspace(0, 1, steps))
+        inside = first + second <= 1
+        first, second = first[inside], second[inside]
+        points = corners[0] + first[:, None] * (corners[1] - corners[0]) + second[:, None] * (corners[2] - corners[0])
+        across = np.round((points[:, 0] + LABEL_MM[0] / 2) * MASK_PX_PER_MM).astype(int)
+        up = np.round((points[:, 1] - LABEL_Z[0]) * MASK_PX_PER_MM).astype(int)
+        on_label = (across >= 0) & (across < columns) & (up >= 0) & (up < rows)
+        mask[up[on_label], across[on_label]] = True
+    mask = grow(mask, round(WINDOW_MARGIN_MM * MASK_PX_PER_MM))
+    pixels = np.zeros((rows, columns, 4), dtype=np.float32)
+    pixels[:, :, :3] = mask[:, :, None]
+    pixels[:, :, 3] = 1
+    image = bpy.data.images.new('Star window', width=columns, height=rows, float_buffer=True)
+    image.colorspace_settings.name = 'Non-Color'
+    image.pixels.foreach_set(pixels.ravel())
+    image.update()
+    return image
+
+
+def label(window):
+    """The printed front panel, wrapped around the label band with the star window cut out."""
+    half_angle = LABEL_MM[0] / 2 / LABEL_RADIUS
+    columns = 120
+    vertices, faces, uvs = [], [], []
+    for column in range(columns + 1):
+        angle = -half_angle + 2 * half_angle * column / columns
+        for z in LABEL_Z:
+            vertices.append((LABEL_RADIUS * math.sin(angle), -LABEL_RADIUS * math.cos(angle), z))
+    for column in range(columns):
+        low = column * 2
+        faces.append((low, low + 2, low + 3, low + 1))
+        left, right = column / columns, (column + 1) / columns
+        uvs += [(left, 0), (right, 0), (right, 1), (left, 1)]
+    data = bpy.data.meshes.new('Front label')
+    data.from_pydata(vertices, [], faces)
+    layer = data.uv_layers.new(name='Panel')
+    for loop, uv in zip(layer.data, uvs):
+        loop.uv = uv
+    data.polygons.foreach_set('use_smooth', [True] * len(data.polygons))
+    panel = bpy.data.objects.new('Front label', data)
+    scene.collection.objects.link(panel)
+
+    material, shader = plastic('Printed label film', (1, 1, 1), .5, 0, 1.47)
+    shader.inputs['Coat Weight'].default_value = .12
+    shader.inputs['Coat Roughness'].default_value = .2
+    nodes, links = material.node_tree.nodes, material.node_tree.links
+    art = nodes.new('ShaderNodeTexImage')
+    art.image = bpy.data.images.load(str(ROOT / 'models' / 'label-front.png'))
+    art.extension = 'EXTEND'
+    # The side that faces the water is plain white film.
+    side = nodes.new('ShaderNodeNewGeometry')
+    printed = nodes.new('ShaderNodeMix')
+    printed.data_type = 'RGBA'
+    printed.inputs['B'].default_value = (.92, .92, .9, 1)
+    links.new(side.outputs['Backfacing'], printed.inputs['Factor'])
+    links.new(art.outputs['Color'], printed.inputs['A'])
+    # Most of the print's brightness is its own light, so it keeps its colors under the colored studio
+    # lights; the rest is lit by them, which is what shades it around the curve.
+    lit_share = nodes.new('ShaderNodeMix')
+    lit_share.data_type = 'RGBA'
+    lit_share.blend_type = 'MULTIPLY'
+    lit_share.inputs['Factor'].default_value = 1
+    lit_share.inputs['B'].default_value = (LABEL_LIT_SHARE, LABEL_LIT_SHARE, LABEL_LIT_SHARE, 1)
+    links.new(printed.outputs['Result'], lit_share.inputs['A'])
+    links.new(lit_share.outputs['Result'], shader.inputs['Base Color'])
+    links.new(printed.outputs['Result'], shader.inputs['Emission Color'])
+    shader.inputs['Emission Strength'].default_value = LABEL_GLOW
+    cutout = nodes.new('ShaderNodeTexImage')
+    cutout.image = window
+    cutout.extension = 'EXTEND'
+    hole = nodes.new('ShaderNodeBsdfTransparent')
+    cut = nodes.new('ShaderNodeMixShader')
+    links.new(cutout.outputs['Color'], cut.inputs['Fac'])
+    links.new(shader.outputs['BSDF'], cut.inputs[1])
+    links.new(hole.outputs['BSDF'], cut.inputs[2])
+    links.new(cut.outputs['Shader'], nodes['Material Output'].inputs['Surface'])
+    data.materials.append(material)
 
 
 def condensation():
-    """Cold droplets on the label band, kept clear of the star."""
+    """Cold droplets on the label, kept clear of the star."""
     water, _ = plastic('Condensation', (.98, .995, 1), .04, 1, 1.334)
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1)
     droplet = bpy.context.object
@@ -188,13 +312,13 @@ def condensation():
         radius = .115 + random.random() ** 4 * .79
         copy = bpy.data.objects.new(f'Droplet {index}', droplet.data)
         scene.collection.objects.link(copy)
-        copy.location = (BODY_RADIUS * math.sin(angle), -BODY_RADIUS * math.cos(angle), z)
+        copy.location = (LABEL_RADIUS * math.sin(angle), -LABEL_RADIUS * math.cos(angle), z)
         copy.scale = (radius, radius * .61, radius * random.uniform(.92, 1.4))
         copy.rotation_euler.z = angle
     bpy.data.objects.remove(droplet, do_unlink=True)
 
 
-bottle()
+label(star_window(bottle()))
 condensation()
 backdrop()
 softbox((-95, -59, 127), 18, 265, ICE, 12, -4)

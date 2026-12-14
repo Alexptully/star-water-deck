@@ -77,7 +77,7 @@ Example, inside `art`: `printAd: "/team/print-ad.png",`
 
 ### The bottle and the people
 
-The bottle on every slide is a render of our real bottle model, `models/star-bottle.stl`, not a drawing. To remake it (for example after the model changes), install Blender 5 and run these from the project folder:
+The bottle on every slide is a render of our real bottle model, `models/star-bottle.stl`, not a drawing. The front label panel (`models/label-front.png`, the lemon panel from the label slide without its red cut line) is wrapped around it, and its star window is cut to fit the model's raised star. To remake it (for example after the model changes), install Blender 5 and run these from the project folder:
 
 ```sh
 blender -b -P scripts/render-bottle.py -- lit
@@ -97,7 +97,7 @@ To change one, put a new photo in `public/team/`, set its path in `art.personaPh
 
 The two phones on the social slide show our finished ads:
 
-- `social-ad-film.mp4`: our bottle film, made in Blender from the same bottle model. The deck copy is 720 by 1280 with no sound, plays on a loop and opens on the glowing star. `social-ad-film-poster.jpg` is the frame the print version shows.
+- `social-ad-film.mp4`: our bottle film, made in Blender from the same bottle model. The deck copy is 720 by 1280 with no sound. The whole 15 second film plays on a loop for as long as the slide is up, opening on the glowing star (`startAt` in `config.ts`), so auto-present shows its first second and a half. `social-ad-film-poster.jpg` is the frame the print version shows.
 - `social-ad-breaking.jpg`: the tabloid feed post. "The Leak" is an outlet name we made up.
 
 Credits and open questions for the tabloid post:
