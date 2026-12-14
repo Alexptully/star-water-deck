@@ -34,8 +34,8 @@ Download `star-water-deck.html` from the latest release (or build it, below) and
 
 - **0 to 11.5 s:** our star life-cycle film (music only, with its own captions). Let it play and start talking on 2032. If the film is switched off, a drawn version tells the same story in the same time.
 - **11.5 to 23.5 s, Sophie:** the problem (2032, "sewer water", only 13% drink straight from the tap) and the name.
-- **23.5 to 34 s, Alex:** the glowing bottle (hold up the real one) and the second-chance jobs.
-- **34 to 43.5 s, Riya:** the two personas, then the print and social ads.
+- **23.5 to 32.5 s, Alex:** the glowing bottle (hold up the real one) and the second-chance jobs.
+- **32.5 to 43.5 s, Riya:** the two personas, then the print and social ads.
 - **43.5 to 50.5 s, Jake:** the label pop-ups where anyone can submit and sign a design (our guerrilla approach).
 - **50.5 to 58 s, Matt:** the launch plan, then the close.
 

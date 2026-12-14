@@ -6,7 +6,6 @@ import { Bottle } from "@/components/brand/Bottle";
 import { LabelArt } from "@/components/brand/LabelArt";
 import { Phone } from "@/components/brand/Phone";
 import { Poster } from "@/components/brand/Poster";
-import { Logo } from "@/components/brand/Logo";
 import { Pop, Reveal, Words, useStill } from "@/components/deck/primitives";
 import { config, hasAsset, type SocialAd } from "@/content/config";
 import { launch, placementLabels, printAd, social } from "@/content/content";
@@ -15,17 +14,28 @@ import { sparklePath } from "@/lib/shapes";
 import { KeyValues, TopHeadline } from "./parts";
 
 export const POSTER_BOX = { left: 250, top: 80 };
-export const PHONES = [
-  { left: 190, top: 110, rotate: -4 },
-  { left: 650, top: 150, rotate: 4 },
-];
+/** The two social ads, as big as the stage allows: the reel in a phone, the feed post as a card beside it. */
+export const SOCIAL_ADS = {
+  reel: { left: 118, top: 64, rotate: -3 },
+  post: { left: 748, top: 128, rotate: 3, width: 660 },
+};
+/** Where the drawn mockups sit when an ad has no finished piece yet. */
+const MOCKUP_TOP = 110;
 export const TIMELINE = { left: 220, right: 1500, y: 560 };
 
-function CampaignHeading({ heading, where, when, left }: { heading: string; where: string; when: string; left: number }) {
+const HEADING_SIZES = {
+  wide: { box: "top-[180px] max-w-[760px]", heading: "type-display", gap: "mt-14" },
+  narrow: { box: "top-[230px] max-w-[400px]", heading: "type-title", gap: "mt-12" },
+};
+
+type CampaignHeadingProps = { heading: string; where: string; when: string; left: number; size?: keyof typeof HEADING_SIZES };
+
+function CampaignHeading({ heading, where, when, left, size = "wide" }: CampaignHeadingProps) {
+  const style = HEADING_SIZES[size];
   return (
-    <div className="absolute top-[180px] max-w-[760px]" style={{ left }}>
-      <Words text={heading} className="type-display text-star" delay={0.1} />
-      <div className="mt-14">
+    <div className={`absolute ${style.box}`} style={{ left }}>
+      <Words text={heading} className={`${style.heading} text-star`} delay={0.1} />
+      <div className={style.gap}>
         <KeyValues
           delay={0.3}
           rows={[
@@ -135,44 +145,47 @@ function ReelScreen({ ad }: { ad: SocialAd }) {
   return <img src={asset(isVideo ? (ad.poster ?? "") : ad.src)} alt="Social ad: a short film of the glowing bottle" className={FILL_SCREEN} />;
 }
 
-/** A finished feed post, shown whole under the account name. */
-function PostScreen({ ad }: { ad: SocialAd }) {
-  const handle = social.story.handle;
+function ReelAd() {
+  const ad = config.art.socialAds[0];
+  const finished = hasAsset(ad.src);
+  const { left, rotate } = SOCIAL_ADS.reel;
   return (
-    <div className="flex h-full flex-col justify-center bg-night-sunken pt-8">
-      <div className="flex items-center gap-3 px-5 pb-4">
-        <Logo className="h-11 w-11" />
-        <p className="type-fine font-semibold text-star">{handle}</p>
-      </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={asset(ad.src)} alt="Social ad: a tabloid front page about the bottle, headlined AI's got a drinking problem" className="w-full" />
-      <div className="flex items-center gap-5 px-5 pt-4 text-star">
-        <Heart size={36} weight="fill" aria-hidden />
-        <ChatCircle size={36} aria-hidden />
-        <ShareFat size={36} aria-hidden />
-        <BookmarkSimple size={36} aria-hidden className="ml-auto" />
-      </div>
-    </div>
+    <Reveal rise={50} className="absolute" style={{ left, top: finished ? SOCIAL_ADS.reel.top : MOCKUP_TOP, rotate: `${rotate}deg` }}>
+      <Phone size={finished ? "large" : "regular"}>{finished ? <ReelScreen ad={ad} /> : <StoryScreen />}</Phone>
+    </Reveal>
   );
 }
 
-function PhoneScreen({ index }: { index: 0 | 1 }) {
-  const ad = config.art.socialAds[index];
-  if (!hasAsset(ad.src)) return index === 0 ? <StoryScreen /> : <DropScreen />;
-  return ad.format === "reel" ? <ReelScreen ad={ad} /> : <PostScreen ad={ad} />;
+/** A finished feed post is shown whole, as a card: inside a phone it would be half the size. */
+function PostAd() {
+  const ad = config.art.socialAds[1];
+  const finished = hasAsset(ad.src);
+  const { left, top, rotate, width } = SOCIAL_ADS.post;
+  return (
+    <Reveal delay={0.12} rise={50} className="absolute" style={{ left, top: finished ? top : MOCKUP_TOP, rotate: `${rotate}deg` }}>
+      {finished ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={asset(ad.src)}
+          alt="Social ad: a tabloid front page about the bottle, headlined AI's got a drinking problem"
+          className="rounded-card shadow-float"
+          style={{ width }}
+        />
+      ) : (
+        <Phone>
+          <DropScreen />
+        </Phone>
+      )}
+    </Reveal>
+  );
 }
 
 export function SocialSlide() {
   return (
     <>
-      {PHONES.map((phone, index) => (
-        <Reveal key={phone.left} delay={index * 0.12} rise={50} className="absolute" style={{ left: phone.left, top: phone.top, rotate: `${phone.rotate}deg` }}>
-          <Phone>
-            <PhoneScreen index={index as 0 | 1} />
-          </Phone>
-        </Reveal>
-      ))}
-      <CampaignHeading heading={social.heading} where={social.where} when={social.when} left={1180} />
+      <ReelAd />
+      <PostAd />
+      <CampaignHeading heading={social.heading} where={social.where} when={social.when} left={1480} size="narrow" />
     </>
   );
 }

@@ -165,7 +165,7 @@ export const jobs = {
   groups: ["People in recovery", "Rebuilding after incarceration", "Overcoming homelessness", "Young adults leaving foster care"],
   beats: [
     { say: "Angelenos who need a second chance bottle it,", ms: 2400 },
-    { say: "like people in recovery, rebuilding after incarceration or overcoming homelessness, and young adults leaving foster care.", ms: 4500 },
+    { say: "like people in recovery or leaving foster care.", ms: 2600 },
   ],
   notes: [
     "The brief mentions a possible Homeboy Industries tie-in. If it happens, this is the slide it belongs on.",
@@ -241,7 +241,7 @@ export const social = {
     title: "LA, pick the next label",
     action: "Vote for the next label",
   },
-  beats: [{ say: "and on TikTok and Reels.", ms: 1400 }],
+  beats: [{ say: "and on TikTok and Reels: one film, one front page.", ms: 3300 }],
 };
 
 export const makeAStar = {
