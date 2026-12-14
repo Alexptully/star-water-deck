@@ -17,6 +17,8 @@ export type Beat = { say: string; ms: number };
 
 export const hookVideo = {
   title: "The life of a star",
+  /** Shown before our names under the film's last title. */
+  credits: "Made by",
   /**
    * Matt talks over the film. Each line starts on a moment in it, so the three beats add up to the film's
    * 11.5 seconds: the star bursts at about 2.4 s, the elements fly until about 5 s, the water drop forms
@@ -30,6 +32,7 @@ export const hookVideo = {
   notes: [
     "Cues from the film: the star explodes, its elements scatter across the universe, then water forms and the bottle is revealed.",
     "Start the first line as the star bursts, about 2 seconds in.",
+    "Our names come up under the film's last title at about 9 seconds.",
   ],
 };
 
