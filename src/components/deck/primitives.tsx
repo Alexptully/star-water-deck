@@ -165,16 +165,19 @@ export function CountUp({ from, to, seconds = 0.9, delay = 0, className }: Count
 
 /* ---------------------------------------------------------------- Strike */
 
-/** A line that strikes through the text it sits over. */
+/**
+ * A bold line that strikes through the text it sits over. It is tilted a little, like a slash drawn by
+ * hand, and runs past both ends of the word so nobody misses it.
+ */
 export function Strike({ delay = 0, className }: { delay?: number; className?: string }) {
   const still = useStill();
   return (
     <motion.span
       aria-hidden
-      className={`absolute top-1/2 left-[-2%] block h-[0.07em] w-[104%] origin-left rounded-pill ${className ?? ""}`}
+      className={`absolute top-1/2 left-[-5%] block h-[0.11em] w-[110%] origin-left -translate-y-1/2 -rotate-[4deg] rounded-pill ${className ?? ""}`}
       initial={still ? false : { scaleX: 0 }}
       animate={{ scaleX: 1 }}
-      transition={timing(still, 0.45, delay, ease.sweep)}
+      transition={timing(still, 0.6, delay, ease.sweep)}
     />
   );
 }

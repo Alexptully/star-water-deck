@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { Logo, logoPointOnStage } from "@/components/brand/Logo";
 import { Wordmark } from "@/components/brand/Wordmark";
@@ -17,10 +18,10 @@ export const NAME_LOGO = { left: 230, top: 230, size: 580 };
  */
 export const STORY_LINE = { left: 120, top: 380 };
 /** Where the traveling star lands at the end of “Reborn”, and when (it arrives with the word). */
-export const REBORN_STAR = { x: 1000, y: 635, size: 56, delay: 1.45 };
+export const REBORN_STAR = { x: 1000, y: 635, size: 56, delay: 1.65 };
 
 /** When each part of the reframe happens, in seconds after the slide comes in. */
-const REFRAME = { oldOut: 0.25, recycledIn: 0.5, strike: 1.0, reborn: 1.3 };
+const REFRAME = { oldOut: 0.25, recycledIn: 0.5, strike: 1.0, crossedOut: 1.5, reborn: 1.5 };
 
 export function YearSlide() {
   return (
@@ -134,6 +135,16 @@ function Focus({ children, className, delay, out = false }: { children: string; 
   );
 }
 
+/** Steps a word back once it has been struck out, so the line through it stands out. */
+function Fade({ children, to, delay }: { children: ReactNode; to: number; delay: number }) {
+  const still = useStill();
+  return (
+    <motion.div initial={still ? false : { opacity: 1 }} animate={{ opacity: to }} transition={timing(still, 0.5, delay, ease.drawn)}>
+      {children}
+    </motion.div>
+  );
+}
+
 /** A warm light that opens behind “Reborn”, the way a new star lights the cloud it was born in. */
 function Bloom() {
   const still = useStill();
@@ -159,11 +170,13 @@ export function ReframeSlide() {
         <Focus out delay={REFRAME.oldOut} className="type-display absolute top-0 left-0 whitespace-nowrap text-star">
           {quoted(nickname.phrase)}
         </Focus>
-        <div className="relative inline-block">
-          <Focus delay={REFRAME.recycledIn} className="type-display text-star-faint">
-            {reframe.oldWord}
-          </Focus>
-          <Strike delay={REFRAME.strike} className="bg-star-muted" />
+        <div className="type-display relative inline-block">
+          <Fade to={0.5} delay={REFRAME.crossedOut}>
+            <Focus delay={REFRAME.recycledIn} className="type-display text-star-faint">
+              {reframe.oldWord}
+            </Focus>
+          </Fade>
+          <Strike delay={REFRAME.strike} className="bg-pink shadow-strike" />
         </div>
       </div>
       <div className="relative mt-4">
