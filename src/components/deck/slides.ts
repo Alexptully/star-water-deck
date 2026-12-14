@@ -1,16 +1,6 @@
 import { logoPointOnStage } from "@/components/brand/Logo";
 import { LENS_BOX } from "@/components/brand/LensDiagram";
-import {
-  AppendixSlide,
-  BottleBuildSlide,
-  BrandSlide,
-  ContestDetailSlide,
-  LabelPanelsSlide,
-  MediaPlanSlide,
-  PersonaDetailSlide,
-  SourcesSlide,
-  TeamSlide,
-} from "@/components/slides/AppendixSlides";
+import { AppendixSlide, BottleBuildSlide, BrandSlide, ContestDetailSlide, LabelPanelsSlide, MediaPlanSlide, PersonaDetailSlide, SecondChancesSlide, SourcesSlide, TeamSlide } from "@/components/slides/AppendixSlides";
 import {
   LaunchSlide,
   PrintSlide,
@@ -102,6 +92,7 @@ const appendixSlides: SlideDefinition[] = [
   { id: "trust", name: "Few drink from the tap", part: "appendix", beats: copy.trust.beats, notes: copy.trust.notes, sourcesByStep: [["mwdSurvey2024"]], glint: [null], sky: 0.25, Content: TrustSlide },
   { id: "personas", name: "Personas in detail", section: "Personas", part: "appendix", beats: copy.personaDetail.beats, notes: copy.personaDetail.notes, sourcesByStep: [["photos"]], glint: [null], sky: 0.2, Content: PersonaDetailSlide },
   { id: "media-plan", name: "Media plan", section: "Placement and launch", part: "appendix", beats: copy.mediaPlan.beats, sourcesByStep: [["la28Dates"]], glint: [null], sky: 0.2, Content: MediaPlanSlide },
+  { id: "second-chances", name: "Second chances into opportunities", part: "appendix", beats: copy.secondChances.beats, glint: [null], sky: 0.2, Content: SecondChancesSlide },
   { id: "contest", name: "How the label contest works", section: "Guerrilla", part: "appendix", beats: copy.contestDetail.beats, sourcesByStep: [["la28Dates"]], glint: [null], sky: 0.2, Content: ContestDetailSlide },
   { id: "bottle-build", name: "How the bottle works", section: "Label", part: "appendix", beats: copy.bottleBuild.beats, sourcesByStep: [["teamPrototype"]], glint: [null], sky: 0.2, Content: BottleBuildSlide },
   { id: "label-panels", name: "Label panels", section: "Label", part: "appendix", beats: copy.labelPanels.beats, sourcesByStep: [["teamPrototype"]], glint: [null], sky: 0.2, Content: LabelPanelsSlide },

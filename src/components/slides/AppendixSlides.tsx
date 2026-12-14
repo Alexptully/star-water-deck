@@ -8,9 +8,9 @@ import { Logo } from "@/components/brand/Logo";
 import { Wordmark } from "@/components/brand/Wordmark";
 import type { CSSProperties } from "react";
 import { GlintMark } from "@/components/deck/Glint";
-import { Reveal } from "@/components/deck/primitives";
+import { Reveal, Words } from "@/components/deck/primitives";
 import { config, hasAsset } from "@/content/config";
-import { appendix, bottleBuild, brand, claire, contestDetail, labelPanels, marisol, mediaPlan, personaDetail, sourcesSlide, teamSlide, type Persona } from "@/content/content";
+import { appendix, bottleBuild, brand, claire, contestDetail, labelPanels, marisol, mediaPlan, personaDetail, secondChances, sourcesSlide, teamSlide, type Persona } from "@/content/content";
 import { sources } from "@/content/sources";
 import { asset } from "@/lib/asset";
 import { places } from "@/lib/la";
@@ -98,6 +98,60 @@ export function MediaPlanSlide() {
           </tbody>
         </table>
       </Reveal>
+    </>
+  );
+}
+
+/** The text color for each pillar's accent: pink for the change a job brings, gold for the star a winner becomes. */
+const PILLAR_ACCENT = { pink: "text-pink", gold: "text-gold" };
+
+/** The deck's four-point star, as a list marker. */
+function StarBullet({ className }: { className: string }) {
+  return (
+    <svg viewBox="-1 -1 2 2" aria-hidden className={`mt-[0.32em] size-[0.8em] shrink-0 ${className}`}>
+      <path d={GLINT_PATH} fill="currentColor" />
+    </svg>
+  );
+}
+
+function Pillar({ pillar, delay }: { pillar: (typeof secondChances.pillars)[number]; delay: number }) {
+  const accent = PILLAR_ACCENT[pillar.accent];
+  return (
+    <Reveal delay={delay} rise={30} className="flex-1">
+      <Card className="h-full px-9 py-8">
+        <p className={`type-label ${accent}`}>{pillar.label}</p>
+        <p className="type-lead mt-1 font-semibold text-star">{pillar.title}</p>
+        <ul className="mt-4 space-y-1.5">
+          {pillar.points.map((point) => (
+            <li key={point} className="type-caption flex gap-4 text-star-muted">
+              <StarBullet className={accent} />
+              {point}
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </Reveal>
+  );
+}
+
+export function SecondChancesSlide() {
+  const { purpose } = secondChances;
+  return (
+    <>
+      <TopHeadline text={secondChances.heading} highlight={["Second", "Chances"]} accent="pink" width={1680} />
+      <div className="absolute inset-x-stage-x top-[320px] flex gap-10">
+        {secondChances.pillars.map((pillar, index) => (
+          <Pillar key={pillar.label} pillar={pillar} delay={0.15 + index * 0.12} />
+        ))}
+      </div>
+      <div className="absolute inset-x-stage-x bottom-[80px] flex items-end gap-16">
+        <Reveal delay={0.4} rise={20} className="max-w-[1120px]">
+          <p className="type-caption text-star-muted">
+            <span className="font-bold text-gold">{purpose.label}</span> {purpose.text}
+          </p>
+        </Reveal>
+        <Words as="p" text={purpose.close} highlight={["shine"]} delay={0.55} className="type-heading ml-auto text-right text-star" />
+      </div>
     </>
   );
 }
