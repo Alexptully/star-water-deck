@@ -34,7 +34,7 @@ export function GlowSlide() {
       <div className="absolute" style={{ left: GLOW_BOTTLE.left, top: GLOW_BOTTLE.top, height: GLOW_BOTTLE.height }}>
         <BottlePicture glowDelay={0} />
       </div>
-      <BottomHeadline text={glow.headline} highlight={["star"]} delay={0.05} aboveSkyline />
+      <BottomHeadline text={glow.headline} highlight={["light", "shine"]} delay={0.05} aboveSkyline />
     </>
   );
 }
@@ -42,7 +42,7 @@ export function GlowSlide() {
 export function LensSlide() {
   return (
     <>
-      <TopHeadline text={lens.headline} highlight={["star"]} width={1200} />
+      <TopHeadline text={lens.headline} accents={{ light: "gold", water: "aqua" }} width={1200} />
       <div className="absolute" style={{ left: LENS_DIAGRAM.left, top: LENS_DIAGRAM.top, width: LENS_DIAGRAM.width }}>
         <LensDiagram className="w-full" delay={0.2} />
       </div>

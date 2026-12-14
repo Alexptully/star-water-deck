@@ -44,7 +44,7 @@ export function JobsSlide({ step }: SlideProps) {
   const showPeople = step >= 1;
   return (
     <>
-      <TopHeadline text={jobs.headline} highlight={["second", "chance"]} accent="pink" width={1500} />
+      <TopHeadline text={jobs.headline} subline={jobs.subline} highlight={["Second", "chances"]} accent="pink" width={1720} />
       <JobsConstellation show={showPeople} />
       {jobs.groups.map((group, index) => {
         const star = JOBS_STARS[index];

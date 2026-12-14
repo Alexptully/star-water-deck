@@ -102,8 +102,8 @@ export const name = {
 /* ---------------------------------------------------------------- The product */
 
 export const glow = {
-  headline: "Hold it up and it shines like a star",
-  beats: [{ say: "Hold it up and it shines", ms: 1800 }],
+  headline: "Hold it to the light. Watch it shine.",
+  beats: [{ say: "Hold it to the light. Watch it shine.", ms: 2400 }],
   notes: [
     "The bottle glows when light hits it. The water-filled dome in the shell works as a lens: it gathers the light and focuses it into the star on the label, so the star lights up. A window, a phone flashlight or a stage light all work, and the LED in its base does the same job on stage.",
     "Hold up the real bottle now, toward the brightest light in the room.",
@@ -112,7 +112,7 @@ export const glow = {
 };
 
 export const lens = {
-  headline: "A water-filled lens focuses light into the star",
+  headline: "Powered by light. Illuminated by water",
   labels: {
     light: "Light",
     lens: "Dome lens",
@@ -123,7 +123,8 @@ export const lens = {
 };
 
 export const popUp = {
-  headline: "Anyone can design a label at our pop-ups",
+  headline: "Every neighborhood has a star",
+  subline: "Design your own label at our pop-ups",
   editions: [
     { place: "boyleHeights", motif: "papel", palette: "lemon" },
     { place: "santaMonica", motif: "wheel", palette: "sky" },
@@ -143,7 +144,7 @@ export type LabelMotif = "papel" | "wheel" | "drum" | "plane" | "towers" | "palm
 export type LabelPalette = "lemon" | "sky" | "gold";
 
 export const vote = {
-  headline: "All of LA votes for the winner",
+  headline: "Designed by LA. Chosen by LA.",
   /**
    * Three designs pinned where they were drawn, each with a card about its designer, spread so no two
    * cards overlap on the map. A mockup of the vote, not results.
@@ -160,7 +161,8 @@ export const vote = {
 /* ---------------------------------------------------------------- The people */
 
 export const jobs = {
-  headline: "Bottled by Angelenos who need a second chance",
+  headline: "Second chances aren't just for water",
+  subline: "Creating employment opportunities for Angelenos",
   /** Who gets the bottling jobs, in the order the stars rise on the slide. */
   groups: ["People in recovery", "Rebuilding after incarceration", "Overcoming homelessness", "Young adults leaving foster care"],
   beats: [
@@ -186,7 +188,7 @@ export const marisol: Persona & { beats: Beat[] } = {
   age: 29,
   place: "boyleHeights",
   work: "Line cook saving for her own food truck",
-  belief: "Won't drink the tap",
+  belief: "Trusts her community",
   details: [
     { label: "Water today", value: "She buys gallon jugs because her family never trusted the tap" },
     { label: "What she needs", value: "Proof from people she knows, not from an agency" },
@@ -201,7 +203,7 @@ export const claire: Persona & { beats: Beat[] } = {
   age: 44,
   place: "santaMonica",
   work: "Creative director at a design studio",
-  belief: "Pays for a story",
+  belief: "Values design with meaning",
   details: [
     { label: "Water today", value: "Premium still and sparkling brands, chosen partly for the bottle" },
     { label: "What she needs", value: "Something worth putting on the table, with a story she can retell" },
@@ -217,8 +219,8 @@ export const claire: Persona & { beats: Beat[] } = {
 export const placementLabels = { where: "Where", when: "When" };
 
 export const printAd = {
-  heading: "Print ad",
-  where: "LA Magazine and Metro bus shelters",
+  heading: "Print Ad",
+  where: "LA Magazine + Metro Bus Shelters",
   when: "From Earth Day, April 22, 2027",
   poster: {
     headline: "Made with stardust",
@@ -228,14 +230,29 @@ export const printAd = {
 };
 
 export const social = {
-  heading: "Social media ad",
-  where: "TikTok and Instagram Reels",
+  heading: "Social Media Ads",
+  where: "TikTok + Instagram Reels",
   when: "Weekly from April 2027",
   story: {
     series: "Take two",
     caption: "Meet Dee. Bottling Star Water was her second chance.",
     handle: "starwater.la",
     sound: "Original sound: Take two",
+  },
+  /** What the app screens around the two finished ads say. The apps show no counts, so no numbers are made up. */
+  apps: {
+    sponsored: "Sponsored",
+    tiktok: {
+      tabs: { following: "Following", forYou: "For You" },
+      hashtags: "#StarWater #SecondChance #LosAngeles",
+      nav: { home: "Home", friends: "Friends", inbox: "Inbox", profile: "Profile" },
+    },
+    instagram: {
+      action: "Learn more",
+      caption: "LA’s own water, purified and reborn. Read the whole story.",
+      more: "more",
+      nav: { home: "Home", search: "Search", post: "New post", reels: "Reels", profile: "Profile" },
+    },
   },
   drop: {
     title: "LA, pick the next label",
@@ -245,7 +262,7 @@ export const social = {
 };
 
 export const makeAStar = {
-  headline: "Sign your label and we make you a star",
+  headline: "Everyone deserves a chance to shine",
   /** A made-up entrant for the mockup. */
   credit: "Designed by Ana Reyes",
   creditLine: "Star Water label contest winner",

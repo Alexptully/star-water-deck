@@ -48,7 +48,7 @@ export function creditOnStage() {
 export function PopUpSlide() {
   return (
     <>
-      <TopHeadline text={popUp.headline} highlight={["pop-ups"]} accent="pink" width={1720} />
+      <TopHeadline text={popUp.headline} subline={popUp.subline} highlight={["star"]} width={1720} />
       <div className="absolute" style={{ left: POPUP_BOX.left, top: POPUP_BOX.top, width: POPUP_BOX.width }}>
         <PopUp className="block w-full" delay={0.1} />
       </div>
@@ -114,11 +114,18 @@ function VotePin({ pin, index }: { pin: VotePinData; index: number }) {
   );
 }
 
+/** Splits a headline after each full stop, so each sentence gets its own line. */
+function sentences(text: string): string[] {
+  return text.split(/(?<=\.) /);
+}
+
 export function VoteSlide() {
   return (
     <>
-      <div className="absolute top-0 bottom-0 left-stage-x flex max-w-[640px] items-center">
-        <Words text={vote.headline} highlight={["winner"]} accent="aqua" className="type-title text-star" delay={0.1} />
+      <div className="absolute top-0 bottom-0 left-stage-x flex max-w-[820px] flex-col justify-center pt-[260px]">
+        {sentences(vote.headline).map((sentence, index) => (
+          <Words key={sentence} as={index === 0 ? "h2" : "p"} text={sentence} highlight={["Chosen"]} accent="aqua" className="type-title whitespace-nowrap text-star" delay={0.1 + index * 0.2} />
+        ))}
       </div>
       <div className="absolute" style={{ left: VOTE_MAP.left, top: VOTE_MAP.top, width: VOTE_MAP.width }}>
         <LaMap className="block w-full" delay={0} tone="bold" />
@@ -136,7 +143,7 @@ export function SignSlide() {
   return (
     <>
       <div className="absolute top-0 bottom-0 left-stage-x flex max-w-[720px] items-center">
-        <Words text={makeAStar.headline} highlight={["star"]} className="type-title text-star" delay={0.1} />
+        <Words text={makeAStar.headline} highlight={["shine"]} className="type-title text-star" delay={0.1} />
       </div>
       <Reveal delay={0.05} rise={30} className="absolute" style={{ left: SIGNED_LABEL.left, top: SIGNED_LABEL.top, width: SIGNED_LABEL.width }}>
         <LabelArt
