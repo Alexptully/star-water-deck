@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { useStill } from "@/components/deck/primitives";
 import type { LabelMotif, LabelPalette } from "@/content/content";
+import { asset } from "@/lib/asset";
 import { ease, paced } from "@/lib/motion";
 import { northStarPath, sparklePath, starPath } from "@/lib/shapes";
 
@@ -95,6 +96,8 @@ function Motif({ motif, palette }: { motif: LabelMotif; palette: LabelPalette })
 }
 
 type LabelArtProps = {
+  /** A finished design (an image path) to show in place of the drawn panel. */
+  art?: string;
   palette?: LabelPalette;
   motif?: LabelMotif;
   /** Neighborhood name, set in a pill at the bottom of the panel. */
@@ -163,20 +166,10 @@ function sizeOf(width?: number, height?: number) {
   return { width, height: height ?? (width * PANEL.height) / PANEL.width };
 }
 
-export function LabelArt(props: LabelArtProps) {
-  const { palette, motif, showWindow, framed } = { ...labelDefaults, ...props };
-  const { edition, credit, creditDelay = 0, x, y, width, height, fit, className } = props;
+/** The drawn panel: paper, comets, stars and sparkles, the neighborhood motif and the star window. */
+function DrawnPanel({ palette, motif, showWindow }: { palette: LabelPalette; motif: LabelMotif; showWindow: boolean }) {
   return (
-    <svg
-      viewBox={`0 0 ${PANEL.width} ${PANEL.height}`}
-      x={x}
-      y={y}
-      {...sizeOf(width, height)}
-      preserveAspectRatio={fit === "slice" ? "xMidYMid slice" : "xMidYMid meet"}
-      className={className}
-      role="img"
-      aria-label={`${edition ?? "Star Water"} label panel`}
-    >
+    <>
       <rect width={PANEL.width} height={PANEL.height} fill={PAPER} />
       {comets.map((d) => (
         <path key={d} d={d} fill="none" stroke={INK} strokeWidth={6} />
@@ -189,6 +182,29 @@ export function LabelArt(props: LabelArtProps) {
       ))}
       <Motif motif={motif} palette={palette} />
       {showWindow && <path d={northStarPath(479, 385, 300, { short: 0.55, inner: 0.2 })} fill="none" stroke="var(--color-cut)" strokeWidth={6} />}
+    </>
+  );
+}
+
+export function LabelArt(props: LabelArtProps) {
+  const { palette, motif, showWindow, framed } = { ...labelDefaults, ...props };
+  const { art, edition, credit, creditDelay = 0, x, y, width, height, fit, className } = props;
+  return (
+    <svg
+      viewBox={`0 0 ${PANEL.width} ${PANEL.height}`}
+      x={x}
+      y={y}
+      {...sizeOf(width, height)}
+      preserveAspectRatio={fit === "slice" ? "xMidYMid slice" : "xMidYMid meet"}
+      className={className}
+      role="img"
+      aria-label={`${edition ?? "Star Water"} label panel`}
+    >
+      {art ? (
+        <image href={asset(art)} width={PANEL.width} height={PANEL.height} preserveAspectRatio="xMidYMid slice" />
+      ) : (
+        <DrawnPanel palette={palette} motif={motif} showWindow={showWindow} />
+      )}
       <NameTag credit={credit} edition={edition} delay={creditDelay} />
       {framed && <rect x={4} y={4} width={PANEL.width - 8} height={PANEL.height - 8} fill="none" stroke={INK} strokeWidth={8} />}
     </svg>

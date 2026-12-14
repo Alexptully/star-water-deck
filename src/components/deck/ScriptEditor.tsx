@@ -196,7 +196,6 @@ export function ScriptEditor({ open, script, onClose, onNotice }: ScriptEditorPr
         >
           <Toolbar script={script} totalMs={totalMs} onCopy={copy} onClose={onClose} />
           <div className="mx-auto max-w-5xl px-8 pt-4 pb-16">
-            <p className="py-4 text-ink-muted">{`1. The film plays for ${config.hookVideoSeconds} s with nobody talking. ${slides.find(isScripted)?.speaker ?? "The first speaker"} starts on "2032".`}</p>
             {turnsOf(slides).map((turn) => (
               <TurnBlock key={`${turn.speaker}-${turn.slides[0].slide.id}`} script={script} turn={turn} slides={slides} />
             ))}

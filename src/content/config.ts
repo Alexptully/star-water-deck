@@ -9,6 +9,8 @@
  * a "post" is a feed picture of any shape, shown whole under the account name. A video needs a `poster`
  * frame for the print version, and can open at `startAt` seconds so a short slide lands on a good moment.
  */
+import type { ContestLabelId } from "./content";
+
 export type SocialAd = { src: string; format: "reel" | "post"; poster?: string; startAt?: number };
 
 export const config = {
@@ -32,20 +34,22 @@ export const config = {
   ] as Array<{ name: string; status: string; star: "shining" | "dazed" | "flickering" | "dim"; seeingStars: number }>,
 
   /**
-   * Who says which part of the pitch, in order: one turn each, listed by the slides that person speaks
-   * over. The notes panel (N) shows the speaker beside every line. Nobody talks over the film.
+   * Who says which part of the pitch, in order, listed by the slides each turn covers. Matt opens over the
+   * film (or the drawn opening that stands in for it) and closes. The notes panel (N) shows the speaker
+   * beside every line and names the next one at each handoff.
    */
   lineup: [
-    { name: "Sophie", slides: ["year", "nickname", "reframe", "name"] },
-    { name: "Alex", slides: ["glow", "lens", "jobs"] },
-    { name: "Riya", slides: ["marisol", "claire", "print", "social"] },
-    { name: "Jake", slides: ["popup", "vote", "star"] },
-    { name: "Matt", slides: ["launch", "close", "end"] },
+    { name: "Matt", slides: ["film", "ignite", "burst", "reborn", "oxygen", "stardust"] },
+    { name: "Riya", slides: ["year", "nickname", "reframe", "name"] },
+    { name: "Alex", slides: ["glow", "lens"] },
+    { name: "Sophie", slides: ["jobs", "marisol", "claire"] },
+    { name: "Jake", slides: ["print", "social", "popup", "vote", "star", "launch"] },
+    { name: "Matt", slides: ["close", "end", "team"] },
   ] as Array<{ name: string; slides: string[] }>,
 
   /**
-   * The opening film (the star life cycle, music only, with its own captions). It plays as the first
-   * slide and replaces the five drawn opening slides. Set it to "" to use the drawn opening instead.
+   * The opening film (the star life cycle, with music and its own captions; Matt talks over it). It plays
+   * as the first slide and replaces the five drawn opening slides. Set it to "" to use the drawn opening.
    */
   hookVideo: "/team/star-lifecycle.mp4",
   hookVideoSeconds: 11.5,
@@ -63,8 +67,16 @@ export const config = {
       { src: "/team/social-ad-film.mp4", format: "reel", poster: "/team/social-ad-film-poster.jpg", startAt: 1.5 },
       { src: "/team/social-ad-breaking.jpg", format: "post" },
     ] as [SocialAd, SocialAd],
-    /** Label slide: the flat front label panel (95.8 by 77.0 mm). */
-    labelFront: "",
+    /**
+     * The label contest: the three finished front-panel designs from our Figma board (95.8 by 77.0 mm, with
+     * the star cut out). They show on the pop-up pinboard, on the vote map and, for the winner, signed.
+     * Leave one empty to draw a stand-in.
+     */
+    contestLabels: {
+      claireGi: "/team/label-claire-gi.webp",
+      graceBishara: "/team/label-grace-bishara.webp",
+      renzoOgami: "/team/label-renzo-ogami.webp",
+    } satisfies Record<ContestLabelId, string>,
     /** Bottle slides and appendix: a photo of the real glowing prototype, ideally lit from behind on black. */
     bottlePhoto: "",
     /**

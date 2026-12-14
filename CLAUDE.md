@@ -9,7 +9,7 @@ A web slide deck for the IYA Innovators Forum, Prompt 4 (Pando and the Metropoli
 - Next.js (App Router, static export) with TypeScript and Tailwind CSS v4
 - `motion` for animation
 - Phosphor Icons (`@phosphor-icons/react`), not lucide and not emojis
-- All slide copy, stats, sources and chart data live in one content file (`src/content/content.ts`). All team placeholders and swappable assets (team names, the intro film, the bottle renders, the persona photos, the finished print ads, social ads, label and a photo of the prototype) live in one config file (`src/content/config.ts`). Sources live in `src/content/sources.ts`.
+- All slide copy, stats, sources and chart data live in one content file (`src/content/content.ts`). All team placeholders and swappable assets (team names, the intro film, the bottle renders, the persona photos, the finished print ads, social ads, the contest labels and a photo of the prototype) live in one config file (`src/content/config.ts`). Sources live in `src/content/sources.ts`.
 
 The visual reference is the Standard Physics deck: one full-bleed stage, huge display type, drawn SVG diagrams that animate in, paper grain, a neutral palette with one accent, and fine-print sources.
 
@@ -41,10 +41,10 @@ The pitch is a one-minute, Pecha Kucha-style talk: a new slide every one to thre
 
 - Every slide has `beats` in `content.ts`, one per build step: `say` is the line to speak and `ms` is how long auto-present holds it. Re-time a beat at about 3 words a second when you change its line.
 - The A key starts auto-present. It stops by itself at the end of the pitch and never runs into the appendix. The notes panel (N) shows the line to say now, the next line and the running total. Keep the pitch beats under 60 seconds in total.
-- Five of us speak, one turn each (`lineup` in `config.ts`): Sophie, Alex, Riya, Jake, then Matt. The notes panel shows who says each line and names the next speaker at a handoff. If you move a slide, check that its turn still makes sense.
+- Five of us speak (`lineup` in `config.ts`): Matt over the film, then Riya, Alex, Sophie and Jake, and Matt again to close. The notes panel shows who says each line and names the next speaker at a handoff. If you move a slide, check that its turn still makes sense.
 - The S key opens the script editor (`ScriptEditor.tsx`, `script.ts`, `useScript.ts`). Edits save to the browser's local storage and override `content.ts` lines and `lineup` speakers in the notes panel and auto-present only, never the slides themselves. A saved script that no longer fits a slide (a different number of lines) falls back to the built-in lines for that slide. The code in `content.ts` stays the source of truth for everyone.
-- The first 11.5 seconds are the team's star life-cycle film (`config.hookVideo`, `public/team/star-lifecycle.mp4`, music only with its own captions). Five drawn opening slides tell the same story and play instead when `hookVideo` is empty. Their beats must add up to `hookVideoSeconds`, so switching between them never changes the minute.
-- Slides after the appendix divider are for questions and are not timed.
+- The first 11.5 seconds are the team's star life-cycle film (`config.hookVideo`, `public/team/star-lifecycle.mp4`, with music and its own captions). Matt talks over it in three beats, each timed to a moment in the film. Five drawn opening slides tell the same story and play instead when `hookVideo` is empty. Their beats must add up to `hookVideoSeconds`, so switching between them never changes the minute.
+- The pitch ends on "How is everyone?" (the team slide), and auto-present stops there. Slides after the appendix divider are for questions and are not timed.
 
 ## General
 

@@ -55,7 +55,8 @@ const videoSlide: SlideDefinition = {
   id: "film",
   name: copy.hookVideo.title,
   part: "pitch",
-  beats: [{ say: copy.hookVideo.say, ms: config.hookVideoSeconds * 1000 }],
+  beats: copy.hookVideo.beats,
+  notes: copy.hookVideo.notes,
   glint: [null],
   sky: 0,
   Content: HookVideoSlide,
@@ -84,6 +85,7 @@ const pitch: SlideDefinition[] = [
   { id: "launch", name: "Placement and launch", section: "Placement and launch", part: "pitch", beats: copy.launch.beats, sourcesByStep: [["pandoBrief", "la28Dates", "mwdPureWater"]], glint: [{ x: milestoneX(0), y: TIMELINE.y, size: 40 }], sky: 0.4, Content: LaunchSlide },
   { id: "close", name: "A second chance", part: "pitch", beats: copy.close.beats, glint: [at(bottleLensOnStage(CLOSE_BOTTLE), 52)], sky: 0.7, Content: CloseSlide },
   { id: "end", name: "Made with stardust", part: "pitch", beats: copy.end.beats, glint: [logoTip(END_LOGO, 40)], sky: 0.9, Content: EndSlide },
+  { id: "team", name: "How is everyone", part: "pitch", beats: copy.teamSlide.beats, glint: [null], sky: 0.3, Content: TeamSlide },
 ];
 
 /* ---------------------------------------------------------------- Appendix (auto-present stops before it) */
@@ -100,7 +102,6 @@ const appendixSlides: SlideDefinition[] = [
   { id: "bottle-build", name: "How the bottle works", section: "Label", part: "appendix", beats: copy.bottleBuild.beats, sourcesByStep: [["teamPrototype"]], glint: [null], sky: 0.2, Content: BottleBuildSlide },
   { id: "label-panels", name: "Label panels", section: "Label", part: "appendix", beats: copy.labelPanels.beats, sourcesByStep: [["teamPrototype"]], glint: [null], sky: 0.2, Content: LabelPanelsSlide },
   { id: "brand", name: "The mark", section: "Title treatment", part: "appendix", beats: copy.brand.beats, notes: [copy.brand.typeface], glint: [null], sky: 0.2, Content: BrandSlide },
-  { id: "team", name: "How is everyone", part: "appendix", beats: copy.teamSlide.beats, glint: [null], sky: 0.3, Content: TeamSlide },
   { id: "sources", name: "Sources", part: "appendix", beats: copy.sourcesSlide.beats, glint: [null], sky: 0.2, Content: SourcesSlide },
 ];
 

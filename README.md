@@ -32,12 +32,12 @@ Download `star-water-deck.html` from the latest release (or build it, below) and
 
 ## The minute
 
-- **0 to 11.5 s:** our star life-cycle film (music only, with its own captions). Let it play and start talking on 2032. If the film is switched off, a drawn version tells the same story in the same time.
-- **11.5 to 21.5 s, Sophie:** the problem (2032 and "sewer water"), the turn from recycled to reborn, and the name.
-- **21.5 to 31 s, Alex:** the glowing bottle (hold up the real one) and the second-chance jobs.
-- **31 to 42.5 s, Riya:** the two personas, then the print and social ads.
-- **42.5 to 49.5 s, Jake:** the label pop-ups where anyone can submit and sign a design (our guerrilla approach).
-- **49.5 to 57 s, Matt:** the launch plan, then the close.
+- **0 to 11.5 s, Matt:** our star life-cycle film. Matt says three lines over it, each starting on a moment in the film: the star bursting (about 2 seconds in), its elements scattering, and the water and bottle appearing (about 8 seconds in). If the film is switched off, a drawn version tells the same story in the same time.
+- **11.5 to 20 s, Riya:** 2032, "sewer water", the turn from recycled to reborn, and the name.
+- **20 to 25.5 s, Alex:** the glowing bottle (hold up the real one) and how its water focuses light into the star.
+- **25.5 to 36 s, Sophie:** the second-chance jobs and the two personas.
+- **36 to 50.5 s, Jake:** the print and social ads, the label pop-ups, LA's vote, the signed winner and the plan for LA28.
+- **50.5 to 57.5 s, Matt:** the close, the final logo, and "How is everyone?" as the last slide while the stars spin.
 
 The 13% tap-water survey slide now sits in the appendix for questions.
 
@@ -70,12 +70,16 @@ Put the file in `public/team/`, then set its path in `config.ts`:
 | `hookVideo` | The opening film, as an `.mp4` (already set to `/team/star-lifecycle.mp4`). Set `hookVideoSeconds` to its length. Set `hookVideo` to `""` to use the drawn opening. |
 | `art.printAds` | The two print ads (portrait, 2 by 3): `shelter` for the bus shelter case, `magazine` for the page beside it |
 | `art.socialAds` | One finished social ad per phone (already set, see below): a `reel` fills the screen, a `post` is a feed picture shown whole |
-| `art.labelFront` | The flat front label panel |
+| `art.contestLabels` | The three finished label designs for the contest slides (already set, see below) |
 | `art.bottlePhoto` | A photo of the glowing prototype, ideally lit from behind on black |
 | `art.bottle` | The two bottle renders every slide uses, lit and unlit (already set, see below) |
 | `art.personaPhotos` | A portrait for each persona, 5 wide by 6 tall (already set, see below) |
 
-Example, inside `art`: `labelFront: "/team/label-front.png",`
+Example, inside `art`: `bottlePhoto: "/team/prototype.jpg",`
+
+### The contest labels
+
+The pop-up, vote and winner slides show the three finished front-panel designs from our STAR WATER Figma board, credited as they are there: Claire Gi, 18, UCLA (`label-claire-gi.webp`); Grace Bishara, 19, USC (`label-grace-bishara.webp`); and Renzo Ogami, 27, Culver City (`label-renzo-ogami.webp`). They were captured from the board at their full size (790 by 648). Grace Bishara's design wins in the mockup; to change the winner, move `winner: true` in `vote.pins` in `content.ts` and update `makeAStar.credit`.
 
 ### The bottle and the people
 
