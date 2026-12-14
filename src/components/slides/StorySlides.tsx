@@ -1,16 +1,26 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Logo } from "@/components/brand/Logo";
+import { Logo, logoPointOnStage } from "@/components/brand/Logo";
 import { Wordmark } from "@/components/brand/Wordmark";
-import { CountUp, Reveal, Strike, useStill } from "@/components/deck/primitives";
+import { CountUp, Reveal, Strike, timing, useStill } from "@/components/deck/primitives";
 import { nickname, reframe, trust, year } from "@/content/content";
-import { ease } from "@/lib/motion";
+import { duration, ease } from "@/lib/motion";
 
 /** The tap-habits bar on the trust slide: one bar across the stage, each habit's share in proportion. */
 export const HABITS_BAR = { left: 120, top: 700, width: 1680, height: 72, gap: 6 };
 /** Where the logo sits on the name slide. */
 export const NAME_LOGO = { left: 230, top: 230, size: 580 };
+/**
+ * The line that “Sewer water” stands on. The reframe slide starts with the phrase on the same line,
+ * so it can turn into “Recycled” in place.
+ */
+export const STORY_LINE = { left: 120, top: 380 };
+/** Where the traveling star lands at the end of “Reborn”, and when (it arrives with the word). */
+export const REBORN_STAR = { x: 1000, y: 635, size: 56, delay: 1.45 };
+
+/** When each part of the reframe happens, in seconds after the slide comes in. */
+const REFRAME = { oldOut: 0.25, recycledIn: 0.5, strike: 1.0, reborn: 1.3 };
 
 export function YearSlide() {
   return (
@@ -18,7 +28,7 @@ export function YearSlide() {
       <Reveal blur rise={40}>
         <CountUp from={year.countFrom} to={year.year} className="type-mega block text-star" />
       </Reveal>
-      <Reveal delay={0.35} className="mt-10 max-w-[1150px]">
+      <Reveal delay={0.35} className="mt-10 max-w-[1300px]">
         <p className="type-lead text-star-muted">{year.caption}</p>
       </Reveal>
     </div>
@@ -27,18 +37,19 @@ export function YearSlide() {
 
 export function NicknameSlide() {
   return (
-    <div className="absolute inset-0 flex flex-col justify-center px-stage-x pb-10">
-      <Reveal rise={20}>
+    <div className="absolute" style={STORY_LINE}>
+      <Reveal rise={20} className="absolute bottom-full mb-6 whitespace-nowrap">
         <p className="type-lead text-star-muted">{nickname.caption}</p>
       </Reveal>
-      <Reveal delay={0.25} rise={30} className="mt-8">
-        <p className="type-display relative inline-block text-star">
-          {`“${nickname.phrase}”`}
-          <Strike delay={0.95} className="bg-gold" />
-        </p>
+      <Reveal delay={0.25} rise={30}>
+        <p className="type-display whitespace-nowrap text-star">{quoted(nickname.phrase)}</p>
       </Reveal>
     </div>
   );
+}
+
+function quoted(phrase: string): string {
+  return `“${phrase}”`;
 }
 
 const habitTotal = trust.habits.reduce((sum, habit) => sum + habit.share, 0);
@@ -105,29 +116,92 @@ export function TrustSlide() {
   );
 }
 
+/** Text that comes into focus (or goes out of focus), like eyes adjusting to see a thing differently. */
+function Focus({ children, className, delay, out = false }: { children: string; className: string; delay: number; out?: boolean }) {
+  const still = useStill();
+  const sharp = { opacity: 1, filter: "blur(0px)" };
+  const soft = { opacity: 0, filter: "blur(14px)" };
+  return (
+    <motion.p
+      aria-hidden={out}
+      className={className}
+      initial={still ? false : out ? sharp : soft}
+      animate={out ? soft : sharp}
+      transition={timing(still, 0.55, delay, ease.sweep)}
+    >
+      {children}
+    </motion.p>
+  );
+}
+
+/** A warm light that opens behind “Reborn”, the way a new star lights the cloud it was born in. */
+function Bloom() {
+  const still = useStill();
+  return (
+    <motion.div
+      aria-hidden
+      className="bloom-gold pointer-events-none absolute top-[-140px] left-[-260px] h-[540px] w-[1500px]"
+      initial={still ? false : { opacity: 0, scale: 0.5 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={timing(still, duration.slow, REFRAME.reborn, ease.drawn)}
+    />
+  );
+}
+
+/**
+ * “Sewer water” goes out of focus and “Recycled” (what the water was) sharpens in its place and is
+ * struck out. Then “Reborn” (what it can become) rises in gold as the star comes back.
+ */
 export function ReframeSlide() {
   return (
-    <div className="absolute inset-0 flex flex-col justify-center px-stage-x pb-10">
-      <Reveal rise={20}>
-        <p className="type-display relative inline-block text-star-faint">
-          {reframe.oldWord}
-          <Strike delay={0.35} className="bg-star-muted" />
-        </p>
-      </Reveal>
-      <Reveal delay={0.7} rise={60}>
-        <p className="type-hero mt-4 text-gold">{reframe.newWord}</p>
-      </Reveal>
+    <div className="absolute" style={STORY_LINE}>
+      <div className="relative">
+        <Focus out delay={REFRAME.oldOut} className="type-display absolute top-0 left-0 whitespace-nowrap text-star">
+          {quoted(nickname.phrase)}
+        </Focus>
+        <div className="relative inline-block">
+          <Focus delay={REFRAME.recycledIn} className="type-display text-star-faint">
+            {reframe.oldWord}
+          </Focus>
+          <Strike delay={REFRAME.strike} className="bg-star-muted" />
+        </div>
+      </div>
+      <div className="relative mt-4">
+        <Bloom />
+        <Reveal delay={REFRAME.reborn} rise={60} className="relative">
+          <p className="type-hero text-gold">{reframe.newWord}</p>
+        </Reveal>
+      </div>
     </div>
+  );
+}
+
+const logoTipInBox = (() => {
+  const tip = logoPointOnStage(NAME_LOGO);
+  return `${tip.x - NAME_LOGO.left}px ${tip.y - NAME_LOGO.top}px`;
+})();
+
+/** The logo opens out of the star's tip, where the traveling star lands, as the mark draws itself. */
+function LogoFromStar() {
+  const still = useStill();
+  return (
+    <motion.div
+      className="absolute"
+      style={{ left: NAME_LOGO.left, top: NAME_LOGO.top, width: NAME_LOGO.size, height: NAME_LOGO.size }}
+      initial={still ? false : { clipPath: `circle(0px at ${logoTipInBox})` }}
+      animate={{ clipPath: `circle(${NAME_LOGO.size * 1.3}px at ${logoTipInBox})` }}
+      transition={timing(still, duration.draw, 0.3, ease.drawn)}
+    >
+      <Logo className="h-full w-full" delay={0.3} />
+    </motion.div>
   );
 }
 
 export function NameSlide() {
   return (
     <>
-      <div className="absolute" style={{ left: NAME_LOGO.left, top: NAME_LOGO.top, width: NAME_LOGO.size, height: NAME_LOGO.size }}>
-        <Logo className="h-full w-full" />
-      </div>
-      <Reveal delay={0.55} rise={40} className="absolute top-[300px] left-[930px]">
+      <LogoFromStar />
+      <Reveal delay={0.85} rise={40} className="absolute top-[300px] left-[930px]">
         <Wordmark size="hero" />
       </Reveal>
     </>

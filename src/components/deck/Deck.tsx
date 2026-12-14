@@ -3,7 +3,7 @@
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { duration, ease } from "@/lib/motion";
-import { glintForStep, holdMs, lastGlint, stepCount, type SlideDefinition } from "./deckTypes";
+import { glintForStep, holdMs, lastGlint, stepCount, type SlideDefinition, type SlideEntry } from "./deckTypes";
 import { Glint } from "./Glint";
 import { NotesPanel } from "./NotesPanel";
 import { ScriptEditor } from "./ScriptEditor";
@@ -62,6 +62,19 @@ function useAutoPresent(index: number, step: number, goTo: (index: number) => vo
   return { running, toggle, finish, toast, say };
 }
 
+/**
+ * How a slide comes in and the old one goes out. AnimatePresence hands the incoming slide's entry to
+ * the outgoing one too, so a "continue" slide also softens the exit of the slide before it.
+ */
+const sectionMotion = {
+  hidden: (entry: SlideEntry = "fresh") => (entry === "continue" ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }),
+  shown: { opacity: 1, scale: 1, transition: { duration: 0.9, ease: ease.drawn } },
+  gone: (entry: SlideEntry = "fresh") =>
+    entry === "continue"
+      ? { opacity: 0, transition: { duration: duration.quick, ease: ease.exit } }
+      : { opacity: 0, scale: 1.07, filter: "blur(10px)", transition: { duration: duration.exit + 0.06, ease: ease.exit } },
+};
+
 type StageProps = { index: number; step: number; ready: boolean; scale: number | null };
 
 /** The 1080p stage: deep space, the film's planets and skyline, the current slide, the traveling star and the grain. */
@@ -73,15 +86,17 @@ function Stage({ index, step, ready, scale }: StageProps) {
       <Sky level={slide.sky ?? 0.5} index={index} />
       <Planets spots={slide.planets} />
       <Skyline show={slide.skyline ?? false} />
-      <AnimatePresence initial={false}>
+      <AnimatePresence initial={false} custom={slide.entry}>
         {ready && (
           <motion.section
             key={slide.id}
             aria-label={`Slide ${index + 1} of ${slides.length}: ${slide.name}`}
             className="absolute inset-0"
-            initial={{ scale: 0.94, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1, transition: { duration: 0.9, ease: ease.drawn } }}
-            exit={{ opacity: 0, scale: 1.07, filter: "blur(10px)", transition: { duration: duration.exit + 0.06, ease: ease.exit } }}
+            custom={slide.entry}
+            variants={sectionMotion}
+            initial="hidden"
+            animate="shown"
+            exit="gone"
           >
             <slide.Content step={step} />
           </motion.section>

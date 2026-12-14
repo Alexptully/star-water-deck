@@ -52,13 +52,13 @@ export const year = {
   /** Start-up year for Pure Water Southern California (MWD fact sheet) and the brief's 2032 date. */
   year: 2032,
   countFrom: 2026,
-  caption: "By 2032, purified wastewater could reach Southern California’s taps.",
+  caption: "Purified wastewater could reach Southern California’s taps.",
   beats: [{ say: "By 2032, Southern California will drink purified wastewater,", ms: 2800 }],
 };
 
 export const nickname = {
   phrase: "Sewer water",
-  caption: "What most people picture first",
+  caption: "But what comes to mind?",
   beats: [{ say: "but people hear “sewer water” and tune out,", ms: 2200 }],
   notes: ["The brief calls this the \"toilet to tap\" barrier: people picture sewage before they hear anything about purification."],
 };
@@ -86,13 +86,13 @@ export const trust = {
 export const reframe = {
   oldWord: "Recycled",
   newWord: "Reborn",
-  beats: [{ say: "So, like the stars in the film, it's reborn,", ms: 2500 }],
+  beats: [{ say: "So, like the stars in the film, it's reborn,", ms: 3000 }],
 };
 
 export const name = {
   wordmark: "Star",
   wordmarkSmall: "water",
-  beats: [{ say: "and we named it Star Water.", ms: 1600 }],
+  beats: [{ say: "and we named it Star Water.", ms: 2000 }],
   notes: [
     "The mark is the team's SW monogram from Figma: the W points like a star, the S orbits it, and a four-point star rises behind both.",
     "“Water” stays tiny, the way Liquid Death sets “mountain water” under its name.",

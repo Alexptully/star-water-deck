@@ -15,7 +15,7 @@ export function useStill(): boolean {
 }
 
 /** Collapses a transition to nothing in still mode, so print shows each animation finished. */
-function timing(still: boolean, seconds: number, delay = 0, curve: readonly number[] = ease.drawn) {
+export function timing(still: boolean, seconds: number, delay = 0, curve: readonly number[] = ease.drawn) {
   return still ? { duration: 0, delay: 0 } : { duration: seconds, delay, ease: curve as [number, number, number, number] };
 }
 
