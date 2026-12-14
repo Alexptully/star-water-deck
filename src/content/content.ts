@@ -284,7 +284,7 @@ export const end = {
 export const appendix = {
   heading: "Appendix",
   line: "The detail behind the minute",
-  contents: ["Personas", "Media plan", "Label contest", "How the bottle glows", "Label panels", "Brand", "Team", "Sources"],
+  contents: ["Personas", "Media plan", "Label contest", "How the bottle glows", "Label panels", "Brand", "How is everyone", "Sources"],
   beats: [{ say: "The appendix holds the detail for questions.", ms: 3000 }],
 };
 
@@ -396,8 +396,8 @@ export const brand = {
 };
 
 export const teamSlide = {
-  heading: "Who made what",
-  beats: [{ say: "Five of us built it.", ms: 3000 }],
+  heading: "How is everyone?",
+  beats: [{ say: "Five of us built it, and here's how we're holding up.", ms: 3000 }],
 };
 
 export const sourcesSlide = {

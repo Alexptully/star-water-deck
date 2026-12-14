@@ -256,6 +256,26 @@
   animation: spin 60s linear infinite;
 }
 
+/*
+ * The little stars that circle a concussed teammate's star on the team slide. Each one travels a flat ring
+ * (its offset-path) from its own starting point, so they stay spread out, and in print, where the animation
+ * is off.
+ */
+@keyframes orbit-ring {
+  from {
+    offset-distance: var(--orbit-start);
+  }
+  to {
+    offset-distance: calc(var(--orbit-start) + 100%);
+  }
+}
+
+.orbit-dizzy {
+  offset-rotate: 0deg;
+  offset-distance: var(--orbit-start);
+  animation: orbit-ring 3.5s linear infinite;
+}
+
 /* Print: one landscape page per slide or build step, animations at their end state. */
 @page {
   size: 1920px 1080px;
@@ -273,7 +293,8 @@
   .twinkle,
   .breathe,
   .float,
-  .spin-slow {
+  .spin-slow,
+  .orbit-dizzy {
     animation: none;
   }
 }
