@@ -1,10 +1,10 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useEffect, useRef, type CSSProperties } from "react";
-import { DrawPath, Pop, useStill } from "@/components/deck/primitives";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { DrawPath, Pop, Reveal, useStill } from "@/components/deck/primitives";
 import { config } from "@/content/config";
-import { burst, ignite, oxygen, reborn, stardust } from "@/content/content";
+import { burst, hookVideo, ignite, oxygen, reborn, stardust } from "@/content/content";
 import { asset } from "@/lib/asset";
 import { ease, paced, pacedSpring } from "@/lib/motion";
 import { sparklePath } from "@/lib/shapes";
@@ -237,8 +237,22 @@ function play(element: HTMLVideoElement) {
  * The team's star life-cycle film, when it is set in config. It holds on its first frame
  * until the presenter starts (A or a click), then plays from the top; arriving on it later plays at once.
  */
+/**
+ * Our names come up on the dark ground under the film's last title ("Every drop of water is already
+ * stardust"), centered under it, once the film reaches that title. They stay up until the slide changes.
+ */
+const CREDITS = { atSecond: 9.3, left: 760, top: 950, width: 1100 };
+
+/** Everyone in the lineup, once each, in the order we speak: "Matt, Riya, Alex, Sophie and Jake". */
+function teamNames(): string {
+  const names = [...new Set(config.lineup.map((turn) => turn.name))];
+  return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+}
+
 export function HookVideoSlide() {
   const video = useRef<HTMLVideoElement>(null);
+  const still = useStill();
+  const [reachedTitle, setReachedTitle] = useState(false);
 
   useEffect(() => {
     const element = video.current;
@@ -260,13 +274,25 @@ export function HookVideoSlide() {
   }, []);
 
   return (
-    <video
-      ref={video}
-      src={asset(config.hookVideo)}
-      className="absolute inset-0 h-full w-full bg-night object-cover"
-      playsInline
-      preload="auto"
-      aria-label="The life of a star, a short film"
-    />
+    <>
+      <video
+        ref={video}
+        src={asset(config.hookVideo)}
+        className="absolute inset-0 h-full w-full bg-night object-cover"
+        playsInline
+        preload="auto"
+        aria-label="The life of a star, a short film"
+        onTimeUpdate={(event) => {
+          if (event.currentTarget.currentTime >= CREDITS.atSecond) setReachedTitle(true);
+        }}
+        onEnded={() => setReachedTitle(true)}
+      />
+      <Reveal show={still || reachedTitle} rise={16} className="absolute text-center" style={{ left: CREDITS.left, top: CREDITS.top, width: CREDITS.width }}>
+        <p className="type-heading text-star">
+          <span className="text-star-muted">{`${hookVideo.credits} `}</span>
+          {teamNames()}
+        </p>
+      </Reveal>
+    </>
   );
 }

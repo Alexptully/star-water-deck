@@ -32,7 +32,7 @@ Download `star-water-deck.html` from the latest release (or build it, below) and
 
 ## The minute
 
-- **0 to 11.5 s, Matt:** our star life-cycle film. Matt says three lines over it, each starting on a moment in the film: the star bursting (about 2 seconds in), its elements scattering, and the water and bottle appearing (about 8 seconds in). If the film is switched off, a drawn version tells the same story in the same time.
+- **0 to 11.5 s, Matt:** our star life-cycle film. Matt says three lines over it, each starting on a moment in the film: the star bursting (about 2 seconds in), its elements scattering, and the water and bottle appearing (about 8 seconds in). Our names come up under the film's last title at about 9 seconds. If the film is switched off, a drawn version tells the same story in the same time.
 - **11.5 to 20 s, Riya:** 2032, "sewer water", the turn from recycled to reborn, and the name.
 - **20 to 25.5 s, Alex:** the glowing bottle (hold up the real one) and how its water focuses light into the star.
 - **25.5 to 36 s, Sophie:** the second-chance jobs and the two personas.
