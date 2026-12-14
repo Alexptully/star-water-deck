@@ -30,7 +30,7 @@ import {
   bottleLensOnStage,
 } from "@/components/slides/ProductSlides";
 import { PopUpSlide, SignSlide, VoteSlide, creditOnStage, openSpotOnStage, voteWinnerOnStage } from "@/components/slides/ContestSlides";
-import { NAME_LOGO, NameSlide, NicknameSlide, ReframeSlide, TrustSlide, YearSlide } from "@/components/slides/StorySlides";
+import { NAME_LOGO, NameSlide, NicknameSlide, REBORN_STAR, ReframeSlide, TrustSlide, YearSlide } from "@/components/slides/StorySlides";
 import { config, hasAsset, speakerFor } from "@/content/config";
 import * as copy from "@/content/content";
 import type { SlideDefinition } from "./deckTypes";
@@ -78,9 +78,8 @@ const opening = hasAsset(config.hookVideo) ? [videoSlide] : hookSlides;
 const pitch: SlideDefinition[] = [
   { id: "year", name: "2032", part: "pitch", beats: copy.year.beats, sourcesByStep: [["mwdPureWater", "pandoBrief"]], glint: [{ x: 1090, y: 300, size: 44 }], sky: 0.35, Content: YearSlide },
   { id: "nickname", name: "Sewer water", part: "pitch", beats: copy.nickname.beats, notes: copy.nickname.notes, sourcesByStep: [["pandoBrief"]], glint: [null], sky: 0.25, Content: NicknameSlide },
-  { id: "trust", name: "Few drink from the tap", part: "pitch", beats: copy.trust.beats, notes: copy.trust.notes, sourcesByStep: [["mwdSurvey2024"]], glint: [null], sky: 0.25, Content: TrustSlide },
-  { id: "reframe", name: "Reborn, not recycled", part: "pitch", beats: copy.reframe.beats, glint: [{ x: 1010, y: 560, size: 56 }], sky: 0.6, Content: ReframeSlide },
-  { id: "name", name: "Star Water", section: "Title treatment", part: "pitch", beats: copy.name.beats, notes: copy.name.notes, glint: [logoTip(NAME_LOGO, 40)], sky: 0.7, Content: NameSlide },
+  { id: "reframe", name: "Reborn, not recycled", part: "pitch", entry: "continue", beats: copy.reframe.beats, glint: [REBORN_STAR], sky: 0.6, Content: ReframeSlide },
+  { id: "name", name: "Star Water", section: "Title treatment", part: "pitch", entry: "continue", beats: copy.name.beats, notes: copy.name.notes, glint: [logoTip(NAME_LOGO, 40)], sky: 0.7, Content: NameSlide },
   { id: "glow", name: "It shines like a star", section: "Label", part: "pitch", beats: copy.glow.beats, notes: copy.glow.notes, sourcesByStep: [["teamPrototype"]], glint: [at(bottleLensOnStage(GLOW_BOTTLE), 50)], sky: 0.5, Content: GlowSlide },
   { id: "lens", name: "How it glows", section: "Label", part: "pitch", beats: copy.lens.beats, sourcesByStep: [["teamPrototype"]], glint: [{ x: LENS_DIAGRAM.left + LENS_BOX.focus.x + 15, y: LENS_DIAGRAM.top + LENS_BOX.focus.y, size: 34 }], sky: 0.4, Content: LensSlide },
   { id: "jobs", name: "Second-chance jobs", part: "pitch", beats: copy.jobs.beats, notes: copy.jobs.notes, printSteps: [1], glint: [{ x: 1680, y: 300, size: 40 }, at(JOBS_STARS[3], 44)], sky: 0.45, Content: JobsSlide },
@@ -100,6 +99,7 @@ const pitch: SlideDefinition[] = [
 
 const appendixSlides: SlideDefinition[] = [
   { id: "appendix", name: "Appendix", part: "appendix", beats: copy.appendix.beats, glint: [null], sky: 0.3, Content: AppendixSlide },
+  { id: "trust", name: "Few drink from the tap", part: "appendix", beats: copy.trust.beats, notes: copy.trust.notes, sourcesByStep: [["mwdSurvey2024"]], glint: [null], sky: 0.25, Content: TrustSlide },
   { id: "personas", name: "Personas in detail", section: "Personas", part: "appendix", beats: copy.personaDetail.beats, notes: copy.personaDetail.notes, sourcesByStep: [["photos"]], glint: [null], sky: 0.2, Content: PersonaDetailSlide },
   { id: "media-plan", name: "Media plan", section: "Placement and launch", part: "appendix", beats: copy.mediaPlan.beats, sourcesByStep: [["la28Dates"]], glint: [null], sky: 0.2, Content: MediaPlanSlide },
   { id: "contest", name: "How the label contest works", section: "Guerrilla", part: "appendix", beats: copy.contestDetail.beats, sourcesByStep: [["la28Dates"]], glint: [null], sky: 0.2, Content: ContestDetailSlide },
@@ -120,8 +120,8 @@ const scenery: Record<string, Pick<SlideDefinition, "planets" | "skyline">> = {
   year: { planets: { violet: { x: 1580, y: 640, size: 78 } } },
   nickname: { planets: { violet: { x: 1640, y: 760, size: 62 }, rose: { x: 380, y: 760, size: 92 } } },
   trust: { planets: { rose: { x: 1560, y: 290, size: 72 } } },
-  reframe: { planets: { rose: { x: 1380, y: 300, size: 98 }, violet: { x: 1660, y: 820, size: 54 } } },
-  name: { planets: { rose: { x: 1660, y: 860, size: 64 } } },
+  reframe: { planets: { rose: { x: 430, y: 905, size: 70 }, violet: { x: 1660, y: 300, size: 58 } } },
+  name: { planets: { rose: { x: 1660, y: 860, size: 64 }, violet: { x: 1730, y: 170, size: 44 } } },
   glow: { planets: { violet: { x: 420, y: 250, size: 70 } }, skyline: true },
   lens: { planets: { violet: { x: 250, y: 790, size: 58 } } },
   jobs: { skyline: true },

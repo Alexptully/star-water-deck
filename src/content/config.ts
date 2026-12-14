@@ -36,7 +36,7 @@ export const config = {
    * over. The notes panel (N) shows the speaker beside every line. Nobody talks over the film.
    */
   lineup: [
-    { name: "Sophie", slides: ["year", "nickname", "trust", "reframe", "name"] },
+    { name: "Sophie", slides: ["year", "nickname", "reframe", "name"] },
     { name: "Alex", slides: ["glow", "lens", "jobs"] },
     { name: "Riya", slides: ["marisol", "claire", "print", "social"] },
     { name: "Jake", slides: ["popup", "vote", "star"] },

@@ -322,3 +322,13 @@
     animation: none;
   }
 }
+
+/* The warm light behind “Reborn”: the film's stardust gold, fading out from the middle. */
+@utility bloom-gold {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-gold) 38%, transparent),
+    color-mix(in srgb, var(--color-gold) 10%, transparent) 55%,
+    transparent
+  );
+}

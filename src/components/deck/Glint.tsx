@@ -5,8 +5,11 @@ import { GLINT_PATH } from "@/lib/shapes";
 import { glintSpring } from "@/lib/motion";
 import { useStill } from "./primitives";
 
-/** Where the traveling star sits on the 1920 by 1080 stage: its center and its radius in pixels. */
-export type GlintSpot = { x: number; y: number; size: number };
+/**
+ * Where the traveling star sits on the 1920 by 1080 stage: its center and its radius in pixels.
+ * delay holds it back (in seconds) so it can arrive with the thing it lands on.
+ */
+export type GlintSpot = { x: number; y: number; size: number; delay?: number };
 
 const BOX = 300;
 const UNIT = 50; // one glint unit in pixels at scale 1 (the path has a radius of 1 inside a 6 unit box)
@@ -54,6 +57,7 @@ const TRAIL = [
 export function Glint({ spot, turn, rest = CENTER }: { spot: GlintSpot | null; turn: number; rest?: GlintSpot }) {
   const still = useStill();
   const goal = target(spot, turn, rest);
+  const delay = spot?.delay ?? 0;
   if (still) {
     return spot ? (
       <div aria-hidden className="pointer-events-none absolute top-0 left-0" style={{ transform: `translate(${goal.x}px, ${goal.y}px) scale(${goal.scale})` }}>
@@ -69,12 +73,12 @@ export function Glint({ spot, turn, rest = CENTER }: { spot: GlintSpot | null; t
           className="absolute top-0 left-0"
           initial={false}
           animate={{ ...goal, opacity: goal.opacity * ghost.opacity }}
-          transition={{ type: "spring", stiffness: ghost.stiffness, damping: ghost.damping }}
+          transition={{ type: "spring", stiffness: ghost.stiffness, damping: ghost.damping, delay }}
         >
           <GlintMark id={`glint-trail-${index}`} halo={false} tint={ghost.tint} />
         </motion.div>
       ))}
-      <motion.div className="absolute top-0 left-0" initial={false} animate={goal} transition={glintSpring}>
+      <motion.div className="absolute top-0 left-0" initial={false} animate={goal} transition={{ ...glintSpring, delay }}>
         <div className="breathe">
           <GlintMark id="glint-main" />
         </div>

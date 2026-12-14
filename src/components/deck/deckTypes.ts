@@ -6,6 +6,8 @@ import type { PlanetSpots } from "./Scenery";
 
 export type SlideProps = { step: number };
 
+export type SlideEntry = "fresh" | "continue";
+
 export type SlideDefinition = {
   id: string;
   /** Read by the notes panel and screen readers. */
@@ -28,6 +30,11 @@ export type SlideDefinition = {
   planets?: PlanetSpots;
   /** Whether the film's palm-tree LA skyline stands along the bottom of this slide. */
   skyline?: boolean;
+  /**
+   * "continue" picks up where the slide before left off: no zoom, the old slide just fades, so words
+   * that both slides share stay put and can change in place.
+   */
+  entry?: SlideEntry;
   /** Extra presenter notes beyond the spoken lines. */
   notes?: string[];
   /** Who says this slide's lines (from config.lineup, or the script editor). Unset for the film and the appendix. */

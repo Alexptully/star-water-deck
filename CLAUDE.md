@@ -117,7 +117,7 @@ The deck should look like a design textbook or a designer's portfolio. Take on t
 - Use real imagery. Every bottle in the deck is a Blender render of our real bottle model (`models/star-bottle.stl`, rendered by `scripts/render-bottle.py`), never a drawing of it. People are real photographs, never drawings or AI-generated faces: use stock photos with a license that allows reuse (CC0 where possible), and credit each one in `sources.ts` and the README. A stock model can stand in for a persona, but never caption a stranger's photo with a hardship (recovery, incarceration, homelessness). No real company logos. Refer to companies by name in text only.
 - Use animation and interactivity, and check animations frame by frame instead of assuming the CSS is right.
 - Carry detail all the way through: grain, texture, edge treatment and weight.
-- Repeat one motif across the whole deck, the way strong writers and photographers repeat an image. This deck's motif: the four-point star from the SW logo. One glint travels from slide to slide on a comet trail and lands on whatever matters next (set per step in `slides.ts`, `glint`). It goes out on the two distrust slides and comes back on "Reborn".
+- Repeat one motif across the whole deck, the way strong writers and photographers repeat an image. This deck's motif: the four-point star from the SW logo. One glint travels from slide to slide on a comet trail and lands on whatever matters next (set per step in `slides.ts`, `glint`). It goes out on the "Sewer water" slide and comes back on "Reborn".
 
 ## Writing
 

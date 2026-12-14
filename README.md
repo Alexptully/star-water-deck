@@ -33,11 +33,13 @@ Download `star-water-deck.html` from the latest release (or build it, below) and
 ## The minute
 
 - **0 to 11.5 s:** our star life-cycle film (music only, with its own captions). Let it play and start talking on 2032. If the film is switched off, a drawn version tells the same story in the same time.
-- **11.5 to 23.5 s, Sophie:** the problem (2032, "sewer water", only 13% drink straight from the tap) and the name.
-- **23.5 to 32.5 s, Alex:** the glowing bottle (hold up the real one) and the second-chance jobs.
-- **32.5 to 43.5 s, Riya:** the two personas, then the print and social ads.
-- **43.5 to 50.5 s, Jake:** the label pop-ups where anyone can submit and sign a design (our guerrilla approach).
-- **50.5 to 58 s, Matt:** the launch plan, then the close.
+- **11.5 to 21.5 s, Sophie:** the problem (2032 and "sewer water"), the turn from recycled to reborn, and the name.
+- **21.5 to 30.5 s, Alex:** the glowing bottle (hold up the real one) and the second-chance jobs.
+- **30.5 to 42 s, Riya:** the two personas, then the print and social ads.
+- **42 to 49 s, Jake:** the label pop-ups where anyone can submit and sign a design (our guerrilla approach).
+- **49 to 56.5 s, Matt:** the launch plan, then the close.
+
+The 13% tap-water survey slide now sits in the appendix for questions.
 
 Who says what is set in `lineup` in `src/content/config.ts`. The notes panel (N) shows the speaker above each line and names the next speaker at every handoff.
 
