@@ -4,7 +4,6 @@ import { motion } from "motion/react";
 import { Pop, useStill } from "@/components/deck/primitives";
 import { config, hasAsset } from "@/content/config";
 import { popUp } from "@/content/content";
-import { asset } from "@/lib/asset";
 import { ease, paced } from "@/lib/motion";
 import { sparklePath } from "@/lib/shapes";
 import { LabelArt, PANEL } from "./LabelArt";
@@ -88,19 +87,17 @@ function Frame() {
   );
 }
 
+/** The contest's finished designs fill the first cards on the board; drawn entries fill the rest. */
+const finishedDesigns = Object.values(config.art.contestLabels).filter(hasAsset);
+
 function PinnedCard({ index, delay }: { index: number; delay: number }) {
   const edition = popUp.editions[index];
   const cell = cells[index];
   const center = { x: cell.x + CARD.width / 2, y: cell.y + CARD_HEIGHT / 2 };
-  const teamArt = config.art.labelFront;
   return (
     <Pop delay={delay}>
       <g transform={`rotate(${TILTS[index]} ${center.x} ${center.y})`}>
-        {hasAsset(teamArt) && index === 0 ? (
-          <image href={asset(teamArt)} x={cell.x} y={cell.y} width={CARD.width} height={CARD_HEIGHT} preserveAspectRatio="xMidYMid slice" />
-        ) : (
-          <LabelArt palette={edition.palette} motif={edition.motif} showWindow={false} x={cell.x} y={cell.y} width={CARD.width} />
-        )}
+        <LabelArt art={finishedDesigns[index]} palette={edition.palette} motif={edition.motif} showWindow={false} x={cell.x} y={cell.y} width={CARD.width} />
         <circle cx={center.x} cy={cell.y + 12} r={8} fill="var(--color-cut)" />
       </g>
     </Pop>

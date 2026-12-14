@@ -17,7 +17,20 @@ export type Beat = { say: string; ms: number };
 
 export const hookVideo = {
   title: "The life of a star",
-  say: "Let the film play. Its captions and music tell the star story, so start talking on 2032.",
+  /**
+   * Matt talks over the film. Each line starts on a moment in it, so the three beats add up to the film's
+   * 11.5 seconds: the star bursts at about 2.4 s, the elements fly until about 5 s, the water drop forms
+   * near 6 s and the bottle rises at 8 s.
+   */
+  beats: [
+    { say: "The end of a star is the beginning of something new.", ms: 4300 },
+    { say: "Its elements travel across the universe, forming new possibilities.", ms: 3500 },
+    { say: "Even the water we drink has a story of rebirth.", ms: 3700 },
+  ],
+  notes: [
+    "Cues from the film: the star explodes, its elements scatter across the universe, then water forms and the bottle is revealed.",
+    "Start the first line as the star bursts, about 2 seconds in.",
+  ],
 };
 
 export const ignite = {
@@ -53,13 +66,13 @@ export const year = {
   year: 2032,
   countFrom: 2026,
   caption: "Purified wastewater could reach Southern California’s taps.",
-  beats: [{ say: "By 2032, Southern California will drink purified wastewater,", ms: 2800 }],
+  beats: [{ say: "By 2032, reclaimed water could reach our taps.", ms: 2700 }],
 };
 
 export const nickname = {
   phrase: "Sewer water",
   caption: "But what comes to mind?",
-  beats: [{ say: "but people hear “sewer water” and tune out,", ms: 2200 }],
+  beats: [{ say: "But, its reputation remains.", ms: 1700 }],
   notes: ["The brief calls this the \"toilet to tap\" barrier: people picture sewage before they hear anything about purification."],
 };
 
@@ -86,13 +99,13 @@ export const trust = {
 export const reframe = {
   oldWord: "Recycled",
   newWord: "Reborn",
-  beats: [{ say: "So, like the stars in the film, it's reborn,", ms: 3000 }],
+  beats: [{ say: "What if we gave it a second chance?", ms: 2500 }],
 };
 
 export const name = {
   wordmark: "Star",
   wordmarkSmall: "water",
-  beats: [{ say: "and we named it Star Water.", ms: 2000 }],
+  beats: [{ say: "Introducing STAR Water.", ms: 1600 }],
   notes: [
     "The mark is the team's SW monogram from Figma: the W points like a star, the S orbits it, and a four-point star rises behind both.",
     "“Water” stays tiny, the way Liquid Death sets “mountain water” under its name.",
@@ -103,7 +116,7 @@ export const name = {
 
 export const glow = {
   headline: "Hold it to the light. Watch it shine.",
-  beats: [{ say: "Hold it to the light. Watch it shine.", ms: 2400 }],
+  beats: [{ say: "Making reclaimed water desirable,", ms: 1600 }],
   notes: [
     "The bottle glows when light hits it. The water-filled dome in the shell works as a lens: it gathers the light and focuses it into the star on the label, so the star lights up. A window, a phone flashlight or a stage light all work, and the LED in its base does the same job on stage.",
     "Hold up the real bottle now, toward the brightest light in the room.",
@@ -119,7 +132,7 @@ export const lens = {
     water: "Water",
     screen: "Back label glows",
   },
-  beats: [{ say: "because its water focuses light into the star.", ms: 2400 }],
+  beats: [{ say: "our bottle uses water itself to focus light and illuminate a star.", ms: 3700 }],
 };
 
 export const popUp = {
@@ -133,12 +146,15 @@ export const popUp = {
     { place: "watts", motif: "towers", palette: "lemon" },
     { place: "highlandPark", motif: "palm", palette: "gold" },
   ] as Array<{ place: PlaceId; motif: LabelMotif; palette: LabelPalette }>,
-  beats: [{ say: "At pop-ups across LA, anyone can design a label,", ms: 2700 }],
+  beats: [{ say: "we invite every neighborhood to design its own label.", ms: 3000 }],
   notes: [
     "The label contest is our guerrilla approach: it buys no ad space, because the community makes the ad itself.",
     "A Star Water booth pops up around LA with blank labels and markers. Anyone can drop a design on the theme \"star\" into the box.",
   ],
 };
+
+/** The finished contest designs, by designer (their images are in config.art.contestLabels). */
+export type ContestLabelId = "claireGi" | "graceBishara" | "renzoOgami";
 
 export type LabelMotif = "papel" | "wheel" | "drum" | "plane" | "towers" | "palm" | "none";
 export type LabelPalette = "lemon" | "sky" | "gold";
@@ -146,16 +162,17 @@ export type LabelPalette = "lemon" | "sky" | "gold";
 export const vote = {
   headline: "Designed by LA. Chosen by LA.",
   /**
-   * Three designs pinned where they were drawn, each with a card about its designer, spread so no two
-   * cards overlap on the map. A mockup of the vote, not results.
+   * The three finished label designs from our Figma board, each pinned where its designer is from, with a
+   * card that credits them. `label` picks the design in config.art.contestLabels; `motif` and `palette`
+   * draw a stand-in if that image is empty. `from` is how the board credits them. A mockup of the vote.
    */
   pins: [
-    { place: "vanNuys", motif: "plane", palette: "sky", designer: { name: "Darnell Brooks", age: 41, about: "Drawing again after incarceration" } },
-    { place: "santaMonica", motif: "wheel", palette: "lemon", winner: true, designer: { name: "Ana Reyes", age: 34, about: "Night nurse who sketches the pier" } },
-    { place: "longBeach", motif: "palm", palette: "gold", designer: { name: "Mei Tanaka", age: 19, about: "Art student who aged out of foster care" } },
-  ] as Array<{ place: PlaceId; motif: LabelMotif; palette: LabelPalette; winner?: boolean; designer: { name: string; age: number; about: string } }>,
-  beats: [{ say: "and the one everyone votes for", ms: 1800 }],
-  notes: ["All three designers are made up for this mockup. Ana Reyes, the winner, signs her label on the next slide."],
+    { label: "claireGi", place: "westwood", motif: "palm", palette: "gold", designer: { name: "Claire Gi", age: 18, from: "UCLA" } },
+    { label: "graceBishara", place: "universityPark", motif: "wheel", palette: "sky", winner: true, designer: { name: "Grace Bishara", age: 19, from: "USC" } },
+    { label: "renzoOgami", place: "culverCity", motif: "none", palette: "lemon", designer: { name: "Renzo Ogami", age: 27, from: "Culver City" } },
+  ] as Array<{ label: ContestLabelId; place: PlaceId; motif: LabelMotif; palette: LabelPalette; winner?: boolean; designer: { name: string; age: number; from: string } }>,
+  beats: [{ say: "LA chooses its favorites,", ms: 1600 }],
+  notes: ["The three designs and their credits come from our STAR WATER Figma board. Grace Bishara's wins in this mockup, and her name goes on the label on the next slide."],
 };
 
 /* ---------------------------------------------------------------- The people */
@@ -166,8 +183,8 @@ export const jobs = {
   /** Who gets the bottling jobs, in the order the stars rise on the slide. */
   groups: ["People in recovery", "Rebuilding after incarceration", "Overcoming homelessness", "Young adults leaving foster care"],
   beats: [
-    { say: "Angelenos who need a second chance bottle it,", ms: 2400 },
-    { say: "like people in recovery or leaving foster care.", ms: 2600 },
+    { say: "And second chances aren't just for water.", ms: 2300 },
+    { say: "Through paid training and employment, we're helping Angelenos overcome barriers and pursue their dreams.", ms: 4500 },
   ],
   notes: [
     "The brief mentions a possible Homeboy Industries tie-in. If it happens, this is the slide it belongs on.",
@@ -195,7 +212,7 @@ export const marisol: Persona & { beats: Beat[] } = {
     { label: "Where she meets us", value: "The label pop-up on her block, Metro bus shelters, TikTok" },
     { label: "What wins her", value: "Neighbors on the bottling line and a label someone from her community designed" },
   ],
-  beats: [{ say: "It's for Marisol in Boyle Heights, who won't drink the tap,", ms: 3100 }],
+  beats: [{ say: "connecting with community-driven consumers,", ms: 2100 }],
 };
 
 export const claire: Persona & { beats: Beat[] } = {
@@ -210,7 +227,7 @@ export const claire: Persona & { beats: Beat[] } = {
     { label: "Where she meets us", value: "LA Magazine, Instagram Reels, the LA28 Olympics" },
     { label: "What wins her", value: "A bottle that glows and limited labels by local artists" },
   ],
-  beats: [{ say: "and Claire in Santa Monica, who buys the story.", ms: 2700 }],
+  beats: [{ say: "and those who value purposeful design.", ms: 2000 }],
 };
 
 /* ---------------------------------------------------------------- The campaign */
@@ -226,7 +243,7 @@ export const printAd = {
     headline: "Made with stardust",
     body: "Every drop of water is already stardust. Ours came back for a second life.",
   },
-  beats: [{ say: "Our ads run in LA Magazine and bus shelters,", ms: 2300 }],
+  beats: [{ say: "Launching on Earth Day through magazines and bus shelters,", ms: 3000 }],
 };
 
 export const social = {
@@ -258,18 +275,18 @@ export const social = {
     title: "LA, pick the next label",
     action: "Vote for the next label",
   },
-  beats: [{ say: "and on TikTok and Reels: one film, one front page.", ms: 3300 }],
+  beats: [{ say: "Instagram and TikTok,", ms: 1600 }],
 };
 
 export const makeAStar = {
   headline: "Everyone deserves a chance to shine",
-  /** A made-up entrant for the mockup. */
-  credit: "Designed by Ana Reyes",
+  /** The vote's winner, from the Figma board. */
+  credit: "Designed by Grace Bishara",
   creditLine: "Star Water label contest winner",
-  beats: [{ say: "goes on every bottle with the designer's name.", ms: 2400 }],
+  beats: [{ say: "giving winning artists recognition on every bottle,", ms: 2500 }],
   notes: [
     "Signing is optional. Anyone who wants credit adds their name when they submit, and if their design wins, the name prints with it on every bottle that carries the design.",
-    "Ana Reyes is a made-up name for this mockup.",
+    "Grace Bishara's design is the winner in this mockup. To show a different winner, move `winner: true` to another pin on the vote slide and change this credit.",
   ],
 };
 
@@ -281,19 +298,19 @@ export const launch = {
     { when: "July 14, 2028", what: "LA28 Olympics: winning labels on sale near every venue" },
     { when: "2032", what: "Purified water reaches Southern California taps" },
   ],
-  beats: [{ say: "We launch Earth Day 2027 and build to the Olympics,", ms: 3000 }],
+  beats: [{ say: "with plans to showcase their designs at LA28.", ms: 2700 }],
 };
 
 /* ---------------------------------------------------------------- The close */
 
 export const close = {
   line: "A second chance at water, and at life",
-  beats: [{ say: "so by 2032, purified water feels like a second chance.", ms: 3000 }],
+  beats: [{ say: "Because where you come from doesn't define", ms: 2300 }],
 };
 
 export const end = {
   tagline: "Made with stardust",
-  beats: [{ say: "That's Star Water. Thank you!", ms: 1400 }],
+  beats: [{ say: "what you can become.", ms: 1600 }],
 };
 
 /* ---------------------------------------------------------------- Appendix */
@@ -301,7 +318,7 @@ export const end = {
 export const appendix = {
   heading: "Appendix",
   line: "The detail behind the minute",
-  contents: ["Personas", "Media plan", "Label contest", "How the bottle glows", "Label panels", "Brand", "How is everyone", "Sources"],
+  contents: ["Personas", "Media plan", "Label contest", "How the bottle glows", "Label panels", "Brand", "Sources"],
   beats: [{ say: "The appendix holds the detail for questions.", ms: 3000 }],
 };
 
@@ -448,7 +465,7 @@ export const brand = {
 
 export const teamSlide = {
   heading: "How is everyone?",
-  beats: [{ say: "Five of us built it, and here's how we're holding up.", ms: 3000 }],
+  beats: [{ say: "(No line. Let the stars spin.)", ms: 3000 }],
 };
 
 export const sourcesSlide = {

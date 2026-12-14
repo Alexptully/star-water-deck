@@ -26,6 +26,7 @@ export const places = {
   venice: { name: "Venice", lat: 33.985, lon: -118.469 },
   westwood: { name: "Westwood", lat: 34.063, lon: -118.445 },
   culverCity: { name: "Culver City", lat: 34.021, lon: -118.396 },
+  universityPark: { name: "University Park", lat: 34.022, lon: -118.285 },
   hollywood: { name: "Hollywood", lat: 34.098, lon: -118.327 },
   koreatown: { name: "Koreatown", lat: 34.058, lon: -118.3 },
   silverLake: { name: "Silver Lake", lat: 34.087, lon: -118.27 },
