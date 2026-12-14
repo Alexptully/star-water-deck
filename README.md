@@ -66,14 +66,14 @@ Put the file in `public/team/`, then set its path in `config.ts`:
 | Setting | What to drop in |
 | --- | --- |
 | `hookVideo` | The opening film, as an `.mp4` (already set to `/team/star-lifecycle.mp4`). Set `hookVideoSeconds` to its length. Set `hookVideo` to `""` to use the drawn opening. |
-| `art.printAd` | The print ad (portrait, about 2 by 3) |
+| `art.printAds` | The two print ads (portrait, 2 by 3): `shelter` for the bus shelter case, `magazine` for the page beside it |
 | `art.socialAds` | One finished social ad per phone (already set, see below): a `reel` fills the screen, a `post` is a feed picture shown whole |
 | `art.labelFront` | The flat front label panel |
 | `art.bottlePhoto` | A photo of the glowing prototype, ideally lit from behind on black |
 | `art.bottle` | The two bottle renders every slide uses, lit and unlit (already set, see below) |
 | `art.personaPhotos` | A portrait for each persona, 5 wide by 6 tall (already set, see below) |
 
-Example, inside `art`: `printAd: "/team/print-ad.png",`
+Example, inside `art`: `labelFront: "/team/label-front.png",`
 
 ### The bottle and the people
 

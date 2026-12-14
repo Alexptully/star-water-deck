@@ -52,8 +52,12 @@ export const config = {
 
   /** The team's finished pieces. Each one replaces the drawn mockup on its slide. */
   art: {
-    /** Print ad slide: the poster as designed (portrait, about 2 by 3). */
-    printAd: "",
+    /**
+     * Print ad slide: the two finished print ads (portrait, 2 by 3). `shelter` fills the bus shelter case.
+     * `magazine` sits on a white page, so its margin can be transparent. Leave `magazine` empty to show one
+     * poster, and both empty to keep the drawn one.
+     */
+    printAds: { shelter: "/team/print-ad-shelter.jpg", magazine: "/team/print-ad-magazine.webp" },
     /** Social slide: one finished ad per phone. Leave `src` empty to keep that phone's mockup. */
     socialAds: [
       { src: "/team/social-ad-film.mp4", format: "reel", poster: "/team/social-ad-film-poster.jpg", startAt: 1.5 },

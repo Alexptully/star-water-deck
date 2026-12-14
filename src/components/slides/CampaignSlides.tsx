@@ -14,6 +14,11 @@ import { sparklePath } from "@/lib/shapes";
 import { KeyValues, TopHeadline } from "./parts";
 
 export const POSTER_BOX = { left: 250, top: 80 };
+/** Where the two finished print ads sit: the bus shelter case, and the magazine page beside it. */
+export const PRINT_ADS = {
+  shelter: { left: 110, top: 90 },
+  magazine: { left: 790, top: 120, rotate: 3, width: 560 },
+};
 /** The two social ads, as big as the stage allows: the reel in a phone, the feed post as a card beside it. */
 export const SOCIAL_ADS = {
   reel: { left: 118, top: 64, rotate: -3 },
@@ -48,13 +53,31 @@ function CampaignHeading({ heading, where, when, left, size = "wide" }: Campaign
   );
 }
 
+/** The magazine version of the print ad, on the white of the page it is printed on. */
+function MagazinePage() {
+  const { left, top, rotate, width } = PRINT_ADS.magazine;
+  return (
+    <Reveal delay={0.12} rise={40} className="absolute" style={{ left, top, rotate: `${rotate}deg` }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={asset(config.art.printAds.magazine)}
+        alt="Star Water print ad for magazines: the same bottle, with a code to scan and the line Submit your own design"
+        className="bg-paper shadow-paper"
+        style={{ width }}
+      />
+    </Reveal>
+  );
+}
+
 export function PrintSlide() {
+  const both = hasAsset(config.art.printAds.magazine);
   return (
     <>
-      <Reveal rise={40} className="absolute" style={POSTER_BOX}>
+      <Reveal rise={40} className="absolute" style={both ? PRINT_ADS.shelter : POSTER_BOX}>
         <Poster />
       </Reveal>
-      <CampaignHeading heading={printAd.heading} where={printAd.where} when={printAd.when} left={1010} />
+      {both && <MagazinePage />}
+      <CampaignHeading heading={printAd.heading} where={printAd.where} when={printAd.when} left={both ? 1440 : 1010} size={both ? "narrow" : "wide"} />
     </>
   );
 }

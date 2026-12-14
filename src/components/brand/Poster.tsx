@@ -27,13 +27,13 @@ function DrawnPoster() {
  * When the team's real poster is set in config, it replaces the drawn one.
  */
 export function Poster({ className }: { className?: string }) {
-  const team = config.art.printAd;
+  const team = config.art.printAds.shelter;
   return (
     <div className={`relative h-[900px] w-[600px] bg-line p-[14px] shadow-card ${className ?? ""}`}>
       <div className="relative h-full w-full overflow-hidden">
         {hasAsset(team) ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={asset(team)} alt="Star Water print ad" className="h-full w-full object-cover" />
+          <img src={asset(team)} alt="Star Water print ad for bus shelters: the bottle splashing open in front of a star" className="h-full w-full object-cover" />
         ) : (
           <DrawnPoster />
         )}
