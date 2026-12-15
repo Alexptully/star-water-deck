@@ -9,6 +9,11 @@ export const sources = {
       "IYA Innovators Forum, Prompt 4: reclaimed drinking water campaign brief (MWD distribution by 2032, LADWP local plant, the toilet-to-tap barrier, Liquid Death case study)",
     url: "",
   },
+  teamPrototype: {
+    cite: "Team prototype, Dec 2026",
+    title: "Our glowing bottle prototype: 1 mm clear PETG vacuum-formed over a 3D-printed buck at IYA; label panels 95.8 by 77.0 mm",
+    url: "",
+  },
   nasaStars: {
     cite: "NASA, Stars",
     title: "NASA Science, Stars: every star has its own life cycle, from a few million to trillions of years",
@@ -41,11 +46,6 @@ export const sources = {
     cite: "IOC, LA28 Games dates",
     title: "International Olympic Committee, LA28 countdown begins as Olympic Games dates confirmed for 14 to 30 July 2028",
     url: "https://olympics.com/ioc/news/la28-countdown-begins-as-olympic-games-dates-confirmed-for-14-to-30-july",
-  },
-  teamPrototype: {
-    cite: "Team prototype, Dec 2026",
-    title: "Our glowing bottle prototype: 1 mm clear PETG vacuum-formed over a 3D-printed buck at IYA; label panels 95.8 by 77.0 mm",
-    url: "",
   },
   photos: {
     cite: "Photos: StockSnap (CC0) and Kai M\u00f6rk (CC BY 3.0 DE)",

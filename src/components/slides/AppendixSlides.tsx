@@ -334,12 +334,12 @@ export function SourcesSlide() {
   return (
     <>
       <TopHeadline text={sourcesSlide.heading} />
-      <ol className="absolute inset-x-stage-x top-[210px] grid grid-cols-2 gap-x-16 gap-y-4">
+      <ol className="absolute inset-x-stage-x top-[210px] h-[830px] columns-3 gap-x-12">
         {Object.entries(sources).map(([key, source], index) => (
-          <Reveal key={key} delay={0.05 + index * 0.04} rise={12}>
+          <Reveal key={key} delay={0.05 + index * 0.04} rise={12} className="mb-5 break-inside-avoid">
             <li>
-              <p className="type-label text-star">{source.cite}</p>
-              <p className="type-caption text-star-muted">{source.title}</p>
+              <p className="type-fine font-semibold text-star">{source.cite}</p>
+              <p className="type-fine text-star-muted">{source.title}</p>
               {source.url ? <p className="type-fine break-all text-orbit-bright">{source.url}</p> : null}
             </li>
           </Reveal>
