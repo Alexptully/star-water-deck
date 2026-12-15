@@ -18,6 +18,8 @@ export const config = {
   productName: "Star Water",
   /** Closing slide and the appendix team slide. */
   teamName: "Team Star Water",
+  /** Title slide. */
+  group: "Group 15",
   event: "IYA Innovators Forum, Prompt 4",
   pitchDate: "December 14, 2026",
 
@@ -53,6 +55,8 @@ export const config = {
    */
   hookVideo: "/team/star-lifecycle.mp4",
   hookVideoSeconds: 11.5,
+  /** The film's last title, shown in place of the film in the print and PDF version. */
+  hookVideoStill: "/team/star-lifecycle-title.jpg",
 
   /** The team's finished pieces. Each one replaces the drawn mockup on its slide. */
   art: {

@@ -15,7 +15,7 @@ export type SlideDefinition = {
   /** The requirement from the brief this slide covers, shown in the notes panel. */
   section?: string;
   /** The timed one-minute pitch, or the appendix that auto-present never reaches. */
-  part: "pitch" | "appendix";
+  part: "title" | "pitch" | "appendix";
   /** One beat per build step: the line to say and how long auto-present holds it. */
   beats: Beat[];
   /** Steps that get their own PDF page. Defaults to the last step. */

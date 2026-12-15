@@ -244,9 +244,15 @@ function play(element: HTMLVideoElement) {
 const CREDITS = { atSecond: 9.3, left: 760, top: 950, width: 1100 };
 
 /** Everyone in the lineup, once each, in the order we speak: "Matt, Riya, Alex, Sophie and Jake". */
-function teamNames(): string {
+export function teamNames(): string {
   const names = [...new Set(config.lineup.map((turn) => turn.name))];
   return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+}
+
+/** The film's last title, for print, where a video would show only its black first frame. */
+function FilmStill() {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={asset(config.hookVideoStill)} alt="The film's last title: Every drop of water is already stardust" className="absolute inset-0 h-full w-full object-cover" />;
 }
 
 export function HookVideoSlide() {
@@ -275,7 +281,9 @@ export function HookVideoSlide() {
 
   return (
     <>
+      {still ? <FilmStill /> : null}
       <video
+        hidden={still}
         ref={video}
         src={asset(config.hookVideo)}
         className="absolute inset-0 h-full w-full bg-night object-cover"

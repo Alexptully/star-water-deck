@@ -9,7 +9,7 @@ import {
   TIMELINE,
   milestoneX,
 } from "@/components/slides/CampaignSlides";
-import { CLOSE_BOTTLE, CloseSlide, END_LOGO, EndSlide } from "@/components/slides/CloseSlides";
+import { CLOSE_BOTTLE, CloseSlide, END_LOGO, EndSlide, TitleSlide } from "@/components/slides/CloseSlides";
 import { LANDING_CLUSTER, STAR_CENTER, clusters, molecule } from "@/components/slides/hook-data";
 import { BurstSlide, HookVideoSlide, IgniteSlide, OxygenSlide, RebornSlide, StardustSlide } from "@/components/slides/HookSlides";
 import { ClaireSlide, JOBS_STARS, JobsSlide, MarisolSlide, PERSONA_STAR } from "@/components/slides/PeopleSlides";
@@ -40,6 +40,19 @@ function at(point: { x: number; y: number }, size: number): GlintSpot {
 const voteWinner = voteWinnerOnStage();
 
 const oxygenEdge = { x: Math.round(molecule.o.x + molecule.oRadius * 0.72), y: Math.round(molecule.o.y - molecule.oRadius * 0.72) };
+
+/* ---------------------------------------------------------------- The title, before the clock starts */
+
+const titleSlide: SlideDefinition = {
+  id: "title",
+  name: "Title",
+  part: "title",
+  beats: copy.titleSlide.beats,
+  notes: copy.titleSlide.notes,
+  glint: [logoTip(END_LOGO, 40)],
+  sky: 0.9,
+  Content: TitleSlide,
+};
 
 /* ---------------------------------------------------------------- The opening: 11.5 seconds */
 
@@ -124,8 +137,9 @@ const scenery: Record<string, Pick<SlideDefinition, "planets" | "skyline">> = {
   social: { planets: { violet: { x: 1770, y: 1000, size: 54 } } },
   launch: { planets: { rose: { x: 1580, y: 250, size: 72 }, violet: { x: 300, y: 880, size: 50 } } },
   close: { skyline: true },
+  title: { planets: { rose: { x: 1670, y: 150, size: 70 }, violet: { x: 190, y: 150, size: 44 } } },
   end: { planets: { rose: { x: 1670, y: 190, size: 70 }, violet: { x: 190, y: 150, size: 44 } }, skyline: true },
   appendix: { planets: { violet: { x: 330, y: 840, size: 62 } } },
 };
 
-export const slides: SlideDefinition[] = [...opening, ...pitch, ...appendixSlides].map((slide) => ({ ...slide, ...scenery[slide.id], speaker: speakerFor(slide.id) }));
+export const slides: SlideDefinition[] = [titleSlide, ...opening, ...pitch, ...appendixSlides].map((slide) => ({ ...slide, ...scenery[slide.id], speaker: speakerFor(slide.id) }));

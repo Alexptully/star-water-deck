@@ -30,6 +30,7 @@ type NotesPanelProps = {
 
 function Clock({ slides, index, step }: { slides: SlideDefinition[]; index: number; step: number }) {
   const slide = slides[index];
+  if (slide.part === "title") return <p className="text-sm font-semibold text-ink-muted">Title: the clock starts on the next slide</p>;
   if (slide.part !== "pitch") return <p className="text-sm font-semibold text-ink-muted">Appendix: auto-present stops before this</p>;
   return (
     <p className="text-sm font-semibold text-ink-muted figures-tabular">

@@ -16,6 +16,8 @@ import { useDeckNavigation } from "./useDeckNavigation";
 import { useScript } from "./useScript";
 import { openPrint, useIdleCursor, usePresenterKeys, useStageScale } from "./usePresenterKeys";
 
+/** Auto-present starts here, after the title slide. */
+const firstPitchIndex = slides.findIndex((slide) => slide.part === "pitch");
 const lastPitchIndex = slides.reduce((last, slide, index) => (slide.part === "pitch" ? index : last), 0);
 
 /** Counts every build step before this one, so the traveling star turns a little more on each move. */
@@ -49,7 +51,7 @@ function useAutoPresent(index: number, step: number, goTo: (index: number) => vo
       say("Auto-present paused");
       return;
     }
-    if (shouldRestart(position.current.index, position.current.step)) goTo(0);
+    if (shouldRestart(position.current.index, position.current.step)) goTo(firstPitchIndex);
     setRunning(true);
     say("Auto-present on");
   }, [running, goTo, say]);

@@ -15,6 +15,12 @@ export type Beat = { say: string; ms: number };
  * slides tell the same story and stand in for it when no film is set; their beats add up to the same
  * 11.5 seconds, so switching between the two leaves the minute unchanged. */
 
+/** The title slide, up while we walk on. It is not part of the timed minute. */
+export const titleSlide = {
+  beats: [{ say: "", ms: 2000 }],
+  notes: ["Up before we start, outside the timed minute. Press A to start auto-present from the film, or the right arrow to start the film by hand."],
+};
+
 export const hookVideo = {
   title: "The life of a star",
   /** Shown before our names under the film's last title. */
