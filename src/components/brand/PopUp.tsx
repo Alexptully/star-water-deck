@@ -87,8 +87,8 @@ function Frame() {
   );
 }
 
-/** The contest's finished designs fill the first cards on the board; drawn entries fill the rest. */
-const finishedDesigns = Object.values(config.art.contestLabels).filter(hasAsset);
+/** The finished designs (the contest three, then the rest from the booth) fill the board; drawn entries fill any gap. */
+const finishedDesigns = [...Object.values(config.art.contestLabels), ...config.art.boothLabels].filter(hasAsset);
 
 function PinnedCard({ index, delay }: { index: number; delay: number }) {
   const edition = popUp.editions[index];

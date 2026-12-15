@@ -79,7 +79,7 @@ Example, inside `art`: `bottlePhoto: "/team/prototype.jpg",`
 
 ### The contest labels
 
-The pop-up, vote and winner slides show the three finished front-panel designs from our STAR WATER Figma board, credited as they are there: Claire Gi, 18, UCLA (`label-claire-gi.webp`); Grace Bishara, 19, USC (`label-grace-bishara.webp`); and Renzo Ogami, 27, Culver City (`label-renzo-ogami.webp`). They were captured from the board at their full size (790 by 648). Grace Bishara's design wins in the mockup; to change the winner, move `winner: true` in `vote.pins` in `content.ts` and update `makeAStar.credit`.
+The pop-up, vote and winner slides show the three finished front-panel designs from our STAR WATER Figma board, credited as they are there: Claire Gi, 18, UCLA (`label-claire-gi.webp`); Grace Bishara, 19, USC (`label-grace-bishara.webp`); and Renzo Ogami, 27, Culver City (`label-renzo-ogami.webp`). The pop-up booth's board also shows three more finished designs from the Figma board, which has no designer credit for them: food (`label-food.webp`), the Hollywood hills (`label-hollywood.webp`) and LA sports (`label-sports.webp`, set in `art.boothLabels`). They were all captured from the board at their full size (790 by 648). Grace Bishara's design wins in the mockup; to change the winner, move `winner: true` in `vote.pins` in `content.ts` and update `makeAStar.credit`.
 
 ### The bottle and the people
 
