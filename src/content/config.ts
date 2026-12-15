@@ -77,6 +77,11 @@ export const config = {
       graceBishara: "/team/label-grace-bishara.webp",
       renzoOgami: "/team/label-renzo-ogami.webp",
     } satisfies Record<ContestLabelId, string>,
+    /**
+     * More finished label designs from the Figma board (with no designer credit there). They fill the rest
+     * of the pop-up booth's board after the three contest designs.
+     */
+    boothLabels: ["/team/label-food.webp", "/team/label-hollywood.webp", "/team/label-sports.webp"],
     /** Bottle slides and appendix: a photo of the real glowing prototype, ideally lit from behind on black. */
     bottlePhoto: "",
     /**
